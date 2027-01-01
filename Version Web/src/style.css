@@ -22,7 +22,7 @@ h3{font-size:1.1em;overflow-wrap:anywhere}
 small{font-size:.82em;color:var(--mut)}
 
 header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px 14px;padding:10px 20px;background:var(--bois);color:#fff;box-shadow:0 5px 14px #0006;position:relative;z-index:2}
-.br{font-weight:700;font-size:1.5em;text-align:center}
+.br{font-weight:700;font-size:3em;line-height:1.05;text-align:center}
 .gauche,.droite{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .droite{justify-content:flex-end}
 .contexte{font-family:"Machine",var(--cjk),monospace;font-weight:700;font-size:1.15em;overflow-wrap:anywhere}
@@ -202,15 +202,20 @@ th,td{border-bottom:1px solid var(--line);padding:3px 8px}
 /* largeurs intermédiaires : bandeau resserré pour que « Règles », « Langue » et « Thème » restent sur une ligne */
 @media (min-width:761px) and (max-width:980px){
   header{padding:10px 12px;column-gap:8px}
-  .br{font-size:1.25em}
+  .br{font-size:2.5em}
   .gauche,.droite{gap:4px}
   header .b{padding:.35em .45em;font-size:.88em}
   .contexte{font-size:1em}
 }
+/* fenêtres basses : le grand titre garde sa taille, le bandeau perd ses marges */
+@media (min-width:761px) and (max-height:700px){
+  header{padding-top:2px;padding-bottom:2px}
+  .br{line-height:1}
+}
 @media (max-width:760px){
   :root{--tw:34px;--txt:14px}
   header{display:flex;flex-wrap:wrap;padding:8px 10px;gap:6px}
-  .br{font-size:1.2em;flex:1 1 100%;order:-1}
+  .br{font-size:2.4em;flex:1 1 100%;order:-1}
   .droite{margin-left:auto}
   main{padding:10px;gap:10px}
   .sieges{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
