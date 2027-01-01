@@ -18,8 +18,6 @@ README 提供 3 种语言：点击语言名称即可展开或收起内容。
 
 <a href="https://bot-for-break-the-code.pages.dev"><img src="images/jouer-fr.svg" width="257" height="60" alt="Jouer en ligne"></a>
 
-Rien à installer (page d'environ 1 Mo à charger) · ordinateur, tablette ou téléphone · 2 à 4 joueurs · français, anglais, chinois
-
 <a href="https://youtu.be/P0l1OgAETxM"><picture><source media="(prefers-color-scheme: dark)" srcset="images/video-terminal-fr-sombre.svg"><img src="images/video-terminal-fr.svg" width="224" height="66" alt="Vidéo de la version terminal, en anglais (1:32)"></picture></a>
 <a href="https://youtu.be/RB0T9dUHaJk"><picture><source media="(prefers-color-scheme: dark)" srcset="images/video-web-fr-sombre.svg"><img src="images/video-web-fr.svg" width="224" height="66" alt="Vidéo de la version web, en français (1:23)"></picture></a>
 
@@ -211,8 +209,6 @@ Prime (SIL OFL).
 
 <a href="https://bot-for-break-the-code.pages.dev"><img src="images/jouer-en.svg" width="228" height="60" alt="Play online"></a>
 
-Nothing to install (about 1 MB to load) · computer, tablet or phone · 2 to 4 players · English, French, Chinese
-
 <a href="https://youtu.be/P0l1OgAETxM"><picture><source media="(prefers-color-scheme: dark)" srcset="images/video-terminal-en-sombre.svg"><img src="images/video-terminal-en.svg" width="172" height="66" alt="Video of the terminal version (1:32)"></picture></a>
 <a href="https://youtu.be/pb0vB-sWsmc"><picture><source media="(prefers-color-scheme: dark)" srcset="images/video-web-en-sombre.svg"><img src="images/video-web-en.svg" width="172" height="66" alt="Video of the web version (1:51)"></picture></a>
 
@@ -398,8 +394,6 @@ Courier Prime (SIL OFL).
 <div align="center">
 
 <a href="https://bot-for-break-the-code.pages.dev"><img src="images/jouer-zh.svg" width="209" height="60" alt="在线游玩"></a>
-
-无需安装（加载约 1 MB）· 电脑、平板或手机 · 2 至 4 人 · 中文、英文、法文
 
 <a href="https://youtu.be/P0l1OgAETxM"><picture><source media="(prefers-color-scheme: dark)" srcset="images/video-terminal-zh-sombre.svg"><img src="images/video-terminal-zh.svg" width="185" height="66" alt="终端版视频，英文（1:32）"></picture></a>
 <a href="https://youtu.be/Wa5xDZO84p8"><picture><source media="(prefers-color-scheme: dark)" srcset="images/video-web-zh-sombre.svg"><img src="images/video-web-zh.svg" width="185" height="66" alt="网页版视频，中文（1:21）"></picture></a>
