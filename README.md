@@ -1,13 +1,6 @@
 <div align="center">
 
-<h1 align="center">
-<picture>
-<source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="images/titre-etroit-sombre.svg">
-<source media="(max-width: 600px)" srcset="images/titre-etroit.svg">
-<source media="(prefers-color-scheme: dark)" srcset="images/titre-sombre.svg">
-<img src="images/titre.svg" alt="Bot for Break the Code">
-</picture>
-</h1>
+# $\Huge\textsf{\textbf{Bot for}}$ $\Huge\textsf{\textbf{Break the Code}}$
 
 README disponible en 3 langues : cliquez sur une langue pour ouvrir ou fermer son contenu.<br>
 README available in 3 languages: click a language to open or close it.<br>
