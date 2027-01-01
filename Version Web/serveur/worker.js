@@ -1,0 +1,261 @@
+// Serveur de la page « Améliorations » de Break the Code (Cloudflare Pages + D1).
+// Seules les adresses /api/* passent ici (_routes.json) : le jeu reste un fichier statique.
+//
+//   GET    /api/idees            liste des idées, et si la personne est connectée en administrateur
+//   POST   /api/idees            { texte, nom, tactile }
+//   PATCH  /api/idees/<n>        { faite }                     administrateur
+//   DELETE /api/idees/<n>                                      administrateur
+//   POST   /api/connexion        { mdp }
+//   POST   /api/deconnexion
+//   POST   /api/mdp              { actuel, nouveau }           administrateur
+//
+// Secrets du projet Pages : CLE (32 caractères au moins) et MDP_ADMIN (mot de passe de départ ; un mot de passe
+// changé depuis le site est gardé dans la table btc_mdp et le remplace).
+
+const HOTE = 'bot-for-break-the-code.pages.dev';
+const COOKIE = 'btc_session';
+const DUREE = 7 * 86400;
+const LIMITE_TEXTE = 1000, LIMITE_NOM = 30, NOUVEAU_MIN = 8;
+const CORPS_VISITEUR = 20000, CORPS_ADMIN = 1000000; // la base refuse de toute façon un texte de 2 Mo
+const LISTE = 500;
+// [nombre, durée en secondes] : par adresse, puis pour tout le site (les écritures gratuites de D1 sont comptées)
+const LIMITES = { idee: [[5, 900], [200, 86400]], mdp: [[5, 900], [40, 3600]] };
+
+const encodeur = new TextEncoder();
+const maintenant = () => Math.floor(Date.now() / 1000);
+
+const repondre = (status, corps, entetes = {}) => new Response(JSON.stringify(corps), {
+  status,
+  headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store',
+    'x-content-type-options': 'nosniff', ...entetes },
+});
+const erreur = (status, code, plus = {}, entetes = {}) => repondre(status, { erreur: code, ...plus }, entetes);
+
+const base64 = octets => btoa(String.fromCharCode(...new Uint8Array(octets)))
+  .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+
+async function hmac(env, message) {
+  const cle = await crypto.subtle.importKey('raw', encodeur.encode(env.CLE), { name: 'HMAC', hash: 'SHA-256' },
+    false, ['sign']);
+  return base64(await crypto.subtle.sign('HMAC', cle, encodeur.encode(message)));
+}
+
+// Comparaison en temps constant de deux empreintes.
+function egal(a, b) {
+  let d = a.length ^ b.length;
+  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
+
+// Empreinte du mot de passe administrateur en vigueur : celui changé sur le site, sinon celui de départ.
+async function attendu(env) {
+  const r = await env.DB.prepare("SELECT empreinte FROM btc_mdp WHERE niveau = 'admin'").first();
+  return r ? r.empreinte : hmac(env, 'mdp|' + env.MDP_ADMIN);
+}
+
+const jetonRecu = request => {
+  const m = new RegExp(`(?:^|;)\\s*${COOKIE}=([A-Za-z0-9_-]{43})(?:;|$)`).exec(request.headers.get('cookie') || '');
+  return m ? m[1] : null;
+};
+
+async function estAdmin(request, env) {
+  const jeton = jetonRecu(request);
+  if (!jeton) return false;
+  const r = await env.DB.prepare('SELECT fin FROM btc_sessions WHERE empreinte = ?1')
+    .bind(await hmac(env, 'session|' + jeton)).first();
+  return Boolean(r) && r.fin >= maintenant();
+}
+
+const cookie = (valeur, duree) => `${COOKIE}=${valeur}; Path=/api; Max-Age=${duree}; HttpOnly; Secure; SameSite=Strict`;
+
+async function ouvrirSession(env) {
+  const jeton = base64(crypto.getRandomValues(new Uint8Array(32)));
+  const t = maintenant();
+  await env.DB.batch([
+    env.DB.prepare('DELETE FROM btc_sessions WHERE fin < ?1').bind(t),
+    env.DB.prepare('INSERT INTO btc_sessions (empreinte, fin) VALUES (?1, ?2)')
+      .bind(await hmac(env, 'session|' + jeton), t + DUREE),
+  ]);
+  return { 'set-cookie': cookie(jeton, DUREE) };
+}
+
+// Une adresse IPv6 change facilement à l'intérieur de son préfixe /64 : on limite le préfixe entier.
+function prefixeIp(ip) {
+  if (!ip.includes(':')) return ip;
+  if (ip.includes('.')) return ip.slice(ip.lastIndexOf(':') + 1);
+  const [debut, fin] = ip.split('::');
+  let groupes = debut ? debut.split(':') : [];
+  if (fin !== undefined) {
+    const queue = fin ? fin.split(':') : [];
+    groupes = [...groupes, ...Array(Math.max(0, 8 - groupes.length - queue.length)).fill('0'), ...queue];
+  }
+  return groupes.slice(0, 4).map(g => (parseInt(g, 16) || 0).toString(16)).join(':') + '::/64';
+}
+
+const COMPTER = 'INSERT INTO btc_essais (cle, n, debut) VALUES (?1, 1, ?2) ' +
+  'ON CONFLICT(cle) DO UPDATE SET n = CASE WHEN ?2 - debut >= ?3 THEN 1 ELSE n + 1 END, ' +
+  'debut = CASE WHEN ?2 - debut >= ?3 THEN ?2 ELSE debut END RETURNING n, debut';
+
+// Compte un essai AVANT de répondre (des requêtes simultanées ne passent pas la limite). Rend les clés comptées,
+// ou le nombre de secondes à attendre.
+async function compter(env, request, quoi) {
+  const t = maintenant();
+  const ip = prefixeIp(request.headers.get('cf-connecting-ip') || 'inconnue');
+  const cles = [`${quoi}|${ip}`, `${quoi}|*`];
+  const limites = LIMITES[quoi];
+  // Déjà bloqué : réponse sans rien écrire, pour qu'un flot de requêtes n'épuise pas les écritures.
+  const { results } = await env.DB.prepare('SELECT cle, n, debut FROM btc_essais WHERE cle IN (?1, ?2)')
+    .bind(...cles).all();
+  for (const [i, [max, fenetre]] of limites.entries()) {
+    const r = results.find(x => x.cle === cles[i]);
+    if (r && r.n >= max && t - r.debut < fenetre) return { attente: Math.max(1, r.debut + fenetre - t) };
+  }
+  await env.DB.prepare('DELETE FROM btc_essais WHERE debut < ?1').bind(t - 86400).run();
+  for (const [i, [max, fenetre]] of limites.entries()) {
+    const r = await env.DB.prepare(COMPTER).bind(cles[i], t, fenetre).first();
+    if (r.n > max) return { attente: Math.max(1, r.debut + fenetre - t) };
+  }
+  return { cles };
+}
+
+const trop = attente => erreur(429, 'trop', { attente }, { 'retry-after': String(attente) });
+
+async function lire(request, max) {
+  if (!(request.headers.get('content-type') || '').startsWith('application/json')) return null;
+  if (Number(request.headers.get('content-length') || 0) > max) return null;
+  const texte = await request.text();
+  if (texte.length > max) return null;
+  try {
+    const corps = JSON.parse(texte);
+    return corps && typeof corps === 'object' ? corps : null;
+  } catch {
+    return null;
+  }
+}
+
+// Le navigateur dit quel appareil envoie ; un iPad récent se présente comme un Mac, mais il est tactile.
+function appareil(agent, tactile) {
+  if (/iPhone|iPod/.test(agent)) return 'iPhone';
+  if (/iPad/.test(agent) || (/Macintosh/.test(agent) && tactile)) return 'iPad';
+  if (/Android/.test(agent)) return 'Android';
+  if (/Windows/.test(agent)) return 'Windows';
+  if (/Macintosh|Mac OS X/.test(agent)) return 'Mac';
+  if (/CrOS/.test(agent)) return 'ChromeOS';
+  if (/Linux|X11/.test(agent)) return 'Linux';
+  return '';
+}
+
+// Caractères de contrôle et retournements de sens de lecture retirés ; les retours à la ligne restent.
+const nettoyer = s => s.replace(/\r\n?/g, '\n')
+  .replace(/[\u0000-\u0008\u000B-\u001F\u007F\u202A-\u202E\u2066-\u2069]/g, '').trim();
+
+const longueur = s => [...s].length;
+
+const idee = r => ({ id: r.id, texte: r.texte, nom: r.nom, appareil: r.appareil, cree: r.cree, faite: r.faite === 1 });
+
+async function lister(request, env) {
+  const { results } = await env.DB.prepare('SELECT * FROM btc_idees ORDER BY id DESC LIMIT ?1').bind(LISTE).all();
+  return repondre(200, { admin: await estAdmin(request, env), idees: results.map(idee) });
+}
+
+async function ajouter(request, env) {
+  const admin = await estAdmin(request, env);
+  const corps = await lire(request, admin ? CORPS_ADMIN : CORPS_VISITEUR);
+  if (!corps) return erreur(413, 'demande');
+  if (typeof corps.texte !== 'string' || (corps.nom !== undefined && typeof corps.nom !== 'string'))
+    return erreur(400, 'demande');
+  const texte = nettoyer(corps.texte);
+  const nom = nettoyer(corps.nom || '').replace(/\s+/g, ' ');
+  if (!texte) return erreur(400, 'vide');
+  if (!admin) {
+    if (longueur(texte) > LIMITE_TEXTE || longueur(nom) > LIMITE_NOM) return erreur(400, 'long');
+    const limite = await compter(env, request, 'idee');
+    if (limite.attente) return trop(limite.attente);
+  }
+  const r = await env.DB.prepare('INSERT INTO btc_idees (texte, nom, appareil, cree) VALUES (?1, ?2, ?3, ?4) RETURNING *')
+    .bind(texte, nom, appareil(request.headers.get('user-agent') || '', corps.tactile === true), maintenant()).first();
+  return repondre(201, { idee: idee(r) });
+}
+
+async function connexion(request, env) {
+  const corps = await lire(request, 2000);
+  if (!corps || typeof corps.mdp !== 'string' || !corps.mdp || corps.mdp.length > 200) return erreur(400, 'demande');
+  const limite = await compter(env, request, 'mdp');
+  if (limite.attente) return trop(limite.attente);
+  if (!egal(await hmac(env, 'mdp|' + corps.mdp), await attendu(env))) return erreur(401, 'incorrect');
+  // Une réussite rend son essai, sans effacer les échecs.
+  await env.DB.batch(limite.cles.map(c => env.DB.prepare('UPDATE btc_essais SET n = n - 1 WHERE cle = ?1 AND n > 0').bind(c)));
+  return repondre(200, { admin: true }, await ouvrirSession(env));
+}
+
+async function deconnexion(request, env) {
+  const jeton = jetonRecu(request);
+  if (jeton) await env.DB.prepare('DELETE FROM btc_sessions WHERE empreinte = ?1').bind(await hmac(env, 'session|' + jeton)).run();
+  return repondre(200, { admin: false }, { 'set-cookie': cookie('', 0) });
+}
+
+async function changer(request, env) {
+  if (!await estAdmin(request, env)) return erreur(403, 'interdit');
+  const corps = await lire(request, 2000);
+  if (!corps || typeof corps.actuel !== 'string' || typeof corps.nouveau !== 'string') return erreur(400, 'demande');
+  if (corps.nouveau.length < NOUVEAU_MIN || corps.nouveau.length > 200) return erreur(400, 'court');
+  const limite = await compter(env, request, 'mdp');
+  if (limite.attente) return trop(limite.attente);
+  if (!egal(await hmac(env, 'mdp|' + corps.actuel), await attendu(env))) return erreur(401, 'incorrect');
+  // Le nouveau mot de passe ferme toutes les sessions, puis en rouvre une ici.
+  await env.DB.batch([
+    env.DB.prepare("INSERT INTO btc_mdp (niveau, empreinte, maj) VALUES ('admin', ?1, ?2) " +
+      'ON CONFLICT(niveau) DO UPDATE SET empreinte = ?1, maj = ?2').bind(await hmac(env, 'mdp|' + corps.nouveau), maintenant()),
+    env.DB.prepare('DELETE FROM btc_sessions'),
+    ...limite.cles.map(c => env.DB.prepare('UPDATE btc_essais SET n = n - 1 WHERE cle = ?1 AND n > 0').bind(c)),
+  ]);
+  return repondre(200, { admin: true }, await ouvrirSession(env));
+}
+
+async function modifier(request, env, id) {
+  if (!await estAdmin(request, env)) return erreur(403, 'interdit');
+  if (request.method === 'DELETE') {
+    const r = await env.DB.prepare('DELETE FROM btc_idees WHERE id = ?1 RETURNING id').bind(id).first();
+    return r ? repondre(200, { id: r.id }) : erreur(404, 'absente');
+  }
+  const corps = await lire(request, 200);
+  if (!corps || typeof corps.faite !== 'boolean') return erreur(400, 'demande');
+  const r = await env.DB.prepare('UPDATE btc_idees SET faite = ?2 WHERE id = ?1 RETURNING *')
+    .bind(id, corps.faite ? 1 : 0).first();
+  return r ? repondre(200, { idee: idee(r) }) : erreur(404, 'absente');
+}
+
+async function api(request, env) {
+  const url = new URL(request.url);
+  // Seule l'adresse de production répond : les anciens déploiements restent en ligne avec leur ancien code.
+  if (url.hostname !== (env.HOTE || HOTE)) return erreur(404, 'absente');
+  if (!env.DB || typeof env.CLE !== 'string' || env.CLE.length < 32 || !env.MDP_ADMIN) return erreur(503, 'indisponible');
+  const methode = request.method;
+  if (methode !== 'GET' && request.headers.get('origin') !== url.origin) return erreur(403, 'interdit');
+
+  const chemin = url.pathname;
+  if (chemin === '/api/idees') {
+    if (methode === 'GET') return lister(request, env);
+    if (methode === 'POST') return ajouter(request, env);
+  }
+  const m = /^\/api\/idees\/([1-9]\d{0,14})$/.exec(chemin);
+  if (m && (methode === 'PATCH' || methode === 'DELETE')) return modifier(request, env, Number(m[1]));
+  if (methode === 'POST') {
+    if (chemin === '/api/connexion') return connexion(request, env);
+    if (chemin === '/api/deconnexion') return deconnexion(request, env);
+    if (chemin === '/api/mdp') return changer(request, env);
+  }
+  return erreur(404, 'absente');
+}
+
+export default {
+  async fetch(request, env) {
+    if (!new URL(request.url).pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
+    try {
+      return await api(request, env);
+    } catch (e) {
+      console.error(e);
+      return erreur(500, 'panne');
+    }
+  },
+};

@@ -144,8 +144,13 @@ La page reprend le même code C++, sans le modifier, compilé en WebAssembly ave
 [Emscripten](https://emscripten.org/). Tout tient dans un seul fichier de 2,1 Mo,
 [`index.html`](Version%20Web/index.html), qui s'ouvre aussi hors connexion.
 
+Sur le site, on peut aussi proposer des **améliorations** (page à part, deux piles « Proposées » et « Faites ») ; la
+langue, le thème et le mot de passe sont dans les **Réglages** (bouton engrenage). Les idées passent par un petit
+serveur (`Version Web/serveur/`, Cloudflare Pages et D1) : cette page-là a besoin d'être en ligne.
+
 ```
-python3 "Version Web/src/construire.py"
+python3 "Version Web/src/construire.py"                  # avec Emscripten
+python3 "Version Web/src/construire.py" --meme-moteur    # interface seule, sans Emscripten
 ```
 
 ---
@@ -157,7 +162,7 @@ python3 "Version Web/src/construire.py"
 <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="images/tableaux/depot-fr-etroit-sombre.svg">
 <source media="(max-width: 600px)" srcset="images/tableaux/depot-fr-etroit.svg">
 <source media="(prefers-color-scheme: dark)" srcset="images/tableaux/depot-fr-sombre.svg">
-<img src="images/tableaux/depot-fr.svg" alt="Dossier | Contenu. Version Terminal/ : le jeu et les bots en C++, les programmes Windows. Version Web/src/ : l&#x27;interface et le lien avec le code C++. Version Web/index.html : le site, prêt à l&#x27;emploi. Version Web/regles_zh-CN.pdf : les règles traduites en chinois (non officiel). images/ : les images du README (bouton, tableaux, boîte).">
+<img src="images/tableaux/depot-fr.svg" alt="Dossier | Contenu. Version Terminal/ : le jeu et les bots en C++, les programmes Windows. Version Web/src/ : l&#x27;interface et le lien avec le code C++. Version Web/serveur/ : le serveur de la page Améliorations. Version Web/index.html : le site, prêt à l&#x27;emploi. Version Web/regles_zh-CN.pdf : les règles traduites en chinois (non officiel). images/ : les images du README (bouton, tableaux, boîte).">
 </picture>
 </div>
 
@@ -308,8 +313,13 @@ especially those of simulations. Menus and messages are in French (the questions
 The page uses the same C++ code, unchanged, compiled to WebAssembly with [Emscripten](https://emscripten.org/).
 Everything fits in a single 2.1 MB file, [`index.html`](Version%20Web/index.html), which also opens offline.
 
+On the website you can also suggest **improvements** (a separate page with two stacks, "Suggested" and "Done"); the
+language, theme and password are in **Settings** (gear button). Ideas go through a small server
+(`Version Web/serveur/`, Cloudflare Pages and D1), so that page needs to be online.
+
 ```
-python3 "Version Web/src/construire.py"
+python3 "Version Web/src/construire.py"                  # with Emscripten
+python3 "Version Web/src/construire.py" --meme-moteur    # interface only, without Emscripten
 ```
 
 ---
@@ -321,7 +331,7 @@ python3 "Version Web/src/construire.py"
 <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="images/tableaux/depot-en-etroit-sombre.svg">
 <source media="(max-width: 600px)" srcset="images/tableaux/depot-en-etroit.svg">
 <source media="(prefers-color-scheme: dark)" srcset="images/tableaux/depot-en-sombre.svg">
-<img src="images/tableaux/depot-en.svg" alt="Folder | Contents. Version Terminal/ : the game and the bots in C++, the Windows programs. Version Web/src/ : the interface and the link to the C++ code. Version Web/index.html : the website, ready to use. Version Web/regles_zh-CN.pdf : the rules translated into Chinese (unofficial). images/ : the images of the README (button, tables, box).">
+<img src="images/tableaux/depot-en.svg" alt="Folder | Contents. Version Terminal/ : the game and the bots in C++, the Windows programs. Version Web/src/ : the interface and the link to the C++ code. Version Web/serveur/ : the server behind the Improvements page. Version Web/index.html : the website, ready to use. Version Web/regles_zh-CN.pdf : the rules translated into Chinese (unofficial). images/ : the images of the README (button, tables, box).">
 </picture>
 </div>
 
@@ -460,8 +470,11 @@ g++ -std=c++17 -O2 main.cpp jeu.cpp bot.cpp input.cpp questions.cpp -o breakthec
 网页直接使用同一套 C++ 代码（未作修改），用 [Emscripten](https://emscripten.org/) 编译为 WebAssembly。全部内容都在一个
 2.1 MB 的文件 [`index.html`](Version%20Web/index.html) 中，离线也能打开。
 
+在网站上还可以提出**改进建议**（单独的页面，分为“待处理”和“已完成”两列）；语言、主题和密码都在**设置**里（齿轮按钮）。建议通过一个小型服务器保存（`Version Web/serveur/`，Cloudflare Pages 和 D1），因此该页面需要联网使用。
+
 ```
-python3 "Version Web/src/construire.py"
+python3 "Version Web/src/construire.py"                  # 需要 Emscripten
+python3 "Version Web/src/construire.py" --meme-moteur    # 仅界面改动，无需 Emscripten
 ```
 
 ---
@@ -473,7 +486,7 @@ python3 "Version Web/src/construire.py"
 <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="images/tableaux/depot-zh-etroit-sombre.svg">
 <source media="(max-width: 600px)" srcset="images/tableaux/depot-zh-etroit.svg">
 <source media="(prefers-color-scheme: dark)" srcset="images/tableaux/depot-zh-sombre.svg">
-<img src="images/tableaux/depot-zh.svg" alt="文件夹 | 内容. Version Terminal/ : C++ 编写的游戏和机器人，Windows 程序. Version Web/src/ : 网页界面以及与 C++ 代码的连接. Version Web/index.html : 可直接使用的网站. Version Web/regles_zh-CN.pdf : 规则的中文译本（非官方）. images/ : README 中的图片（按钮、表格、桌游盒）.">
+<img src="images/tableaux/depot-zh.svg" alt="文件夹 | 内容. Version Terminal/ : C++ 编写的游戏和机器人，Windows 程序. Version Web/src/ : 网页界面以及与 C++ 代码的连接. Version Web/serveur/ : “改进建议”页面的服务器. Version Web/index.html : 可直接使用的网站. Version Web/regles_zh-CN.pdf : 规则的中文译本（非官方）. images/ : README 中的图片（按钮、表格、桌游盒）.">
 </picture>
 </div>
 

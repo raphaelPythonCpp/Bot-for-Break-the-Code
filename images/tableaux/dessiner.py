@@ -19,7 +19,7 @@ NOTO = "/usr/share/fonts/opentype/noto/NotoSansCJK-{}.ttc"
 
 # ---------- textes ----------
 
-DOSSIERS = ("Version Terminal/", "Version Web/src/", "Version Web/index.html", "Version Web/regles_zh-CN.pdf", "images/")
+DOSSIERS = ("Version Terminal/", "Version Web/src/", "Version Web/serveur/", "Version Web/index.html", "Version Web/regles_zh-CN.pdf", "images/")
 
 TABLEAUX = {
     "fr": {
@@ -32,6 +32,7 @@ TABLEAUX = {
         "depot": (("Dossier", "Contenu"), tuple(zip(DOSSIERS, (
             "le jeu et les bots en C++, les programmes Windows",
             "l'interface et le lien avec le code C++",
+            "le serveur de la page Améliorations",
             "le site, prêt à l'emploi",
             "les règles traduites en chinois (non officiel)",
             "les images du README (bouton, tableaux, boîte)")))),
@@ -46,6 +47,7 @@ TABLEAUX = {
         "depot": (("Folder", "Contents"), tuple(zip(DOSSIERS, (
             "the game and the bots in C++, the Windows programs",
             "the interface and the link to the C++ code",
+            "the server behind the Improvements page",
             "the website, ready to use",
             "the rules translated into Chinese (unofficial)",
             "the images of the README (button, tables, box)")))),
@@ -60,6 +62,7 @@ TABLEAUX = {
         "depot": (("文件夹", "内容"), tuple(zip(DOSSIERS, (
             "C++ 编写的游戏和机器人，Windows 程序",
             "网页界面以及与 C++ 代码的连接",
+            "“改进建议”页面的服务器",
             "可直接使用的网站",
             "规则的中文译本（非官方）",
             "README 中的图片（按钮、表格、桌游盒）")))),

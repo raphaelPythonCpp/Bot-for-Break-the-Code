@@ -27,9 +27,7 @@ header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align
 .droite{justify-content:flex-end}
 .contexte{font-family:"Machine",var(--cjk),monospace;font-weight:700;font-size:1.15em;overflow-wrap:anywhere}
 .sp{flex:1}
-.deroulant{position:relative}
 a.b{display:inline-block;text-decoration:none}
-.menu{position:absolute;right:0;top:calc(100% + 6px);display:flex;flex-direction:column;gap:6px;min-width:8.5em;z-index:5}
 header .b{color:var(--fg)}
 header .b.on{color:var(--on)}
 .b{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:.4em .85em;font-weight:700;white-space:nowrap}
@@ -83,6 +81,49 @@ main{flex:1;width:100%;max-width:1700px;margin:0 auto;padding:16px;display:flex;
 
 .changer{align-self:flex-start}
 @media (max-height:640px){.sieges{min-height:200px}}
+
+/* ---------- bouton des réglages ---------- */
+header .rond{width:2.5em;height:2.5em;flex:none;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.rond svg{width:1.4em;height:1.4em}
+
+/* ---------- réglages : cartes empilées ---------- */
+.rg{align-items:center}
+.rg>*{width:min(620px,100%)}
+.rg-bloc{display:flex;flex-direction:column;gap:10px;padding:14px 16px}
+.rg-bloc h2{font-size:1.15em}
+.rg-mdp{display:flex;flex-direction:column;gap:10px}
+.rg-ligne{display:flex;gap:8px;align-items:center}
+.rg-ligne .champ{flex:1}
+.rg-qui{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rg-choix{display:flex;gap:8px;flex-wrap:wrap}
+.rg-choix .b{flex:1}
+.rg-lien{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700;padding:14px 16px;text-align:left}
+.rg-lien i{font-style:normal;font-size:1.5em;line-height:1;color:var(--mut)}
+.rg .mention{margin-top:auto;padding-top:8px}
+.champ{min-width:0;padding:.55em .75em;border:2px solid var(--line);border-radius:8px;background:var(--card)}
+.champ::placeholder{color:var(--mut);opacity:1}
+.avis{color:var(--err);font-weight:700}
+.avis.bon{color:var(--acc)}
+
+/* ---------- améliorations : deux piles ---------- */
+.am>.avis{align-self:center;background:var(--card);border-radius:8px;padding:6px 12px}
+.am-saisie{display:flex;gap:10px;align-items:center;width:min(1040px,100%);align-self:center}
+.am-nom{width:11em;flex:none}
+.am-texte{flex:1;resize:none;max-height:45vh;overflow:auto;line-height:1.35}
+.am-cpt{font-size:.82em;color:var(--mut);white-space:nowrap}
+.am-seule{align-self:center;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;max-width:100%;overflow-wrap:anywhere}
+.am-seule .b{white-space:normal}
+.am-choix{display:none}
+.am-piles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start;width:min(1040px,100%);align-self:center}
+.am-pile{display:flex;flex-direction:column;gap:10px;min-width:0}
+.am-pile h2{color:#fff;font-size:1.3em;text-align:center;padding:4px 0;border-bottom:3px solid #fff5}
+.am-rien{color:#fff;text-align:center;opacity:.85}
+.am-idee{align-items:flex-start}
+.am-corps{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.am-corps p{white-space:pre-wrap;overflow-wrap:anywhere}
+.am-corps small{overflow-wrap:anywhere}
+.am-adm{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
+.am-sup{color:var(--err)}
 
 /* ---------- règles en chinois, par-dessus la page ---------- */
 .voile{position:fixed;inset:0;z-index:10;background:#000a;display:flex;justify-content:center;align-items:flex-start;padding:16px}
@@ -199,7 +240,7 @@ th,td{border-bottom:1px solid var(--line);padding:3px 8px}
   .cartes .q{padding:5px 10px}
   .q .no{height:1.9em}
 }
-/* largeurs intermédiaires : bandeau resserré pour que « Règles », « Langue » et « Thème » restent sur une ligne */
+/* largeurs intermédiaires : bandeau resserré pour qu'il reste sur une ligne */
 @media (min-width:761px) and (max-width:980px){
   header{padding:10px 12px;column-gap:8px}
   .br{font-size:2.5em}
@@ -231,6 +272,14 @@ th,td{border-bottom:1px solid var(--line);padding:3px 8px}
   .actions{order:5;flex-wrap:nowrap}
   .actions .b{flex:1;min-width:0;white-space:normal;padding:.6em .4em;font-size:1em}
   .cartes21{grid-template-columns:1fr}
+  .am-saisie{flex-wrap:wrap;gap:8px}
+  .am-texte{order:-1;flex:1 1 100%}
+  .am-nom{flex:1;width:auto}
+  .am-saisie .b.go{padding:.6em 1em;font-size:1em}
+  .am-choix{display:flex;gap:8px}
+  .am-choix .b{flex:1;padding:.6em}
+  .am-piles{grid-template-columns:minmax(0,1fr)}
+  .am-pile h2,.am-piles[data-onglet="0"] .am-pile:last-child,.am-piles[data-onglet="1"] .am-pile:first-child{display:none}
   .choix-tuiles{grid-template-columns:repeat(5,auto)}
   th,td{padding:2px 4px}
 }
@@ -239,7 +288,4 @@ th,td{border-bottom:1px solid var(--line);padding:3px 8px}
   .s{padding:6px 5px}
   .nom{padding:2px}
   .nom input{padding:0}
-  /* menus calés sur le bord du bandeau : jamais hors de l'écran */
-  .deroulant{position:static}
-  .menu{right:10px}
 }

@@ -15,7 +15,8 @@ let P = null;           // partie en cours
 let prep = null;        // étapes avant le premier tour
 let sim = null;         // simulation en cours
 let confirmation = null, occupe = false;
-let menuOuvert = "", livreOuvert = false; // menu déplié (« langue » ou « theme »), règles en chinois
+let livreOuvert = false; // règles en chinois
+let vue = ""; // « ameliorations » ou « reglages », par-dessus le jeu qui reste en l'état
 
 // ---------------------------------------------------------------- outils
 
@@ -171,20 +172,14 @@ function annulerTour() {
 
 // ---------------------------------------------------------------- écrans
 
-// « Langue » et « Thème » : un bouton, et ses choix dans un menu
-const deroulant = (nom, libelle, choix) => `<div class="deroulant"><button class="b" data-a="menu" data-v="${nom}" aria-expanded="${menuOuvert === nom}">${libelle}</button>${
-  menuOuvert === nom ? `<div class="box menu">${choix()}</div>` : ""}</div>`;
-// bandeau : à gauche ce qui concerne l'écran, au centre le nom du jeu, à droite les règles, la langue et le thème
+const ENGRENAGE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>`;
+// bandeau : à gauche ce qui concerne l'écran, au centre le nom du jeu, à droite les règles et les réglages
 function entete(gauche = "") {
-  const t = lireTheme();
   // les règles s'ouvrent directement dans la langue choisie ; en chinois, résumé dans la page
   const regles = langue === "zh" ? `<button class="b" data-a="regles" aria-haspopup="dialog">${T.regles}</button>`
     : `<a class="b" href="${langue === "fr" ? PDF_FR : PDF_EN}" target="_blank" rel="noopener noreferrer" title="${T.reglesPdf}">${T.regles}</a>`;
-  const langues = () => Object.entries(LANGUES).map(([code, l]) =>
-    `<button class="b ${code === langue ? "on" : ""}" data-a="choisirLangue" data-v="${code}" lang="${l.html}" aria-pressed="${code === langue}">${l.nom}</button>`).join("");
-  const themes = () => ["auto", "clair", "sombre"].map(v => bouton(T.themes[v], "theme", v, t === v)).join("");
   return `<header><div class="gauche">${gauche}</div><div class="br">Break the Code</div><div class="droite">${regles}
-    ${deroulant("langue", T.langue, langues)}${deroulant("theme", T.theme, themes)}</div></header>`;
+    <button class="b rond ${vue === "reglages" ? "on" : ""}" data-a="reglages" aria-label="${T.reglages}" title="${T.reglages}" aria-pressed="${vue === "reglages"}">${ENGRENAGE}</button></div></header>`;
 }
 // règles en chinois, par-dessus la page
 const livre = () => `<div class="voile"><div class="box livre" role="dialog" aria-modal="true" aria-label="${REGLES_ZH.titre}" lang="zh-CN">
@@ -211,12 +206,12 @@ function ecranAccueil() {
       + interrupteur(T.avancent, "auto")
       // à 2 ou 3 joueurs l'option garde sa place, invisible : rien ne bouge quand on change le nombre de joueurs
       + interrupteur(T.sienne, "repondre", R.n !== 4);
-  return entete(bouton(T.partie, "mode", 0, !sim) + bouton(T.simulation, "mode", 1, sim)) + `<main>
+  return entete(onglets()) + `<main>
     <div class="ch"><span class="sp"></span>
       <label>${T.joueurs}</label>${[2, 3, 4].map(n => bouton(n, "nb", n, R.n === n)).join("")}</div>
     <div class="sieges" style="--n:${R.n}">${sieges}</div>
     <div class="opts">${options}</div>
-    <button class="b go lancer" data-a="lancer" ${occupe ? "disabled" : ""}>${occupe ? T.preparation : sim ? T.lancerSimulation : T.commencer}</button><p class="mention">${T.mention}<br>${T.mentionVibe}<br>${T.mentionRaphael}</p></main>`;
+    <button class="b go lancer" data-a="lancer" ${occupe ? "disabled" : ""}>${occupe ? T.preparation : sim ? T.lancerSimulation : T.commencer}</button></main>`;
 }
 
 function ecranPreparation() {
@@ -415,12 +410,13 @@ function ecranSimulation() {
 
 // Met la page à jour sans recréer ce qui ne change pas : un bouton en cours de clic reste le même élément.
 function ajuster(a, b) {
-  if (a.nodeName !== b.nodeName) return a.replaceWith(b);
+  if (a.nodeName !== b.nodeName || a.dataset?.cle !== b.dataset?.cle) return a.replaceWith(b);
   if (a.nodeType !== 1) { if (a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue; return; }
   for (const { name } of [...a.attributes]) if (!b.hasAttribute(name)) a.removeAttribute(name);
   for (const { name, value } of [...b.attributes]) if (a.getAttribute(name) !== value) a.setAttribute(name, value);
   ajusterEnfants(a, b);
-  if (a.nodeName === "INPUT" && a.value !== (a.getAttribute("value") ?? "")) a.value = a.getAttribute("value") ?? "";
+  if (a.nodeName === "INPUT" && !("libre" in a.dataset) && a.value !== (a.getAttribute("value") ?? "")) a.value = a.getAttribute("value") ?? "";
+  if (a.nodeName === "TEXTAREA" && a.value !== a.defaultValue) a.value = a.defaultValue;
   if (a.nodeName === "SELECT") a.value = a.querySelector("[selected]")?.value ?? "";
 }
 function ajusterEnfants(a, b) {
@@ -434,14 +430,16 @@ function rendre() {
   const bas = !h || h.scrollTop + h.clientHeight >= h.scrollHeight - 4;
   const haut = h?.scrollTop;
   const page = document.createElement("div");
-  page.innerHTML = { accueil: ecranAccueil, preparation: ecranPreparation, jeu: ecranJeu, fin: ecranFin, simulation: ecranSimulation }[ecran]()
-    + (livreOuvert ? livre() : "");
+  const ecrans = { accueil: ecranAccueil, preparation: ecranPreparation, jeu: ecranJeu, fin: ecranFin, simulation: ecranSimulation,
+    ameliorations: ecranAmeliorations, reglages: ecranReglages };
+  page.innerHTML = ecrans[vue || ecran]() + (livreOuvert ? livre() : "");
   cacher();
   ajusterEnfants(app(), page);
   // derrière les règles, la page ne reçoit ni clic ni clavier
   for (const e of app().children) e.inert = livreOuvert && !e.classList.contains("voile");
   const h2 = $(".histo");
   if (h2) h2.scrollTop = bas ? h2.scrollHeight : haut;
+  grandir();
 }
 
 // ---------------------------------------------------------------- déroulement
@@ -546,19 +544,233 @@ function appliquerLangue(code) {
   document.documentElement.lang = T.html;
 }
 
+// ---------------------------------------------------------------- améliorations et réglages
+
+// le serveur n'existe que sur le site : ouverte en double-clic, la page le dit
+const enLigne = /^https?:$/.test(location.protocol);
+const SITE = "https://bot-for-break-the-code.pages.dev/";
+const LIMITE_IDEE = 1000, LIMITE_NOM = 30;
+const idees = { liste: null, admin: false, panne: null, occupe: false, onglet: 0, message: null, aSupprimer: 0,
+  delai: null, brouillon: { texte: "", nom: "" } };
+const compte = { occupe: false, message: null };
+let faits = 0; // changements faits d'ici : une liste demandée avant le dernier est périmée
+
+async function appeler(methode, chemin, corps) {
+  try {
+    const r = await fetch(chemin, { method: methode, signal: AbortSignal.timeout(15000),
+      ...(corps && { headers: { "content-type": "application/json" }, body: JSON.stringify(corps) }) });
+    const donnees = await r.json();
+    return { ok: r.ok, statut: r.status, code: donnees.erreur, attente: donnees.attente, donnees };
+  } catch { return { ok: false, statut: 0, code: "reseau" }; }
+}
+
+async function charger() {
+  if (!enLigne) return;
+  const avant = faits;
+  const r = await appeler("GET", "/api/idees");
+  if (avant !== faits) return charger(); // elle ne connaît pas un changement : on la redemande
+  if (r.ok) { idees.liste = r.donnees.idees; idees.admin = r.donnees.admin; }
+  idees.panne = r.ok ? null : r;
+  rendre();
+}
+
+// la session a pris fin (ou le mot de passe a été changé ailleurs) : on redevient visiteur
+const perdu = r => { if (r.statut === 403) { idees.admin = false; r.code = "fini"; } return r; };
+
+function message(r) {
+  if (!r) return "";
+  const texte = { trop: () => T.trop(Math.ceil(r.attente / 60)), incorrect: () => T.incorrect, court: () => T.court,
+    long: () => T.tropLong, fini: () => T.sessionFinie, differents: () => T.differents, change: () => T.change }[r.code];
+  return `<p class="avis ${r.code === "change" ? "bon" : ""}" role="status">${texte ? texte() : T.injoignable}</p>`;
+}
+
+async function envoyer() {
+  const { texte, nom } = idees.brouillon;
+  if (idees.occupe || !texte.trim()) return;
+  idees.occupe = true;
+  idees.message = null;
+  rendre();
+  const r = await appeler("POST", "/api/idees", { texte, nom, tactile: navigator.maxTouchPoints > 1 });
+  idees.occupe = false;
+  faits++;
+  if (r.ok) {
+    idees.liste = [r.donnees.idee, ...(idees.liste ?? []).filter(i => i.id !== r.donnees.idee.id)];
+    idees.brouillon.texte = "";
+    idees.onglet = 0;
+  } else idees.message = r;
+  rendre();
+}
+
+async function changerStatut(id) {
+  const x = idees.liste.find(i => i.id === id);
+  if (!x || idees.occupe) return;
+  idees.occupe = true;
+  idees.message = null;
+  const r = perdu(await appeler("PATCH", `/api/idees/${id}`, { faite: !x.faite }));
+  idees.occupe = false;
+  faits++;
+  if (r.ok) idees.liste = idees.liste.map(i => i.id === id ? r.donnees.idee : i);
+  else if (r.statut === 404) idees.liste = idees.liste.filter(i => i.id !== id);
+  else idees.message = r;
+  rendre();
+}
+
+// comme « Arrêter » : un second clic confirme
+async function supprimer(id) {
+  clearTimeout(idees.delai);
+  if (idees.aSupprimer !== id) {
+    idees.aSupprimer = id;
+    idees.delai = setTimeout(() => { idees.aSupprimer = 0; rendre(); }, 3000);
+    return;
+  }
+  idees.aSupprimer = 0;
+  idees.message = null;
+  const r = perdu(await appeler("DELETE", `/api/idees/${id}`));
+  faits++;
+  if (r.ok || r.statut === 404) idees.liste = idees.liste.filter(i => i.id !== id);
+  else idees.message = r;
+  rendre();
+}
+
+// une demande de la carte « Mot de passe » : les champs tapés restent si elle échoue
+async function demander(chemin, corps, reussite) {
+  if (compte.occupe) return;
+  compte.occupe = true;
+  compte.message = null;
+  rendre();
+  const r = await appeler("POST", chemin, corps);
+  compte.occupe = false;
+  faits++;
+  if (r.ok) { idees.admin = r.donnees.admin; reussite?.(); }
+  else compte.message = perdu(r);
+  rendre();
+}
+const vider = () => { for (const c of document.querySelectorAll("[data-libre]")) c.value = ""; };
+
+function connexion() {
+  const mdp = $("#mdp")?.value;
+  if (mdp) demander("/api/connexion", { mdp }, vider);
+}
+function changerMdp() {
+  const [actuel, nouveau, encore] = ["#mdp-actuel", "#mdp-nouveau", "#mdp-encore"].map(s => $(s)?.value ?? "");
+  if (!actuel || !nouveau) return;
+  const faute = nouveau !== encore ? "differents" : nouveau.length < 8 ? "court" : "";
+  if (faute) { compte.message = { code: faute }; return rendre(); }
+  demander("/api/mdp", { actuel, nouveau }, () => { vider(); compte.message = { code: "change" }; });
+}
+
+function ouvrir(nom) {
+  if (vue === nom) return;
+  vue = nom;
+  compte.message = idees.message = null;
+  idees.aSupprimer = 0;
+  scrollTo(0, 0);
+  if (nom) charger();
+}
+
+const onglets = () => bouton(T.partie, "mode", 0, !vue && !reglages.simulation)
+  + bouton(T.simulation, "mode", 1, !vue && reglages.simulation)
+  + bouton(T.ameliorations, "ameliorations", "", vue === "ameliorations");
+// depuis une partie ou une simulation, « Retour » y revient sans rien perdre
+const gaucheVue = () => ecran === "accueil" ? onglets() : `<button class="b" data-a="jeu">‹ ${T.retour}</button>`;
+
+const compteur = () => idees.admin ? T.sansLimite : `${idees.brouillon.texte.length} / ${LIMITE_IDEE}`;
+// la case d'idée suit la hauteur du texte
+function grandir() {
+  const z = $("#texte");
+  if (!z) return;
+  z.style.height = "auto";
+  z.style.height = `${z.scrollHeight + z.offsetHeight - z.clientHeight}px`;
+}
+function noter(champ) {
+  idees.brouillon[champ.dataset.brouillon] = champ.value;
+  if (champ.dataset.brouillon !== "texte") return;
+  $("#cpt").textContent = compteur();
+  $("#envoyer").disabled = !champ.value.trim() || idees.occupe;
+  grandir();
+}
+
+function carteIdee(x) {
+  const date = new Date(x.cree * 1000).toLocaleDateString(T.locale, { day: "numeric", month: "short", year: "numeric" });
+  const admin = idees.admin ? `<span class="am-adm">
+    <button class="b sm ${x.faite ? "" : "on"}" data-a="statut" data-v="${x.id}">${x.faite ? `↩ ${T.remettre}` : `✓ ${T.marquerFaite}`}</button>
+    <button class="b sm am-sup" data-a="supprimer" data-v="${x.id}">${idees.aSupprimer === x.id ? T.confirmerSuppression : T.supprimer}</button></span>` : "";
+  return `<article class="box q am-idee" data-cle="idee-${x.id}"><span class="no">${x.id}</span><div class="am-corps"><p>${esc(x.texte)}</p>
+    <small><b>${esc(x.nom || T.anonyme)}</b> · ${date}${x.appareil ? ` · ${esc(x.appareil)}` : ""}</small>${admin}</div></article>`;
+}
+
+function ecranAmeliorations() {
+  const tete = entete(gaucheVue());
+  if (!enLigne) return tete + `<main class="am" data-cle="ameliorations"><div class="box am-seule"><p>${T.horsLigne}</p><a class="b" href="${SITE}">${SITE}</a></div></main>`;
+  const { texte, nom } = idees.brouillon, admin = idees.admin;
+  const saisie = `<div class="box am-saisie">
+    <input class="champ am-nom" data-brouillon="nom" data-entree="envoyer" value="${esc(nom)}" placeholder="${T.anonyme}" aria-label="${T.tonNom}" ${admin ? "" : `maxlength="${LIMITE_NOM}"`} autocomplete="nickname">
+    <textarea class="champ am-texte" id="texte" data-brouillon="texte" rows="2" placeholder="${T.tonIdee}" aria-label="${T.tonIdee}" ${admin ? "" : `maxlength="${LIMITE_IDEE}"`}>\n${esc(texte)}</textarea>
+    <span class="am-cpt" id="cpt">${compteur()}</span>
+    <button class="b go" id="envoyer" data-a="envoyer" ${texte.trim() && !idees.occupe ? "" : "disabled"}>${T.envoyer}</button></div>${message(idees.message)}`;
+  let corps;
+  if (idees.liste === null) corps = idees.panne
+    ? `<div class="box am-seule">${message(idees.panne)}<button class="b" data-a="recharger">${T.reessayer}</button></div>`
+    : `<div class="box am-seule"><p>${T.chargement}</p></div>`;
+  else {
+    const piles = [idees.liste.filter(x => !x.faite), idees.liste.filter(x => x.faite)];
+    const titres = [`${T.proposees} · ${piles[0].length}`, `✓ ${T.faites} · ${piles[1].length}`];
+    corps = `<div class="am-choix">${titres.map((t, i) => bouton(t, "onglet", i, idees.onglet === i)).join("")}</div>
+      <div class="am-piles" data-onglet="${idees.onglet}">${piles.map((p, i) => `<section class="am-pile"><h2>${titres[i]}</h2>${
+        p.map(carteIdee).join("") || `<p class="am-rien">${i ? T.aucuneFaite : T.aucuneIdee}</p>`}</section>`).join("")}</div>`;
+  }
+  return tete + `<main class="am" data-cle="ameliorations">${saisie}${corps}</main>`;
+}
+
+function carteMdp() {
+  if (!enLigne) return `<p>${T.horsLigne}</p><a class="b" href="${SITE}">${SITE}</a>`;
+  if (idees.liste === null) return idees.panne
+    ? `${message(idees.panne)}<button class="b" data-a="recharger">${T.reessayer}</button>` : `<p>${T.chargement}</p>`;
+  const champ = (id, texte, auto, action) => `<input class="champ" type="password" id="${id}" data-libre data-entree="${action}" placeholder="${texte}" aria-label="${texte}" autocomplete="${auto}" maxlength="200">`;
+  const occupe = compte.occupe ? "disabled" : "";
+  if (!idees.admin) return `<div class="rg-mdp" data-cle="visiteur"><p>${T.connecteVisiteur}</p>
+    <div class="rg-ligne">${champ("mdp", T.mdpAdmin, "current-password", "connexion")}<button class="b go second" data-a="connexion" ${occupe}>${T.entrer}</button></div>
+    ${message(compte.message)}</div>`;
+  return `<div class="rg-mdp" data-cle="admin"><div class="rg-qui"><p>${T.connecteAdmin}</p><button class="b sm" data-a="deconnexion">${T.quitter}</button></div>
+    <h3>${T.changerMotDePasse}</h3>${champ("mdp-actuel", T.mdpActuel, "current-password", "changerMdp")}${
+    champ("mdp-nouveau", T.mdpNouveau, "new-password", "changerMdp")}${champ("mdp-encore", T.mdpEncore, "new-password", "changerMdp")}
+    <button class="b go second" data-a="changerMdp" ${occupe}>${T.modifier}</button>${message(compte.message)}</div>`;
+}
+
+function ecranReglages() {
+  const t = lireTheme();
+  const bloc = (titre, contenu) => `<section class="box rg-bloc"><h2>${titre}</h2>${contenu}</section>`;
+  const langues = Object.entries(LANGUES).map(([code, l]) =>
+    `<button class="b ${code === langue ? "on" : ""}" data-a="choisirLangue" data-v="${code}" lang="${l.html}" aria-pressed="${code === langue}">${l.nom}</button>`).join("");
+  return entete(gaucheVue()) + `<main class="rg" data-cle="reglages">${bloc(T.motDePasse, carteMdp())}
+    ${bloc(T.langue, `<div class="rg-choix">${langues}</div>`)}
+    ${bloc(T.theme, `<div class="rg-choix">${["auto", "clair", "sombre"].map(v => bouton(T.themes[v], "theme", v, t === v)).join("")}</div>`)}
+    <button class="box rg-lien" data-a="ameliorations"><span>${T.voirAmeliorations}</span><i>›</i></button>
+    <p class="mention">${T.mention}<br>${T.mentionVibe}<br>${T.mentionRaphael}</p></main>`;
+}
+
 // ---------------------------------------------------------------- événements
 
 const ACTIONS = {
   regles: () => { livreOuvert = true; },
   fermerLivre: () => { livreOuvert = false; },
-  menu: v => { menuOuvert = menuOuvert === v ? "" : v; },
+  reglages: () => ouvrir(vue === "reglages" ? "" : "reglages"),
+  ameliorations: () => ouvrir("ameliorations"),
+  jeu: () => ouvrir(""),
+  recharger: () => { idees.panne = null; charger(); },
+  onglet: v => { idees.onglet = +v; },
+  envoyer: () => envoyer(),
+  statut: v => changerStatut(+v),
+  supprimer: v => supprimer(+v),
+  connexion: () => connexion(),
+  deconnexion: () => demander("/api/deconnexion"),
+  changerMdp: () => changerMdp(),
   choisirLangue: v => {
-    menuOuvert = "";
     appliquerLangue(v);
     try { localStorage.setItem("btc-langue", v); } catch { }
   },
-  theme: v => { menuOuvert = ""; themeSession = v; try { localStorage.setItem("btc-theme", v); } catch { } appliquerTheme(); },
-  mode: v => { reglages.simulation = v === "1"; },
+  theme: v => { themeSession = v; try { localStorage.setItem("btc-theme", v); } catch { } appliquerTheme(); },
+  mode: v => { ouvrir(""); reglages.simulation = v === "1"; },
   nb: v => { reglages.n = +v; },
   humain: v => { reglages.sieges[+v].bot = false; },
   bot: v => { reglages.sieges[+v].bot = true; },
@@ -617,28 +829,15 @@ let debutSerie = null; // action du premier clic d'une série de clics rapproch�
 let appuiSurVoile = false, relacheSurVoile = false;
 document.addEventListener("pointerdown", ev => { appuiSurVoile = ev.target.classList.contains("voile"); });
 document.addEventListener("pointerup", ev => { relacheSurVoile = ev.target.classList.contains("voile"); });
-const fermerMenu = () => { if (menuOuvert) { menuOuvert = ""; rendre(); } };
 function fermerLivre() {
   if (!livreOuvert) return;
   livreOuvert = false;
   rendre();
   $('header [data-a="regles"]')?.focus();
 }
-const boutonMenu = nom => $(`header [data-a="menu"][data-v="${nom}"]`);
-document.addEventListener("keydown", ev => {
-  if (ev.key !== "Escape") return;
-  const nom = menuOuvert, dedans = nom && ev.target.closest?.(".deroulant");
-  fermerMenu();
-  if (dedans) boutonMenu(nom).focus();
-  fermerLivre();
-});
-document.addEventListener("focusout", ev => {
-  const d = ev.target.closest?.(".deroulant");
-  if (menuOuvert && d && ev.relatedTarget && !d.contains(ev.relatedTarget)) fermerMenu();
-});
+document.addEventListener("keydown", ev => { if (ev.key === "Escape") fermerLivre(); });
 document.addEventListener("click", ev => {
-  // un menu se ferme au clic à côté ; les règles aussi
-  if (!ev.target.closest(".deroulant")) fermerMenu();
+  // les règles se ferment au clic à côté
   if (ev.target.classList.contains("voile")) { if (ev.detail <= 1 && appuiSurVoile && relacheSurVoile) fermerLivre(); return; }
   // somme préremplie : un clic la sélectionne, la frappe la remplace
   const somme = ev.target.dataset?.somme;
@@ -647,14 +846,12 @@ document.addEventListener("click", ev => {
   if (!b || b.disabled || occupe) return;
   const a = b.dataset.a;
   if (ev.detail <= 1) debutSerie = a;
-  if (ev.detail === 2 && ["valider", "suivant", "arreter", "annuler", "mainBot", "cartesPosees"].includes(a)) return;
+  if (ev.detail === 2 && ["valider", "suivant", "arreter", "annuler", "mainBot", "cartesPosees", "supprimer", "statut"].includes(a)) return;
   if (ev.detail > 2 && debutSerie === "poser") return; // triple clic sur « Poser la question »
   ACTIONS[a](b.dataset.v);
   if (!SANS_RENDU.has(a)) rendre();
   if (a === "regles") $(".livre button")?.focus();
   if (a === "fermerLivre") $('header [data-a="regles"]')?.focus();
-  if (a === "choisirLangue") boutonMenu("langue").focus();
-  if (a === "theme") boutonMenu("theme").focus();
 });
 
 // un nom tient dans sa case : 18 lettres, ou une dizaine de caractères chinois
@@ -679,8 +876,12 @@ function saisir(e) {
   }
 }
 // pendant la composition d'un caractère chinois, on ne réécrit pas le champ
-document.addEventListener("input", ev => { if (!ev.isComposing) saisir(ev.target); });
-document.addEventListener("compositionend", ev => saisir(ev.target));
+document.addEventListener("input", ev => {
+  // une idée en cours de frappe est notée même pendant la composition d'un caractère : rien ne l'efface
+  if (ev.target.dataset.brouillon) noter(ev.target);
+  else if (!ev.isComposing) saisir(ev.target);
+});
+document.addEventListener("compositionend", ev => { if (!ev.target.dataset.brouillon) saisir(ev.target); });
 
 document.addEventListener("change", ev => {
   if (ev.target.id === "remplacement") { P.saisie.carte = +ev.target.value || null; P.erreur = ""; rendre(); }
@@ -702,7 +903,15 @@ document.addEventListener("keydown", ev => {
   if (ev.isComposing || ev.key !== "Enter" || ev.ctrlKey || ev.altKey || ev.metaKey) return;
   if (ev.repeat) return ev.preventDefault(); // maintenir Entrée ne valide qu'une fois
   if (ev.target.closest?.("[data-voir]")) return ev.preventDefault(); // la main se montre avec Espace seulement
-  if (menuOuvert || livreOuvert || (auClavier && ev.target.closest?.("button, a"))) return;
+  if (livreOuvert || (auClavier && ev.target.closest?.("button, a"))) return;
+  // Améliorations et Réglages : le jeu derrière ne reçoit pas Entrée ; dans la case d'idée, elle va à la ligne
+  if (vue) {
+    if (ev.target.matches?.("textarea")) return;
+    ev.preventDefault();
+    const action = ev.target.dataset?.entree;
+    if (action) { ACTIONS[action](); rendre(); }
+    return;
+  }
   ev.preventDefault();
   if (ecran === "fin" || ecran === "simulation") return; // pas de relance ni de retour par mégarde
   // à l'accueil, Entrée termine la saisie d'un champ sans lancer la partie
@@ -743,3 +952,4 @@ document.addEventListener("focusin", ev => {
 appliquerTheme();
 appliquerLangue(lireLangue());
 rendre();
+addEventListener("resize", grandir);

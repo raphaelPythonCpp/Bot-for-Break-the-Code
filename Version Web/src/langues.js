@@ -76,6 +76,21 @@ const LANGUES = {
     nbJoueurs: n => `${n} joueurs`, auMaximum: n => `${n} tours au maximum`,
     classement: "Classement", toursMoyenne: "Tours en moyenne pour trouver", aPasTrouve: "N'a pas trouvé",
     pourcent: p => `${p} %`, relancer: "Relancer", stopper: "Arrêter",
+
+    // améliorations et réglages
+    reglages: "Réglages", ameliorations: "Améliorations", voirAmeliorations: "Voir les améliorations",
+    motDePasse: "Mot de passe", connecteVisiteur: "Connecté comme <b>visiteur</b>",
+    connecteAdmin: "Connecté comme <b>administrateur</b>", mdpAdmin: "Mot de passe admin", entrer: "Entrer", quitter: "Quitter",
+    changerMotDePasse: "Changer le mot de passe", mdpActuel: "Mot de passe actuel", mdpNouveau: "Nouveau mot de passe",
+    mdpEncore: "Nouveau mot de passe, encore", modifier: "Changer",
+    anonyme: "Anonyme", tonNom: "Ton nom (facultatif)", tonIdee: "Ton idée…", sansLimite: "sans limite", envoyer: "Envoyer",
+    proposees: "Proposées", faites: "Faites", marquerFaite: "Marquer faite", remettre: "Remettre", supprimer: "Supprimer",
+    confirmerSuppression: "Confirmer la suppression", aucuneIdee: "Aucune idée pour le moment.", aucuneFaite: "Aucune idée faite.",
+    chargement: "Chargement…", reessayer: "Réessayer", injoignable: "Le serveur ne répond pas.",
+    horsLigne: "Disponible sur le site en ligne :",
+    trop: n => `Trop d'essais : réessayez dans ${n} min.`, incorrect: "Mot de passe incorrect.",
+    court: "Au moins 8 caractères.", tropLong: "Texte trop long.", sessionFinie: "Session terminée : reconnectez-vous.",
+    differents: "Les deux nouveaux mots de passe diffèrent.", change: "Mot de passe changé.",
   },
 
   en: {
@@ -138,6 +153,21 @@ const LANGUES = {
     nbJoueurs: n => `${n} players`, auMaximum: n => `${n} turns at most`,
     classement: "Ranking", toursMoyenne: "Average turns to find the code", aPasTrouve: "Did not find it",
     pourcent: p => `${p}%`, relancer: "Run again", stopper: "Stop",
+
+    // improvements and settings
+    reglages: "Settings", ameliorations: "Improvements", voirAmeliorations: "See the improvements",
+    motDePasse: "Password", connecteVisiteur: "Signed in as <b>visitor</b>",
+    connecteAdmin: "Signed in as <b>administrator</b>", mdpAdmin: "Admin password", entrer: "Sign in", quitter: "Sign out",
+    changerMotDePasse: "Change the password", mdpActuel: "Current password", mdpNouveau: "New password",
+    mdpEncore: "New password, again", modifier: "Change",
+    anonyme: "Anonymous", tonNom: "Your name (optional)", tonIdee: "Your idea…", sansLimite: "no limit", envoyer: "Send",
+    proposees: "Suggested", faites: "Done", marquerFaite: "Mark as done", remettre: "Put back", supprimer: "Delete",
+    confirmerSuppression: "Confirm deletion", aucuneIdee: "No ideas yet.", aucuneFaite: "Nothing done yet.",
+    chargement: "Loading…", reessayer: "Try again", injoignable: "The server is not responding.",
+    horsLigne: "Available on the website:",
+    trop: n => `Too many attempts: try again in ${n} min.`, incorrect: "Wrong password.",
+    court: "At least 8 characters.", tropLong: "Text too long.", sessionFinie: "Session ended: sign in again.",
+    differents: "The two new passwords differ.", change: "Password changed.",
   },
 
   zh: {
@@ -200,6 +230,21 @@ const LANGUES = {
     nbJoueurs: n => `${n} 人`, auMaximum: n => `每局最多 ${n} 回合`,
     classement: "排名", toursMoyenne: "推出密码的平均回合数", aPasTrouve: "未推出",
     pourcent: p => `${p}%`, relancer: "重新模拟", stopper: "停止",
+
+    // 改进建议和设置
+    reglages: "设置", ameliorations: "改进建议", voirAmeliorations: "查看改进建议",
+    motDePasse: "密码", connecteVisiteur: "当前身份：<b>访客</b>",
+    connecteAdmin: "当前身份：<b>管理员</b>", mdpAdmin: "管理员密码", entrer: "登录", quitter: "退出",
+    changerMotDePasse: "修改密码", mdpActuel: "当前密码", mdpNouveau: "新密码",
+    mdpEncore: "再次输入新密码", modifier: "修改",
+    anonyme: "匿名", tonNom: "你的名字（选填）", tonIdee: "你的想法……", sansLimite: "不限字数", envoyer: "发送",
+    proposees: "待处理", faites: "已完成", marquerFaite: "标记为已完成", remettre: "移回待处理", supprimer: "删除",
+    confirmerSuppression: "确认删除", aucuneIdee: "还没有想法。", aucuneFaite: "还没有完成的想法。",
+    chargement: "加载中……", reessayer: "重试", injoignable: "服务器没有响应。",
+    horsLigne: "请在线上网站使用：",
+    trop: n => `尝试次数过多，请在 ${n} 分钟后再试。`, incorrect: "密码错误。",
+    court: "至少 8 个字符。", tropLong: "文字太长。", sessionFinie: "登录已失效，请重新登录。",
+    differents: "两次输入的新密码不一致。", change: "密码已修改。",
   },
 };
 

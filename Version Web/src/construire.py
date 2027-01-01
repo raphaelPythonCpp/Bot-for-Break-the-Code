@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Construit ../index.html : le code C++ de « Version Terminal » compilé en WebAssembly (2, 3 et 4 joueurs)
 et l'interface, le tout dans un seul fichier.  Lancer après toute modification du code C++ ou de src/.
-Il faut Emscripten : em++ dans le PATH, ou la variable EMPP contenant son chemin."""
+Il faut Emscripten : em++ dans le PATH, ou la variable EMPP contenant son chemin.
+Sans Emscripten, quand seule l'interface change : --meme-moteur reprend le moteur déjà compilé dans index.html."""
 import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -37,11 +39,21 @@ def moteur(nb_joueurs, dossier):
     return js.read_text(encoding="utf-8")
 
 
+def moteurs_gardes():
+    """Le premier script de index.html : les moteurs tels qu'ils ont été compilés la dernière fois."""
+    page = SORTIE.read_text(encoding="utf-8")
+    debut = page.index("<script>") + len("<script>")
+    return page[debut:page.index("</script>", debut)]
+
+
 def main():
-    if not EMPP:
+    if "--meme-moteur" in sys.argv[1:]:
+        moteurs = moteurs_gardes()
+    elif EMPP:
+        with tempfile.TemporaryDirectory() as d:
+            moteurs = "\n".join(moteur(n, Path(d)) for n in (2, 3, 4))
+    else:
         raise SystemExit(__doc__)
-    with tempfile.TemporaryDirectory() as d:
-        moteurs = "\n".join(moteur(n, Path(d)) for n in (2, 3, 4))
     lire = lambda nom: (SRC / nom).read_text(encoding="utf-8")
     page = lire("page.html")
     for marque, contenu in (("/*STYLE*/", lire("polices.css") + lire("style.css")),
