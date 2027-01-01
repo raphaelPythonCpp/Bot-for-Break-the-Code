@@ -34,7 +34,7 @@ TABLEAUX = {
             "l'interface et le lien avec le code C++",
             "le site, prêt à l'emploi",
             "les règles traduites en chinois (non officiel)",
-            "les images du README (bouton, tableaux)")))),
+            "les images du README (bouton, tableaux, boîte)")))),
     },
     "en": {
         "bots": (("Bot", "Its question"), (
@@ -48,7 +48,7 @@ TABLEAUX = {
             "the interface and the link to the C++ code",
             "the website, ready to use",
             "the rules translated into Chinese (unofficial)",
-            "the images of the README (button, tables)")))),
+            "the images of the README (button, tables, box)")))),
     },
     "zh": {
         "bots": (("机器人", "选择的问题"), (
@@ -62,7 +62,7 @@ TABLEAUX = {
             "网页界面以及与 C++ 代码的连接",
             "可直接使用的网站",
             "规则的中文译本（非官方）",
-            "README 中的图片（按钮、表格）")))),
+            "README 中的图片（按钮、表格、桌游盒）")))),
     },
 }
 
