@@ -3,7 +3,7 @@
 <picture><source media="(max-width: 600px)" srcset="images/boite/vide.svg"><source srcset="images/boite/titre-gauche.webp 1.5x"><img src="images/boite/titre-gauche.webp" align="left" alt="Boîte du jeu Break the Code, © IELLO"></picture>
 <picture><source media="(max-width: 600px)" srcset="images/boite/vide.svg"><source srcset="images/boite/titre-droite.webp 1.5x"><img src="images/boite/titre-droite.webp" align="right" alt="Boîte du jeu Break the Code, © IELLO"></picture>
 
-<h1><div><h3><div><h3><div><h3>Bot for<br>Break the Code</h3></div></h3></div></h3></div></h1>
+<h1><div><h3><div><h3><div><h3>Bot for <br>Break the Code</h3></div></h3></div></h3></div></h1>
 
 README disponible en 3 langues : cliquez sur une langue pour ouvrir ou fermer son contenu.<br>
 README available in 3 languages: click a language to open or close it.<br>
