@@ -757,7 +757,8 @@ const ACTIONS = {
   reglages: () => ouvrir(vue === "reglages" ? "" : "reglages"),
   ameliorations: () => ouvrir("ameliorations"),
   jeu: () => ouvrir(""),
-  recharger: () => { idees.panne = null; charger(); },
+  // accès fini (cookie disparu) : seul un rechargement ramène à l'écran d'entrée
+  recharger: () => { if (idees.panne?.code === "ferme") return location.reload(); idees.panne = null; charger(); },
   onglet: v => { idees.onglet = +v; },
   envoyer: () => envoyer(),
   statut: v => changerStatut(+v),
@@ -951,5 +952,6 @@ document.addEventListener("focusin", ev => {
 
 appliquerTheme();
 appliquerLangue(lireLangue());
+try { sessionStorage.removeItem("btc-entree"); } catch { } // entré : voir entree.js
 rendre();
 addEventListener("resize", grandir);

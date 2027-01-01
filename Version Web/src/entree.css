@@ -7,6 +7,7 @@ h1{margin:0}
 .ent-form{display:flex;gap:10px;align-items:stretch;width:min(470px,100%);padding:16px 18px}
 .ent-form .champ{flex:1}
 .ent-form .b.go{padding:.6em 1.2em}
+.ent-avis:empty{margin-top:-16px} /* case toujours là pour les lecteurs d'écran, sans place quand elle est vide */
 .ent .avis{margin:0;background:var(--card);border-radius:8px;padding:.4em .8em}
 .ent .mention{margin:0}
 .ent .mention a{color:inherit;display:inline-block;padding:.35em 0}

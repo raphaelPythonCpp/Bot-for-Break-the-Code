@@ -1,6 +1,7 @@
 // Serveur de Break the Code (Cloudflare Pages + D1) : entrée par mot de passe et page « Améliorations ».
-// Toutes les adresses passent ici (_routes.json), sauf les règles chinoises en PDF. Sans mot de passe saisi,
-// le site ne montre que l'écran d'entrée (entree.html) ; le jeu reste un fichier statique.
+// Toutes les adresses passent ici (_routes.json, sans aucune exclusion : une exclusion couvre aussi « adresse/ »,
+// où Pages répond avec le jeu). Sans mot de passe saisi, le site ne montre que l'écran d'entrée (entree.html) et,
+// à leur adresse exacte, les règles chinoises en PDF ; le jeu reste un fichier statique.
 //
 //   GET    /api/idees            liste des idées, et si la personne est connectée en administrateur
 //   POST   /api/idees            { texte, nom, tactile }

@@ -92,6 +92,7 @@ const LANGUES = {
     court: "Au moins 8 caractères.", tropLong: "Texte trop long.", sessionFinie: "Session terminée : reconnectez-vous.",
     differents: "Les deux nouveaux mots de passe diffèrent.", change: "Mot de passe changé.",
     mdpReserve: "C'est le mot de passe des visiteurs : choisissez-en un autre.",
+    sansCookie: "Mot de passe juste, mais le navigateur refuse les cookies : autorisez-les pour ce site.",
     aideVisiteur: lien => `Mot de passe visiteur : sur la <a href="${lien}">page GitHub du projet</a>`,
   },
 
@@ -166,6 +167,7 @@ const LANGUES = {
     proposees: "Suggested", faites: "Done", marquerFaite: "Mark as done", remettre: "Put back", supprimer: "Delete",
     confirmerSuppression: "Confirm deletion", aucuneIdee: "No ideas yet.", aucuneFaite: "Nothing done yet.",
     mdpReserve: "That is the visitor password: choose another one.",
+    sansCookie: "Right password, but your browser blocks cookies: allow them for this site.",
     aideVisiteur: lien => `Visitor password: on the <a href="${lien}">project's GitHub page</a>`,
     chargement: "Loading…", reessayer: "Try again", injoignable: "The server is not responding.",
     horsLigne: "Available on the website:",
@@ -238,6 +240,7 @@ const LANGUES = {
     // 改进建议和设置
     reglages: "设置", ameliorations: "改进建议", voir: "查看",
     mdpReserve: "这是访客密码，请换一个。",
+    sansCookie: "密码正确，但浏览器拒绝了 Cookie：请允许本网站使用 Cookie。",
     aideVisiteur: lien => `访客密码见<a href="${lien}">项目的 GitHub 页面</a>`,
     motDePasse: "密码", connecteVisiteur: "当前身份：<b>访客</b>",
     connecteAdmin: "当前身份：<b>管理员</b>", mdpAdmin: "管理员密码", entrer: "登录", quitter: "退出",
