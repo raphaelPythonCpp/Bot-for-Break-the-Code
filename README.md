@@ -54,26 +54,24 @@ l'observateur ont tout déduit.
 Trois façons de choisir la question :
 
 <div align="center">
-
-| Bot | Sa question |
-|:--|:--|
-| Aléatoire | au hasard parmi les six |
-| Espérance | celle qui laisse en moyenne le moins de mains possibles |
-| Entropie | celle qui apporte en moyenne le plus d'information |
-
+<picture>
+<source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="images/tableaux/bots-fr-etroit-sombre.svg">
+<source media="(max-width: 600px)" srcset="images/tableaux/bots-fr-etroit.svg">
+<source media="(prefers-color-scheme: dark)" srcset="images/tableaux/bots-fr-sombre.svg">
+<img src="images/tableaux/bots-fr.svg" alt="Bot | Sa question. Aléatoire : au hasard parmi les six. Espérance : celle qui laisse en moyenne le moins de mains possibles. Entropie : celle qui apporte en moyenne le plus d&#x27;information.">
+</picture>
 </div>
 
 Tour moyen auquel un bot connaît toutes les mains (tous les bots de la table jouant de la même façon, 100 000 parties
 par case) :
 
 <div align="center">
-
-| Joueurs | Aléatoire | Espérance | Entropie |
-|:-:|:-:|:-:|:-:|
-| 2 | 15,9 | 9,6 | 9,6 |
-| 3 | 11,6 | 7,2 | 7,2 |
-| 4 | 7,9 | 4,9 | 4,9 |
-
+<picture>
+<source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="images/tableaux/tours-fr-etroit-sombre.svg">
+<source media="(max-width: 600px)" srcset="images/tableaux/tours-fr-etroit.svg">
+<source media="(prefers-color-scheme: dark)" srcset="images/tableaux/tours-fr-sombre.svg">
+<img src="images/tableaux/tours-fr.svg" alt="Joueurs | Aléatoire | Espérance | Entropie. 2 | 15,9 | 9,6 | 9,6. 3 | 11,6 | 7,2 | 7,2. 4 | 7,9 | 4,9 | 4,9.">
+</picture>
 </div>
 
 Moyennes sur les parties trouvées, soit plus de 99,7 % d'entre elles.
@@ -141,15 +139,12 @@ python3 "Version Web/src/construire.py"
 # Contenu du dépôt
 
 <div align="center">
-
-| Dossier | Contenu |
-|:--|:--|
-| `Version Terminal/` | le jeu et les bots en C++, les programmes Windows |
-| `Version Web/src/` | l'interface et le lien avec le code C++ |
-| `Version Web/index.html` | le site, prêt à l'emploi |
-| `Version Web/regles_zh-CN.pdf` | les règles traduites en chinois (non officiel) |
-| `images/` | le bouton du README |
-
+<picture>
+<source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="images/tableaux/depot-fr-etroit-sombre.svg">
+<source media="(max-width: 600px)" srcset="images/tableaux/depot-fr-etroit.svg">
+<source media="(prefers-color-scheme: dark)" srcset="images/tableaux/depot-fr-sombre.svg">
+<img src="images/tableaux/depot-fr.svg" alt="Dossier | Contenu. Version Terminal/ : le jeu et les bots en C++, les programmes Windows. Version Web/src/ : l&#x27;interface et le lien avec le code C++. Version Web/index.html : le site, prêt à l&#x27;emploi. Version Web/regles_zh-CN.pdf : les règles traduites en chinois (non officiel). images/ : les images du README (bouton, tableaux).">
+</picture>
 </div>
 
 # Vibe Codage
@@ -212,25 +207,23 @@ worked everything out.
 Three ways of choosing a question:
 
 <div align="center">
-
-| Bot | Its question |
-|:--|:--|
-| Random | any of the six |
-| Expectation | the one that leaves the fewest possible hands on average |
-| Entropy | the one that brings the most information on average |
-
+<picture>
+<source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="images/tableaux/bots-en-etroit-sombre.svg">
+<source media="(max-width: 600px)" srcset="images/tableaux/bots-en-etroit.svg">
+<source media="(prefers-color-scheme: dark)" srcset="images/tableaux/bots-en-sombre.svg">
+<img src="images/tableaux/bots-en.svg" alt="Bot | Its question. Random : any of the six. Expectation : the one that leaves the fewest possible hands on average. Entropy : the one that brings the most information on average.">
+</picture>
 </div>
 
 Average turn at which a bot knows every hand (all bots at the table playing the same way, 100,000 games per cell):
 
 <div align="center">
-
-| Players | Random | Expectation | Entropy |
-|:-:|:-:|:-:|:-:|
-| 2 | 15.9 | 9.6 | 9.6 |
-| 3 | 11.6 | 7.2 | 7.2 |
-| 4 | 7.9 | 4.9 | 4.9 |
-
+<picture>
+<source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="images/tableaux/tours-en-etroit-sombre.svg">
+<source media="(max-width: 600px)" srcset="images/tableaux/tours-en-etroit.svg">
+<source media="(prefers-color-scheme: dark)" srcset="images/tableaux/tours-en-sombre.svg">
+<img src="images/tableaux/tours-en.svg" alt="Players | Random | Expectation | Entropy. 2 | 15.9 | 9.6 | 9.6. 3 | 11.6 | 7.2 | 7.2. 4 | 7.9 | 4.9 | 4.9.">
+</picture>
 </div>
 
 Averages over the games in which the bot found every hand, which is more than 99.7% of them.
@@ -297,15 +290,12 @@ python3 "Version Web/src/construire.py"
 # What is in the repository
 
 <div align="center">
-
-| Folder | Contents |
-|:--|:--|
-| `Version Terminal/` | the game and the bots in C++, the Windows programs |
-| `Version Web/src/` | the interface and the link to the C++ code |
-| `Version Web/index.html` | the website, ready to use |
-| `Version Web/regles_zh-CN.pdf` | the rules translated into Chinese (unofficial) |
-| `images/` | the button of the README |
-
+<picture>
+<source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="images/tableaux/depot-en-etroit-sombre.svg">
+<source media="(max-width: 600px)" srcset="images/tableaux/depot-en-etroit.svg">
+<source media="(prefers-color-scheme: dark)" srcset="images/tableaux/depot-en-sombre.svg">
+<img src="images/tableaux/depot-en.svg" alt="Folder | Contents. Version Terminal/ : the game and the bots in C++, the Windows programs. Version Web/src/ : the interface and the link to the C++ code. Version Web/index.html : the website, ready to use. Version Web/regles_zh-CN.pdf : the rules translated into Chinese (unofficial). images/ : the images of the README (button, tables).">
+</picture>
 </div>
 
 # Vibe coding
@@ -361,25 +351,23 @@ Courier Prime (SIL OFL).
 三种选问题的方式：
 
 <div align="center">
-
-| 机器人 | 选择的问题 |
-|:--|:--|
-| 随机 | 在 6 张卡中随机选一张 |
-| 期望 | 平均而言剩下的可能手牌最少的问题 |
-| 熵 | 平均而言带来信息最多的问题 |
-
+<picture>
+<source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="images/tableaux/bots-zh-etroit-sombre.svg">
+<source media="(max-width: 600px)" srcset="images/tableaux/bots-zh-etroit.svg">
+<source media="(prefers-color-scheme: dark)" srcset="images/tableaux/bots-zh-sombre.svg">
+<img src="images/tableaux/bots-zh.svg" alt="机器人 | 选择的问题. 随机 : 在 6 张卡中随机选一张. 期望 : 平均而言剩下的可能手牌最少的问题. 熵 : 平均而言带来信息最多的问题.">
+</picture>
 </div>
 
 机器人推出全部手牌时的平均回合数（同桌机器人用同一种方式，每格模拟 100,000 局）：
 
 <div align="center">
-
-| 人数 | 随机 | 期望 | 熵 |
-|:-:|:-:|:-:|:-:|
-| 2 | 15.9 | 9.6 | 9.6 |
-| 3 | 11.6 | 7.2 | 7.2 |
-| 4 | 7.9 | 4.9 | 4.9 |
-
+<picture>
+<source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="images/tableaux/tours-zh-etroit-sombre.svg">
+<source media="(max-width: 600px)" srcset="images/tableaux/tours-zh-etroit.svg">
+<source media="(prefers-color-scheme: dark)" srcset="images/tableaux/tours-zh-sombre.svg">
+<img src="images/tableaux/tours-zh.svg" alt="人数 | 随机 | 期望 | 熵. 2 | 15.9 | 9.6 | 9.6. 3 | 11.6 | 7.2 | 7.2. 4 | 7.9 | 4.9 | 4.9.">
+</picture>
 </div>
 
 只统计成功推出的对局，占全部对局的 99.7% 以上。
@@ -441,15 +429,12 @@ python3 "Version Web/src/construire.py"
 # 仓库内容
 
 <div align="center">
-
-| 文件夹 | 内容 |
-|:--|:--|
-| `Version Terminal/` | C++ 编写的游戏和机器人，Windows 程序 |
-| `Version Web/src/` | 网页界面以及与 C++ 代码的连接 |
-| `Version Web/index.html` | 可直接使用的网站 |
-| `Version Web/regles_zh-CN.pdf` | 规则的中文译本（非官方） |
-| `images/` | README 中的按钮 |
-
+<picture>
+<source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="images/tableaux/depot-zh-etroit-sombre.svg">
+<source media="(max-width: 600px)" srcset="images/tableaux/depot-zh-etroit.svg">
+<source media="(prefers-color-scheme: dark)" srcset="images/tableaux/depot-zh-sombre.svg">
+<img src="images/tableaux/depot-zh.svg" alt="文件夹 | 内容. Version Terminal/ : C++ 编写的游戏和机器人，Windows 程序. Version Web/src/ : 网页界面以及与 C++ 代码的连接. Version Web/index.html : 可直接使用的网站. Version Web/regles_zh-CN.pdf : 规则的中文译本（非官方）. images/ : README 中的图片（按钮、表格）.">
+</picture>
 </div>
 
 # Vibe Coding
