@@ -104,9 +104,19 @@ sa fenêtre dès qu'il se termine : on ne voit pas les résultats, en particulie
 Pour recompiler, régler `nbJoueurs` (2, 3 ou 4) dans [`main.h`](Version%20Terminal/main.h), puis, depuis le dossier
 `Version Terminal` :
 
+Version complète :
+
 ```
-g++ -std=c++17 -O2 -static main.cpp jeu.cpp bot.cpp input.cpp questions.cpp -o breakthecode_complet
+g++ -std=c++17 -O2 -static main.cpp jeu.cpp bot.cpp input.cpp questions.cpp -o breakthecode_4joueurs_complet
 ```
+
+Version légère :
+
+```
+g++ -std=c++17 -O2 main.cpp jeu.cpp bot.cpp input.cpp questions.cpp -o breakthecode_4joueurs
+```
+
+Dans le nom du fichier, remplacer 4 par le nombre de joueurs réglé.
 
 ## Version web
 
@@ -241,9 +251,19 @@ its window as soon as it ends, so you cannot see the results, especially those o
 Menus and messages are in French (the questions are shown in English). To rebuild, set `nbJoueurs` (2, 3 or 4) in
 [`main.h`](Version%20Terminal/main.h), then, from the `Version Terminal` folder:
 
+Full version:
+
 ```
-g++ -std=c++17 -O2 -static main.cpp jeu.cpp bot.cpp input.cpp questions.cpp -o breakthecode_complet
+g++ -std=c++17 -O2 -static main.cpp jeu.cpp bot.cpp input.cpp questions.cpp -o breakthecode_4joueurs_complet
 ```
+
+Light version:
+
+```
+g++ -std=c++17 -O2 main.cpp jeu.cpp bot.cpp input.cpp questions.cpp -o breakthecode_4joueurs
+```
+
+In the file name, replace 4 with the number of players you set.
 
 ## Web version
 
@@ -365,9 +385,19 @@ Courier Prime (SIL OFL).
 
 程序界面为法文（问题文字为英文）。如需重新编译，请在 [`main.h`](Version%20Terminal/main.h) 中把 `nbJoueurs` 设为 2、3 或 4，然后在 `Version Terminal` 文件夹中运行：
 
+完整版：
+
 ```
-g++ -std=c++17 -O2 -static main.cpp jeu.cpp bot.cpp input.cpp questions.cpp -o breakthecode_complet
+g++ -std=c++17 -O2 -static main.cpp jeu.cpp bot.cpp input.cpp questions.cpp -o breakthecode_4joueurs_complet
 ```
+
+轻量版：
+
+```
+g++ -std=c++17 -O2 main.cpp jeu.cpp bot.cpp input.cpp questions.cpp -o breakthecode_4joueurs
+```
+
+请把文件名中的 4 换成您设置的人数。
 
 ## 网页版
 
