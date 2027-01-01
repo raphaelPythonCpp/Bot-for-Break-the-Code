@@ -1,8 +1,15 @@
 <div align="center">
 
-**Français** · [English](README.en.md) · [中文](README.zh-CN.md)
-
 # Bot for Break the Code
+
+<!-- Photos et vidéos à ajouter ici : visibles sans déplier une langue -->
+
+</div>
+
+<details name="langue">
+<summary><b>Français</b></summary>
+
+<div align="center">
 
 **Le jeu de déduction, avec des bots qui trouvent le code**
 
@@ -10,11 +17,9 @@
 
 Rien à installer (page d'environ 1 Mo à charger) · ordinateur, tablette ou téléphone · 2 à 4 joueurs · français, anglais, chinois
 
-<!-- Photos et vidéos à ajouter ici -->
-
 </div>
 
-*The deduction game Break the Code on the web and in a terminal, with bots written in C++. Unofficial fan project — [read in English](README.en.md).*
+*The deduction game Break the Code on the web and in a terminal, with bots written in C++. Unofficial fan project.*
 
 ---
 
@@ -107,3 +112,202 @@ python3 "Version Web/src/construire.py"
 *Break the Code* est un jeu de Ryohei Kurahashi, édité par IELLO ; son nom est une marque de l'éditeur. Ce projet
 personnel n'est pas officiel et n'a aucun lien avec l'auteur ni l'éditeur. Polices : Roboto (Apache 2.0) et Courier
 Prime (SIL OFL).
+
+</details>
+
+<details name="langue">
+<summary><b>English</b></summary>
+
+<div align="center">
+
+**The deduction game, with bots that crack the code**
+
+<a href="https://bot-for-break-the-code.pages.dev"><img src="images/jouer-en.svg" width="228" height="60" alt="Play online"></a>
+
+Nothing to install (about 1 MB to load) · computer, tablet or phone · 2 to 4 players · English, French, Chinese
+
+</div>
+
+*Break the Code on the web and in a terminal, with bots written in C++. Unofficial fan project.*
+
+---
+
+## The game in brief
+
+Twenty tiles numbered 0 to 9, black or white (both 5s are green). Each player gets 5 tiles (4 with four players),
+sorted in ascending order and hidden from the others. Six Question cards lie on the table: on your turn you pick one,
+the players answer, and everyone cross-checks the clues. The aim is to work out your opponent's tiles with two players,
+or the tiles left in the middle with three or four.
+
+Official rules: [in English](https://iellogames.com/wp-content/uploads/2019/08/Break-the-Code_Rulebook_EN_Light.pdf) (PDF, 10.4 MB) · [in French](https://iello.fr/wp-content/uploads/2019/08/BTC_rulebook_FR.pdf) (PDF, 10.5 MB)
+
+## What the program does
+
+- **Play** with other people, against bots, or both.
+- **With or without the physical game**: the app deals the tiles and cards, or follows a game played on a real table.
+- **Deduce**: after every answer, each bot rules out the hands that contradict it, then those that clash with tiles
+  already known for certain. An outside observer does the same without knowing any hand.
+- **Simulate** up to a million games between bots, and rank them.
+- **Pick your language** on the website: English (UK), French or simplified Chinese, with the rules in that language
+  (the publisher offers no rules in Chinese, so the site gives its own summary).
+
+Guesses are made between the players: the program does not check them. A game ends once the bots and the observer have
+worked everything out.
+
+## The bots
+
+Three ways of choosing a question:
+
+| Bot | Its question |
+|---|---|
+| Random | any of the six |
+| Expectation | the one that leaves the fewest possible hands on average |
+| Entropy | the one that brings the most information on average |
+
+Average turn at which a bot knows every hand (all bots at the table playing the same way, 100,000 games per cell):
+
+| Players | Random | Expectation | Entropy |
+|:-:|:-:|:-:|:-:|
+| 2 | 15.9 | 9.6 | 9.6 |
+| 3 | 11.6 | 7.2 | 7.2 |
+| 4 | 7.9 | 4.9 | 4.9 |
+
+Averages over the games in which the bot found every hand, which is more than 99.7% of them.
+
+## Terminal version (Windows)
+
+[`breakthecode_complet.exe`](Version%20Terminal/breakthecode_complet.exe) (2.9 MB to download, the same on disk: nothing
+to install) runs on its own on a 64-bit PC. Its menus and messages are in French (the questions are shown in English) and it is built for **4 players**: for 2 or 3, change
+`nbJoueurs` in [`main.h`](Version%20Terminal/main.h) and rebuild from the `Version Terminal` folder:
+
+```
+g++ -std=c++17 -O2 -static main.cpp jeu.cpp bot.cpp input.cpp questions.cpp -o breakthecode_complet
+```
+
+## Web version
+
+The page uses the same C++ code, unchanged, compiled to WebAssembly with [Emscripten](https://emscripten.org/).
+Everything fits in a single 2.1 MB file, [`index.html`](Version%20Web/index.html), which also opens offline.
+
+```
+python3 "Version Web/src/construire.py"
+```
+
+## What is in the repository
+
+| Folder | Contents |
+|---|---|
+| `Version Terminal/` | the game and the bots in C++, the Windows program |
+| `Version Web/src/` | the interface and the link to the C++ code |
+| `Version Web/index.html` | the website, ready to use |
+| `images/` | the button of the READMEs |
+
+## Vibe coding
+
+- **Model and period**: vibe coded by Raphaël Garivier using Claude Sonnet 5.6 (High) from December 2026 to January 2027.
+- **What was vibe coded**: the web version (design proposals, interface, link to the C++ code, translations, summary of
+  the rules in Chinese) and this README with its translations.
+- **What Raphaël did personally**: the C++ game in `Version Terminal/` (rules, deductions, bots, simulations, terminal
+  version; only the hidden display of hands was largely written with an AI), as well as the ideas, choices and change
+  requests for the web version.
+
+---
+
+*Break the Code* is a game by Ryohei Kurahashi, published by IELLO; its name is a trademark of the publisher. This
+personal project is not official and has no link with the designer or the publisher. Fonts: Roboto (Apache 2.0) and
+Courier Prime (SIL OFL).
+
+</details>
+
+<details name="langue">
+<summary><b>中文</b></summary>
+
+<div align="center">
+
+**推理桌游，配有能破解密码的机器人**
+
+<a href="https://bot-for-break-the-code.pages.dev"><img src="images/jouer-zh.svg" width="209" height="60" alt="在线游玩"></a>
+
+无需安装（加载约 1 MB）· 电脑、平板或手机 · 2 至 4 人 · 中文、英文、法文
+
+</div>
+
+*网页版和终端版的桌游 Break the Code，机器人用 C++ 编写。非官方爱好者项目。*
+
+---
+
+## 游戏简介
+
+20 张数字牌，数字从 0 到 9，分黑、白两色（两张 5 是绿色）。每人拿 5 张（4 人时 4 张），按从小到大排好，不让别人看到。桌上放着 6 张问题卡：轮到自己时选一张提问，其他人回答，大家据此推理。2 人时目标是猜出对手的牌，3 或 4 人时则是猜出扣在中央的牌。
+
+官方规则（没有中文版）：[英文版](https://iellogames.com/wp-content/uploads/2019/08/Break-the-Code_Rulebook_EN_Light.pdf)（PDF，10.4 MB）· [法文版](https://iello.fr/wp-content/uploads/2019/08/BTC_rulebook_FR.pdf)（PDF，10.5 MB）
+
+## 功能
+
+- **对局**：真人之间、对战机器人，或两者混合。
+- **有没有实体桌游都能玩**：由网页发牌和管理问题卡，或者配合真实的桌游进行记录和推理。
+- **推理**：每次回答后，各机器人先排除与回答矛盾的手牌，再排除与已确定的牌冲突的手牌。另有一位不知道任何手牌的旁观者做同样的推理。
+- **模拟**：机器人之间最多模拟一百万局，并给出排名。
+- **选择语言**：网站提供中文（简体）、英文（英式）和法文，规则按所选语言显示（出版社未提供中文规则，因此网站提供自己写的简介）。
+
+猜牌由玩家之间进行，程序不做判定。当机器人和旁观者都推出全部手牌时，对局结束。
+
+## 机器人
+
+三种选问题的方式：
+
+| 机器人 | 选择的问题 |
+|---|---|
+| 随机 | 在 6 张卡中随机选一张 |
+| 期望 | 平均而言剩下的可能手牌最少的问题 |
+| 熵 | 平均而言带来信息最多的问题 |
+
+机器人推出全部手牌时的平均回合数（同桌机器人用同一种方式，每格模拟 100,000 局）：
+
+| 人数 | 随机 | 期望 | 熵 |
+|:-:|:-:|:-:|:-:|
+| 2 | 15.9 | 9.6 | 9.6 |
+| 3 | 11.6 | 7.2 | 7.2 |
+| 4 | 7.9 | 4.9 | 4.9 |
+
+只统计成功推出的对局，占全部对局的 99.7% 以上。
+
+## 终端版（Windows）
+
+[`breakthecode_complet.exe`](Version%20Terminal/breakthecode_complet.exe)（下载 2.9 MB，占用空间相同，无需安装）可在
+64 位电脑上直接运行。程序界面为法文（问题文字为英文），按 **4 人** 编译：如需 2 或 3 人，请修改
+[`main.h`](Version%20Terminal/main.h) 中的 `nbJoueurs`，并在 `Version Terminal` 文件夹中重新编译：
+
+```
+g++ -std=c++17 -O2 -static main.cpp jeu.cpp bot.cpp input.cpp questions.cpp -o breakthecode_complet
+```
+
+## 网页版
+
+网页直接使用同一套 C++ 代码（未作修改），用 [Emscripten](https://emscripten.org/) 编译为 WebAssembly。全部内容都在一个
+2.1 MB 的文件 [`index.html`](Version%20Web/index.html) 中，离线也能打开。
+
+```
+python3 "Version Web/src/construire.py"
+```
+
+## 仓库内容
+
+| 文件夹 | 内容 |
+|---|---|
+| `Version Terminal/` | C++ 编写的游戏和机器人，Windows 程序 |
+| `Version Web/src/` | 网页界面以及与 C++ 代码的连接 |
+| `Version Web/index.html` | 可直接使用的网站 |
+| `images/` | README 中的按钮 |
+
+## Vibe Coding
+
+- **模型与时间**：由 Raphaël Garivier 使用 Claude Sonnet 5.6 (High) 以 vibe coding 方式制作（2026 年 12 月至 2027 年 1 月）。
+- **AI 生成的部分**：网页版（设计方案、界面、与 C++ 代码的连接、翻译、中文规则简介），以及本 README 及其译文。
+- **Raphaël 本人完成的部分**：`Version Terminal/` 中的 C++ 游戏（规则、推理、机器人、模拟、终端版；只有隐藏手牌的显示部分主要借助 AI 编写），以及网页版的创意、选择和修改要求。
+
+---
+
+*Break the Code* 是 Ryohei Kurahashi 设计、IELLO 出版的桌游，其名称是出版社的商标。本个人项目并非官方作品，与设计者和出版社均无关联。字体：Roboto（Apache 2.0）和 Courier Prime（SIL OFL）。
+
+</details>
