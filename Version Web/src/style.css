@@ -82,6 +82,13 @@ main{flex:1;width:100%;max-width:1700px;margin:0 auto;padding:16px;display:flex;
 .changer{align-self:flex-start}
 @media (max-height:640px){.sieges{min-height:200px}}
 
+/* trois onglets : bandeau resserré pour qu'ils restent sur une ligne */
+@media (min-width:761px) and (max-width:1040px){
+  header{column-gap:6px;padding-left:8px;padding-right:8px}
+  header .gauche{gap:5px}
+  header .gauche .b{padding:.4em .5em;font-size:.85em}
+  .br{font-size:2em}
+}
 /* ---------- bouton des réglages ---------- */
 header .rond{width:2.5em;height:2.5em;flex:none;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
 .rond svg{width:1.4em;height:1.4em}
@@ -118,7 +125,7 @@ header .rond{width:2.5em;height:2.5em;flex:none;padding:0;border-radius:50%;disp
 .am-pile{display:flex;flex-direction:column;gap:10px;min-width:0}
 .am-pile h2{color:#fff;font-size:1.3em;text-align:center;padding:4px 0;border-bottom:3px solid #fff5}
 .am-rien{color:#fff;text-align:center;opacity:.85}
-.am-idee{align-items:flex-start}
+.q.am-idee{align-items:flex-start}
 .am-corps{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
 .am-corps p{white-space:pre-wrap;overflow-wrap:anywhere}
 .am-corps small{overflow-wrap:anywhere}
@@ -289,3 +296,4 @@ th,td{border-bottom:1px solid var(--line);padding:3px 8px}
   .nom{padding:2px}
   .nom input{padding:0}
 }
+@media (max-width:340px){header .gauche{gap:4px}header .gauche .b{padding-left:.5em;padding-right:.5em}}

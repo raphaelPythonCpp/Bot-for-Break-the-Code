@@ -21,3 +21,4 @@ CREATE TABLE IF NOT EXISTS btc_essais (
   debut INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS btc_essais_debut ON btc_essais(debut);
+CREATE INDEX IF NOT EXISTS btc_idees_faite ON btc_idees(faite, id);

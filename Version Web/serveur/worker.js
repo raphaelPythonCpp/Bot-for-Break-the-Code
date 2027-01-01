@@ -17,18 +17,23 @@ const COOKIE = 'btc_session';
 const DUREE = 7 * 86400;
 const LIMITE_TEXTE = 1000, LIMITE_NOM = 30, NOUVEAU_MIN = 8;
 const CORPS_VISITEUR = 20000, CORPS_ADMIN = 1000000; // la base refuse de toute façon un texte de 2 Mo
-const LISTE = 500;
+const PROPOSEES = 300, FAITES = 200, GARDE = 30; // idées montrées par pile ; secondes de cache de la liste
+const APPAREIL = 'btc_appareil';
 // [nombre, durée en secondes] : par adresse, puis pour tout le site (les écritures gratuites de D1 sont comptées)
-const LIMITES = { idee: [[5, 900], [200, 86400]], mdp: [[5, 900], [40, 3600]] };
+// [portée, nombre, durée] : « ip » et « jour » par adresse, « site » pour tout le monde
+const LIMITES = { idee: [['ip', 5, 900], ['jour', 20, 86400], ['site', 200, 86400]],
+  mdp: [['ip', 5, 900], ['site', 40, 3600]], connu: [['ip', 5, 900]] };
 
 const encodeur = new TextEncoder();
 const maintenant = () => Math.floor(Date.now() / 1000);
 
-const repondre = (status, corps, entetes = {}) => new Response(JSON.stringify(corps), {
-  status,
-  headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store',
-    'x-content-type-options': 'nosniff', ...entetes },
-});
+const ENTETES = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' };
+const repondre = (status, corps, entetes = {}) => new Response(JSON.stringify(corps), { status, headers: { ...ENTETES, ...entetes } });
+const avecCookies = (corps, ...cookies) => {
+  const h = new Headers(ENTETES);
+  for (const c of cookies) h.append('set-cookie', c);
+  return new Response(JSON.stringify(corps), { headers: h });
+};
 const erreur = (status, code, plus = {}, entetes = {}) => repondre(status, { erreur: code, ...plus }, entetes);
 
 const base64 = octets => btoa(String.fromCharCode(...new Uint8Array(octets)))
@@ -68,6 +73,15 @@ async function estAdmin(request, env) {
 
 const cookie = (valeur, duree) => `${COOKIE}=${valeur}; Path=/api; Max-Age=${duree}; HttpOnly; Secure; SameSite=Strict`;
 
+async function appareilConnu(request, env, empreinte) {
+  const m = new RegExp(`(?:^|;)\\s*${APPAREIL}=([A-Za-z0-9_-]{22})\\.([A-Za-z0-9_-]{43})(?:;|$)`).exec(request.headers.get('cookie') || '');
+  return m && egal(m[2], await hmac(env, `appareil|${m[1]}|${empreinte}`)) ? m[1] : null;
+}
+async function cookieAppareil(env, empreinte) {
+  const id = base64(crypto.getRandomValues(new Uint8Array(16)));
+  return `${APPAREIL}=${id}.${await hmac(env, `appareil|${id}|${empreinte}`)}; Path=/api; Max-Age=31536000; HttpOnly; Secure; SameSite=Strict`;
+}
+
 async function ouvrirSession(env) {
   const jeton = base64(crypto.getRandomValues(new Uint8Array(32)));
   const t = maintenant();
@@ -76,7 +90,7 @@ async function ouvrirSession(env) {
     env.DB.prepare('INSERT INTO btc_sessions (empreinte, fin) VALUES (?1, ?2)')
       .bind(await hmac(env, 'session|' + jeton), t + DUREE),
   ]);
-  return { 'set-cookie': cookie(jeton, DUREE) };
+  return cookie(jeton, DUREE);
 }
 
 // Une adresse IPv6 change facilement à l'intérieur de son préfixe /64 : on limite le préfixe entier.
@@ -98,20 +112,20 @@ const COMPTER = 'INSERT INTO btc_essais (cle, n, debut) VALUES (?1, 1, ?2) ' +
 
 // Compte un essai AVANT de répondre (des requêtes simultanées ne passent pas la limite). Rend les clés comptées,
 // ou le nombre de secondes à attendre.
-async function compter(env, request, quoi) {
+async function compter(env, request, quoi, connu = null) {
   const t = maintenant();
   const ip = prefixeIp(request.headers.get('cf-connecting-ip') || 'inconnue');
-  const cles = [`${quoi}|${ip}`, `${quoi}|*`];
-  const limites = LIMITES[quoi];
+  const limites = LIMITES[connu ? 'connu' : quoi];
+  const cles = limites.map(([p]) => connu ? `${quoi}|a|${connu}` : p === 'site' ? `${quoi}|*` : `${quoi}|${p === 'jour' ? 'j|' : ''}${ip}`);
   // Déjà bloqué : réponse sans rien écrire, pour qu'un flot de requêtes n'épuise pas les écritures.
-  const { results } = await env.DB.prepare('SELECT cle, n, debut FROM btc_essais WHERE cle IN (?1, ?2)')
-    .bind(...cles).all();
-  for (const [i, [max, fenetre]] of limites.entries()) {
+  const { results } = await env.DB.prepare('SELECT cle, n, debut FROM btc_essais WHERE cle IN (SELECT value FROM json_each(?1))')
+    .bind(JSON.stringify(cles)).all();
+  for (const [i, [, max, fenetre]] of limites.entries()) {
     const r = results.find(x => x.cle === cles[i]);
     if (r && r.n >= max && t - r.debut < fenetre) return { attente: Math.max(1, r.debut + fenetre - t) };
   }
   await env.DB.prepare('DELETE FROM btc_essais WHERE debut < ?1').bind(t - 86400).run();
-  for (const [i, [max, fenetre]] of limites.entries()) {
+  for (const [i, [, max, fenetre]] of limites.entries()) {
     const r = await env.DB.prepare(COMPTER).bind(cles[i], t, fenetre).first();
     if (r.n > max) return { attente: Math.max(1, r.debut + fenetre - t) };
   }
@@ -153,39 +167,61 @@ const longueur = s => [...s].length;
 
 const idee = r => ({ id: r.id, texte: r.texte, nom: r.nom, appareil: r.appareil, cree: r.cree, faite: r.faite === 1 });
 
+const cleListe = request => new Request(new URL('/api/idees', request.url));
+const oublier = request => caches.default.delete(cleListe(request));
+
+async function piles(env) {
+  const pile = 'SELECT * FROM (SELECT * FROM btc_idees WHERE faite = ?1 ORDER BY id DESC LIMIT ?2)';
+  const r = await env.DB.batch([env.DB.prepare(pile).bind(0, PROPOSEES), env.DB.prepare(pile).bind(1, FAITES)]);
+  return JSON.stringify(r.flatMap(x => x.results).sort((a, b) => b.id - a.id).map(idee));
+}
+
 async function lister(request, env) {
-  const { results } = await env.DB.prepare('SELECT * FROM btc_idees ORDER BY id DESC LIMIT ?1').bind(LISTE).all();
-  return repondre(200, { admin: await estAdmin(request, env), idees: results.map(idee) });
+  const admin = await estAdmin(request, env);
+  let liste = null;
+  const garde = admin ? null : await caches.default.match(cleListe(request));
+  if (garde) liste = await garde.text();
+  else {
+    liste = await piles(env);
+    if (!admin) await caches.default.put(cleListe(request), new Response(liste, { headers: { 'cache-control': `max-age=${GARDE}` } }));
+  }
+  return new Response(`{"admin":${admin},"idees":${liste}}`, { headers: ENTETES });
 }
 
 async function ajouter(request, env) {
   const admin = await estAdmin(request, env);
+  // la page se croit en administrateur mais la session a pris fin : le dire, au lieu de traiter en visiteur
+  if (!admin && request.headers.has('x-btc-admin')) return erreur(403, 'interdit');
   const corps = await lire(request, admin ? CORPS_ADMIN : CORPS_VISITEUR);
   if (!corps) return erreur(413, 'demande');
   if (typeof corps.texte !== 'string' || (corps.nom !== undefined && typeof corps.nom !== 'string'))
     return erreur(400, 'demande');
-  const texte = nettoyer(corps.texte);
+  let texte = nettoyer(corps.texte);
   const nom = nettoyer(corps.nom || '').replace(/\s+/g, ' ');
-  if (!texte) return erreur(400, 'vide');
+  if (!texte.replace(/[\p{Cf}\s]/gu, '')) return erreur(400, 'vide');
   if (!admin) {
     if (longueur(texte) > LIMITE_TEXTE || longueur(nom) > LIMITE_NOM) return erreur(400, 'long');
+    const lignes = texte.replace(/\n{3,}/g, '\n\n').split('\n'); // 30 lignes au plus : une carte reste lisible
+    texte = [...lignes.slice(0, 29), lignes.slice(29).join(' ')].join('\n').trim();
     const limite = await compter(env, request, 'idee');
     if (limite.attente) return trop(limite.attente);
   }
   const r = await env.DB.prepare('INSERT INTO btc_idees (texte, nom, appareil, cree) VALUES (?1, ?2, ?3, ?4) RETURNING *')
     .bind(texte, nom, appareil(request.headers.get('user-agent') || '', corps.tactile === true), maintenant()).first();
+  await oublier(request);
   return repondre(201, { idee: idee(r) });
 }
 
 async function connexion(request, env) {
   const corps = await lire(request, 2000);
   if (!corps || typeof corps.mdp !== 'string' || !corps.mdp || corps.mdp.length > 200) return erreur(400, 'demande');
-  const limite = await compter(env, request, 'mdp');
+  const empreinte = await attendu(env);
+  const limite = await compter(env, request, 'mdp', await appareilConnu(request, env, empreinte));
   if (limite.attente) return trop(limite.attente);
-  if (!egal(await hmac(env, 'mdp|' + corps.mdp), await attendu(env))) return erreur(401, 'incorrect');
+  if (!egal(await hmac(env, 'mdp|' + corps.mdp), empreinte)) return erreur(401, 'incorrect');
   // Une réussite rend son essai, sans effacer les échecs.
   await env.DB.batch(limite.cles.map(c => env.DB.prepare('UPDATE btc_essais SET n = n - 1 WHERE cle = ?1 AND n > 0').bind(c)));
-  return repondre(200, { admin: true }, await ouvrirSession(env));
+  return avecCookies({ admin: true }, await cookieAppareil(env, empreinte), await ouvrirSession(env));
 }
 
 async function deconnexion(request, env) {
@@ -199,29 +235,33 @@ async function changer(request, env) {
   const corps = await lire(request, 2000);
   if (!corps || typeof corps.actuel !== 'string' || typeof corps.nouveau !== 'string') return erreur(400, 'demande');
   if (corps.nouveau.length < NOUVEAU_MIN || corps.nouveau.length > 200) return erreur(400, 'court');
-  const limite = await compter(env, request, 'mdp');
+  const empreinte = await attendu(env);
+  const limite = await compter(env, request, 'mdp', await appareilConnu(request, env, empreinte));
   if (limite.attente) return trop(limite.attente);
-  if (!egal(await hmac(env, 'mdp|' + corps.actuel), await attendu(env))) return erreur(401, 'incorrect');
+  if (!egal(await hmac(env, 'mdp|' + corps.actuel), empreinte)) return erreur(401, 'incorrect');
+  const neuve = await hmac(env, 'mdp|' + corps.nouveau);
   // Le nouveau mot de passe ferme toutes les sessions, puis en rouvre une ici.
   await env.DB.batch([
     env.DB.prepare("INSERT INTO btc_mdp (niveau, empreinte, maj) VALUES ('admin', ?1, ?2) " +
-      'ON CONFLICT(niveau) DO UPDATE SET empreinte = ?1, maj = ?2').bind(await hmac(env, 'mdp|' + corps.nouveau), maintenant()),
+      'ON CONFLICT(niveau) DO UPDATE SET empreinte = ?1, maj = ?2').bind(neuve, maintenant()),
     env.DB.prepare('DELETE FROM btc_sessions'),
     ...limite.cles.map(c => env.DB.prepare('UPDATE btc_essais SET n = n - 1 WHERE cle = ?1 AND n > 0').bind(c)),
   ]);
-  return repondre(200, { admin: true }, await ouvrirSession(env));
+  return avecCookies({ admin: true }, await cookieAppareil(env, neuve), await ouvrirSession(env));
 }
 
 async function modifier(request, env, id) {
   if (!await estAdmin(request, env)) return erreur(403, 'interdit');
   if (request.method === 'DELETE') {
     const r = await env.DB.prepare('DELETE FROM btc_idees WHERE id = ?1 RETURNING id').bind(id).first();
+    await oublier(request);
     return r ? repondre(200, { id: r.id }) : erreur(404, 'absente');
   }
   const corps = await lire(request, 200);
   if (!corps || typeof corps.faite !== 'boolean') return erreur(400, 'demande');
   const r = await env.DB.prepare('UPDATE btc_idees SET faite = ?2 WHERE id = ?1 RETURNING *')
     .bind(id, corps.faite ? 1 : 0).first();
+  await oublier(request);
   return r ? repondre(200, { idee: idee(r) }) : erreur(404, 'absente');
 }
 

@@ -508,7 +508,7 @@ function lancerSimulation(types) {
     lot = Math.max(1, Math.round(nb * 150 / Math.max(ms, 1))); // environ un rafraîchissement toutes les 150 ms
     moi.duree = performance.now() - debut;
     moi.etat = moteur.etat();
-    rendre();
+    if (!vue) rendre(); // sous Améliorations ou Réglages, rien à redessiner
     if (moi.faites < total) setTimeout(avancer, 0);
   };
   setTimeout(avancer, 30);
@@ -558,9 +558,9 @@ let faits = 0; // changements faits d'ici : une liste demandée avant le dernier
 async function appeler(methode, chemin, corps) {
   try {
     const r = await fetch(chemin, { method: methode, signal: AbortSignal.timeout(15000),
-      ...(corps && { headers: { "content-type": "application/json" }, body: JSON.stringify(corps) }) });
+      ...(corps && { headers: { "content-type": "application/json", ...(idees.admin && chemin === "/api/idees" && { "x-btc-admin": "1" }) }, body: JSON.stringify(corps) }) });
     const donnees = await r.json();
-    return { ok: r.ok, statut: r.status, code: donnees.erreur, attente: donnees.attente, donnees };
+    return { ok: r.ok, statut: r.status, code: r.status === 413 ? "long" : donnees.erreur, attente: donnees.attente, donnees };
   } catch { return { ok: false, statut: 0, code: "reseau" }; }
 }
 
@@ -590,7 +590,7 @@ async function envoyer() {
   idees.occupe = true;
   idees.message = null;
   rendre();
-  const r = await appeler("POST", "/api/idees", { texte, nom, tactile: navigator.maxTouchPoints > 1 });
+  const r = perdu(await appeler("POST", "/api/idees", { texte, nom, tactile: navigator.maxTouchPoints > 1 }));
   idees.occupe = false;
   faits++;
   if (r.ok) {
@@ -900,7 +900,7 @@ document.addEventListener("pointerdown", () => { auClavier = false; }, true);
 document.addEventListener("keydown", ev => {
   if (ev.key === "Tab") auClavier = true;
   // pendant la saisie d'un nom en chinois, Entrée choisit les caractères : on la laisse faire
-  if (ev.isComposing || ev.key !== "Enter" || ev.ctrlKey || ev.altKey || ev.metaKey) return;
+  if (ev.isComposing || ev.keyCode === 229 || ev.key !== "Enter" || ev.ctrlKey || ev.altKey || ev.metaKey) return;
   if (ev.repeat) return ev.preventDefault(); // maintenir Entrée ne valide qu'une fois
   if (ev.target.closest?.("[data-voir]")) return ev.preventDefault(); // la main se montre avec Espace seulement
   if (livreOuvert || (auClavier && ev.target.closest?.("button, a"))) return;
