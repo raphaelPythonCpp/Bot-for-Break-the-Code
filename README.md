@@ -86,19 +86,17 @@ python3 "Version Web/src/construire.py"
 | `Version Web/src/` | l'interface et le lien avec le code C++ |
 | `Version Web/index.html` | le site, prêt à l'emploi |
 
+## Vibe Codage
+
+- **Modèle et période** : vibe codé par Raphaël Garivier en utilisant Claude Sonnet 5.6 (High) de décembre 2026 à
+  janvier 2027.
+- **Ce qui a été vibe codé** : la version web (propositions de design, interface, lien avec le code C++) et ce README.
+- **Ce que Raphaël a fait lui-même** : le jeu en C++ de `Version Terminal/` (règles, déductions, bots, simulations,
+  version terminal ; seul l'affichage caché des mains a été écrit en grande partie avec une IA), ainsi que les idées,
+  les choix et les demandes de modification de la version web.
+
 ---
 
 *Break the Code* est un jeu de Ryohei Kurahashi, édité par IELLO ; son nom est une marque de l'éditeur. Ce projet
 personnel n'est pas officiel et n'a aucun lien avec l'auteur ni l'éditeur. Polices : Roboto (Apache 2.0) et Courier
 Prime (SIL OFL).
-
-<div align="center">
-
-## Vibe codé par Raphaël Garivier en utilisant Claude Sonnet 5.6 (High) de décembre 2026 à janvier 2027
-
-</div>
-
-- **Vibe codé** : la version web (propositions de design, interface, lien avec le code C++) et ce README.
-- **Fait par Raphaël** : le jeu en C++ de `Version Terminal/` (règles, déductions, bots, simulations, version terminal ;
-  seul l'affichage caché des mains a été écrit en grande partie avec une IA), ainsi que les idées, les choix et les
-  demandes de modification de la version web.
