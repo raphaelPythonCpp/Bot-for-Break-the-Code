@@ -4,6 +4,8 @@ Version Web/designs.html
 Version Web/CLAUDE.md
 Version Web/MODIFICATIONS.txt
 Version Terminal/sortie.txt
+# outil personnel qui fabrique sortie.txt : inutile pour jouer ou reconstruire
+Version Terminal/regrouper_code.py
 # sorties de VS Code (nombre de joueurs de main.h) : on publie les breakthecode_<n>joueurs[_complet].exe
 Version Terminal/breakthecode.exe
 Version Terminal/breakthecode_complet.exe
