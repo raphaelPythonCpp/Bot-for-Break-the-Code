@@ -359,7 +359,7 @@ th,td{border-bottom:1px solid var(--line);padding:3px 8px}
   .rep .saisie{min-width:120px;gap:4px}
   .tour{gap:7px}
 }
-/* fenêtres peu hautes : les 21 cartes sur quatre colonnes, les réglages sur deux */
+/* fenêtres peu hautes : les 21 cartes sur quatre colonnes */
 @media (min-width:761px) and (max-height:800px){
   .prep{padding-top:8px;padding-bottom:8px}
   .prep>.box{width:min(1240px,100%);gap:8px;padding:10px 12px}
@@ -367,10 +367,16 @@ th,td{border-bottom:1px solid var(--line);padding:3px 8px}
   .cartes21{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
   .cartes21 .q{padding:4px 8px;gap:7px;box-shadow:none;font-size:.92em}
   .cartes21 .no{height:1.8em}
-  .rg{display:grid;grid-template-columns:repeat(2,minmax(0,480px));grid-template-rows:auto auto auto 1fr;justify-content:center;gap:10px 14px}
-  .rg>*{width:100%}
-  .rg>:first-child{grid-row:span 3;align-self:start}
-  .rg .mention{grid-column:1/-1;align-self:end;margin:0}
+  /* réglages : une seule colonne (comme Digital Education) ; pour tenir, les trois champs du mot de passe sur une ligne
+     et le titre à côté des boutons de langue et de thème ; au pire la colonne défile, pas la page */
+  .rg{overflow:auto}
+  .rg>*{flex:none}
+  .rg>.rg-bloc:not(:first-child){flex-direction:row;align-items:center;gap:14px}
+  .rg>.rg-bloc:not(:first-child) h2{min-width:6.5em}
+  .rg>.rg-bloc:not(:first-child) .rg-choix{flex:1}
+  .rg-mdp[data-cle=admin]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .rg-mdp[data-cle=admin]>*{grid-column:1/-1}
+  .rg-mdp[data-cle=admin]>.champ{grid-column:auto;min-width:0}
 }
 /* fin de partie sur un écran de portable : les observateurs côte sur côte, en cartes resserrées */
 @media (min-width:761px) and (max-height:1000px), (min-width:761px) and (max-width:980px){
@@ -547,7 +553,7 @@ const LANGUES = {
     motDePasse: "Mot de passe", connecteVisiteur: "Connecté comme <b>visiteur</b>",
     connecteAdmin: "Connecté comme <b>administrateur</b>", mdpAdmin: "Mot de passe admin", entrer: "Entrer", quitter: "Quitter",
     changerMotDePasse: "Changer le mot de passe", mdpActuel: "Mot de passe actuel", mdpNouveau: "Nouveau mot de passe",
-    mdpEncore: "Nouveau mot de passe, encore", modifier: "Changer",
+    mdpEncore: "Confirmation", modifier: "Changer",
     anonyme: "Anonyme", tonNom: "Ton nom (facultatif)", tonIdee: "Ton idée…", sansLimite: "sans limite", envoyer: "Envoyer",
     proposees: "Proposées", faites: "Faites", marquerFaite: "Marquer faite", remettre: "Remettre", supprimer: "Supprimer",
     confirmerSuppression: "Confirmer la suppression", aucuneIdee: "Aucune idée pour le moment.", aucuneFaite: "Aucune idée faite.",
@@ -624,7 +630,7 @@ const LANGUES = {
     motDePasse: "Password", connecteVisiteur: "Signed in as <b>visitor</b>",
     connecteAdmin: "Signed in as <b>administrator</b>", mdpAdmin: "Admin password", entrer: "Sign in", quitter: "Sign out",
     changerMotDePasse: "Change the password", mdpActuel: "Current password", mdpNouveau: "New password",
-    mdpEncore: "New password, again", modifier: "Change",
+    mdpEncore: "Confirmation", modifier: "Change",
     anonyme: "Anonymous", tonNom: "Your name (optional)", tonIdee: "Your idea…", sansLimite: "no limit", envoyer: "Send",
     proposees: "Suggested", faites: "Done", marquerFaite: "Mark as done", remettre: "Put back", supprimer: "Delete",
     confirmerSuppression: "Confirm deletion", aucuneIdee: "No ideas yet.", aucuneFaite: "Nothing done yet.",
