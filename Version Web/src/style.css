@@ -92,6 +92,7 @@ header .rond{width:2.5em;height:2.5em;flex:none;padding:0;border-radius:50%;disp
 .rg-bloc{display:flex;flex-direction:column;gap:10px;padding:14px 16px}
 .rg-bloc h2{font-size:1.15em}
 .rg-mdp{display:flex;flex-direction:column;gap:10px}
+.rg-bloc a.b{white-space:normal;overflow-wrap:anywhere}
 .rg-ligne{display:flex;gap:8px;align-items:center}
 .rg-ligne .champ{flex:1}
 .rg-qui{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -155,7 +156,7 @@ header .rond{width:2.5em;height:2.5em;flex:none;padding:0;border-radius:50%;disp
 button.q:disabled{opacity:.6}
 button.q.sel:disabled{opacity:1}
 
-main.jeu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.25fr);grid-template-rows:auto minmax(150px,1fr) auto;grid-template-areas:"cartes tour plateau" "histo histo poss" "actions actions actions"}
+main.jeu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.25fr);grid-template-rows:auto minmax(90px,1fr) auto;grid-template-areas:"cartes tour plateau" "histo histo poss" "actions actions actions"}
 .cartes{grid-area:cartes;display:flex;flex-direction:column;gap:9px}
 .cartes .q{flex:1}
 .tour{grid-area:tour;display:flex;flex-direction:column;gap:10px}
@@ -205,6 +206,7 @@ th,td{border-bottom:1px solid var(--line);padding:3px 8px}
 /* ---------- fin et simulation ---------- */
 .hero{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px}
 .hero h1{font-size:2em}
+.fin-histo{padding:0;overflow:auto}
 .rangs{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
 .r{display:flex;flex-direction:column;gap:12px;justify-content:space-between}
 .r.premier{border:3px solid var(--acc)}
@@ -231,15 +233,9 @@ th,td{border-bottom:1px solid var(--line);padding:3px 8px}
   .j{padding:4px 12px}
   .pos i{margin-top:8px}
 }
-@media (max-width:980px){
-  main.jeu{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto auto minmax(180px,1fr) auto auto;grid-template-areas:"cartes tour" "plateau plateau" "histo histo" "poss poss" "actions actions"}
+@media (max-width:980px) and (orientation:portrait){
+  main.jeu{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto minmax(90px,1fr) auto auto;grid-template-areas:"cartes tour" "plateau histo" "plateau poss" "actions actions"}
   .poss{contain:none}
-}
-/* écrans très bas : nom et nombre de possibilités sur la même ligne */
-@media (min-width:981px) and (max-height:640px){
-  .j>div:first-child{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
-  .cartes .q{padding:5px 10px}
-  .q .no{height:1.9em}
 }
 /* largeurs intermédiaires : bandeau resserré pour qu'il reste sur une ligne */
 @media (min-width:761px) and (max-width:980px){
@@ -291,3 +287,124 @@ th,td{border-bottom:1px solid var(--line);padding:3px 8px}
   .nom input{padding:0}
 }
 @media (max-width:340px){header .gauche{gap:4px}header .gauche .b{padding-left:.5em;padding-right:.5em}}
+
+/* ---------- la page tient dans la fenêtre (ordinateurs, tablettes) ----------
+   La page prend exactement la hauteur de la fenêtre et les longues listes défilent dans leur case. Si la fenêtre est
+   vraiment trop petite, le contenu dépasse et la page défile : rien n'est coupé. */
+@media (min-width:761px){
+  .app{height:100vh;height:100dvh}
+  main{min-height:0}
+  .sieges{min-height:0}
+  .fin .rangs{flex:0 1 auto;min-height:0;overflow:auto}
+  .fin-histo{flex:1 1 0;min-height:90px}
+  .classement{flex:1 1 0;min-height:150px}
+  .prep>.box{max-height:100%;min-height:0}
+  .cartes21{min-height:0;overflow:auto}
+  .am-piles{flex:1 1 0;min-height:160px;grid-template-rows:minmax(0,1fr);align-items:stretch}
+  .am-pile{min-height:0;overflow:auto;padding:0 6px 16px}
+  .am-pile>*{flex:none}
+}
+/* portables : l'historique cède un peu de place au tour en cours */
+@media (min-width:981px) and (max-height:700px){
+  main.jeu{grid-template-rows:auto minmax(60px,1fr) auto}
+  .rep{padding:4px 0}
+}
+/* tablettes tenues en hauteur : plateau et réponses resserrés */
+@media (min-width:761px) and (max-width:980px) and (orientation:portrait){
+  :root{--tw:28px}
+  .cartes,.plateau{gap:6px}
+  .j{padding:3px 10px}
+  main.jeu{grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr)}
+  .j>div:first-child{display:flex;flex-wrap:wrap;align-items:center;gap:1px 8px}
+  .rep{padding:3px 0;gap:4px 8px}
+  .rep .qui{width:11.2em;display:flex;flex-wrap:wrap;align-items:center;gap:0 6px}
+  .rep .qui small{order:1;flex-basis:100%}
+  .rep .qui .b{margin-top:0;padding:0 .5em}
+  .rep .saisie{min-width:120px;gap:4px}
+  .tour{gap:7px}
+}
+/* fenêtres peu hautes : les 21 cartes sur quatre colonnes, les réglages sur deux */
+@media (min-width:761px) and (max-height:800px){
+  .prep{padding-top:8px;padding-bottom:8px}
+  .prep>.box{width:min(1240px,100%);gap:8px;padding:10px 12px}
+  .prep h1{font-size:1.5em}
+  .cartes21{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+  .cartes21 .q{padding:4px 8px;gap:7px;box-shadow:none;font-size:.92em}
+  .cartes21 .no{height:1.8em}
+  .rg{display:grid;grid-template-columns:repeat(2,minmax(0,480px));grid-template-rows:auto auto auto 1fr;justify-content:center;gap:10px 14px}
+  .rg>*{width:100%}
+  .rg>:first-child{grid-row:span 3;align-self:start}
+  .rg .mention{grid-column:1/-1;align-self:end;margin:0}
+}
+/* fin de partie sur un écran de portable : les observateurs côte sur côte, en cartes resserrées */
+@media (min-width:761px) and (max-height:1000px), (min-width:761px) and (max-width:980px){
+  .fin{gap:8px;padding-top:8px;padding-bottom:8px}
+  .fin .hero{flex-direction:row;justify-content:center;flex-wrap:wrap;gap:4px 16px;padding:6px 12px}
+  .fin .hero h1{font-size:1.4em}
+  .rangs{grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:8px}
+  .r{gap:3px;padding:6px 8px;justify-content:flex-start}
+  .r .tu.pt{--tw:clamp(20px,min(1.6vw,3.2vh),34px)}
+  .r .mn{gap:3px}
+  .r .main-j{gap:4px;padding-top:2px}
+  .r .main-j>span:first-child{min-width:0}
+  .r .main-j:last-child{flex-wrap:wrap;row-gap:2px}
+  .r .main-j:last-child>span:first-child{flex-basis:100%}
+  .r .main-j+.main-j .pos i{display:none}
+}
+/* fenêtres basses (portable, affichage agrandi) : textes, tuiles et marges suivent la hauteur */
+@media (min-width:761px) and (orientation:landscape) and (max-height:640px){
+  :root{--txt:clamp(12px,2.5vh,14px);--tw:clamp(22px,4.8vh,30px)}
+  main{padding:8px 12px;gap:8px}
+  .nom{min-height:52px}
+  .s{gap:6px}
+  .opts{gap:8px}
+  .opt{padding:.55em 1em}
+  .lancer{padding:.6em}
+  .hero{flex-direction:row;justify-content:center;flex-wrap:wrap;gap:4px 16px;padding:6px 12px}
+  .hero h1{font-size:1.4em}
+  .hero .barre{order:1;height:10px}
+  main.jeu{padding:8px 12px;gap:8px;grid-template-columns:minmax(0,.95fr) minmax(0,1.5fr) minmax(0,1.1fr);grid-template-rows:auto minmax(70px,1fr);grid-template-areas:"cartes tour plateau" "actions histo poss"}
+  .actions{flex-direction:column;flex-wrap:nowrap;justify-content:center}
+  .actions .b{width:100%;padding:.45em 1em;font-size:1em}
+  .cartes,.plateau{gap:4px}
+  .cartes .q{padding:3px 8px;gap:7px}
+  .q .no{height:1.8em}
+  .tour{contain:size;overflow:auto;gap:6px;padding:8px 10px}
+  .tour h2{font-size:1.1em}
+  .reps{flex:1 1 0;min-height:60px;overflow:auto}
+  .rep{padding:3px 0;gap:4px 8px}
+  .rep .qui{width:11.2em;display:flex;flex-wrap:wrap;align-items:center;gap:0 6px}
+  .rep .qui small{order:1;flex-basis:100%}
+  .rep .qui .b{margin-top:0;padding:0 .5em}
+  .rep .saisie{min-width:120px;gap:3px}
+  .k{min-width:2.1em;min-height:2.1em;padding:0 .25em}
+  .valider{gap:3px}
+  .valider .b.go{padding:.5em;font-size:1em}
+  .j{padding:2px 8px;gap:4px 8px}
+  .j>div:first-child{display:flex;flex-wrap:wrap;align-items:center;gap:1px 8px}
+  .j .mn{gap:5px}
+  .pos i{margin-top:5px;line-height:1.1}
+  th,td{padding:1px 6px}
+  th{overflow-wrap:break-word}
+  .poss table{font-size:.8em}
+  .poss th,.poss td{padding:1px 2px}
+  .fin{gap:6px}
+  .fin-histo{min-height:54px}
+  .rg-bloc{padding:10px 14px;gap:7px}
+  .rg-mdp{gap:6px}
+  .rg-lien{padding:10px 14px}
+  .am-saisie .b.go{padding:.55em 1.2em;font-size:1em}
+}
+/* téléphones peu hauts : options sur deux colonnes et marges serrées */
+@media (max-width:760px) and (max-height:760px){
+  header{padding-top:4px;padding-bottom:4px;gap:4px}
+  main{padding:7px 8px;gap:7px}
+  .sieges{gap:7px;min-height:0}
+  .s{gap:5px;padding:6px 5px}
+  .nom{min-height:44px}
+  .opts{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .opt{padding:.4em .6em;gap:6px;font-size:.9em;flex-wrap:wrap;min-width:0}
+  .opt input{width:6.5em}
+  .sw{transform:scale(.85);margin:0 -3px}
+  .lancer{padding:.6em}
+}

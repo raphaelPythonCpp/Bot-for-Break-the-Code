@@ -379,10 +379,10 @@ function ecranFin() {
       <div class="main-j"><span>${T.centreOu}</span>${tuiles(centre, "pt", false)}</div></div>`;
   }).join("");
   const trouve = P.etat.fini;
-  return entete() + `<main>
+  return entete() + `<main class="fin">
     <div class="box hero"><h1>${trouve ? T.codeTrouve : T.arretee}</h1><small>${T.toursJoues(P.historique.length)}</small></div>
     <div class="rangs">${cartesRang}</div>
-    <section class="box" style="padding:0;overflow:auto">${tableHistorique()}</section>
+    <section class="box fin-histo">${tableHistorique()}</section>
     <div class="act"><button class="b go second" data-a="accueil">${T.nouvelle}</button><button class="b go" data-a="lancer">${T.rejouer}</button></div></main>`;
 }
 
