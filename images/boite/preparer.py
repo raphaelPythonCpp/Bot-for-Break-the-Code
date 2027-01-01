@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Prépare les images de la boîte du jeu pour le README, à partir de la photo officielle (© IELLO) :
-la boîte détourée et penchée de chaque côté du titre, puis droite avec sa source pour « Le jeu en bref ».
+la boîte détourée et penchée à gauche du titre, son image
+en miroir à droite, puis droite avec sa source pour « Le jeu en bref ».
 
     python3 images/boite/preparer.py [photo.jpg]      (sans argument : télécharge la photo avec curl)
 
@@ -11,11 +12,11 @@ import subprocess
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageChops, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageOps
 
 ICI = Path(__file__).resolve().parent
 PHOTO = "https://iello.fr/wp-content/uploads/2019/08/Break-the-Code_Mockup-2019_light.jpg"
-PENCHE = 10                                   # degrés, vers l'extérieur
+PENCHE = 10                                   # degrés, haut vers l'extérieur
 TITRE = 56                                    # largeur affichée de chaque boîte penchée, en px
 JEU = {"fr": 93, "en": 93, "zh": 63}          # largeur affichée dans « Le jeu en bref » : même hauteur que le texte
 SOURCE = {"fr": "Image : © IELLO", "en": "Image: © IELLO", "zh": "图片：© IELLO"}
@@ -70,9 +71,10 @@ def main():
     else:                                     # le serveur ne répond pas au client HTTP de Python
         octets = subprocess.run(["curl", "-fsSL", "--max-time", "60", PHOTO], check=True, capture_output=True).stdout
     boite = detourer(Image.open(io.BytesIO(octets)).convert("RGB"))
-    for nom, angle in (("gauche", PENCHE), ("droite", -PENCHE)):
-        penchee = boite.rotate(angle, Image.BICUBIC, expand=True)
-        enregistrer(a_la_largeur(penchee.crop(penchee.getchannel("A").getbbox()), TITRE * DENSITE), f"titre-{nom}.webp")
+    penchee = boite.rotate(PENCHE, Image.BICUBIC, expand=True)
+    gauche = a_la_largeur(penchee.crop(penchee.getchannel("A").getbbox()), TITRE * DENSITE)
+    enregistrer(gauche, "titre-gauche.webp")
+    enregistrer(ImageOps.mirror(gauche), "titre-droite.webp")      # symétrie d'axe vertical, demandée
     for langue, largeur in JEU.items():
         police = ImageFont.truetype(NOTO if langue == "zh" else ROBOTO, round(largeur * DENSITE / 8.4))
         photo = a_la_largeur(boite, largeur * DENSITE)
