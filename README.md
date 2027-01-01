@@ -80,10 +80,25 @@ Moyennes sur les parties trouvées, soit plus de 99,7 % d'entre elles.
 
 ## Version terminal (Windows)
 
-[`breakthecode_complet.exe`](Version%20Terminal/breakthecode_complet.exe) (2,9 Mo à télécharger, autant sur le disque :
-rien à installer) se lance seul, sur un PC 64 bits. Il est
-compilé pour **4 joueurs** : pour 2 ou 3, changer `nbJoueurs` dans [`main.h`](Version%20Terminal/main.h) et recompiler,
-depuis le dossier `Version Terminal` :
+Un programme par nombre de joueurs, pour un PC Windows 10 ou 11 en 64 bits :
+
+<div align="center">
+
+| Joueurs | Version complète (2,9 Mo) | Version légère (0,2 Mo) |
+|:-:|:-:|:-:|
+| 2 | [Télécharger](Version%20Terminal/breakthecode_2joueurs_complet.exe?raw=true) | [Télécharger](Version%20Terminal/breakthecode_2joueurs.exe?raw=true) |
+| 3 | [Télécharger](Version%20Terminal/breakthecode_3joueurs_complet.exe?raw=true) | [Télécharger](Version%20Terminal/breakthecode_3joueurs.exe?raw=true) |
+| 4 | [Télécharger](Version%20Terminal/breakthecode_4joueurs_complet.exe?raw=true) | [Télécharger](Version%20Terminal/breakthecode_4joueurs.exe?raw=true) |
+
+</div>
+
+- **Complète** (`breakthecode_2joueurs_complet.exe`…) : se lance seule, rien à installer ; même taille sur le disque
+  qu'au téléchargement. C'est celle à prendre.
+- **Légère** (`breakthecode_2joueurs.exe`…) : demande les bibliothèques de MinGW (`libstdc++-6.dll`,
+  `libgcc_s_seh-1.dll`), pour qui a déjà ce compilateur.
+
+Pour recompiler, régler `nbJoueurs` (2, 3 ou 4) dans [`main.h`](Version%20Terminal/main.h), puis, depuis le dossier
+`Version Terminal` :
 
 ```
 g++ -std=c++17 -O2 -static main.cpp jeu.cpp bot.cpp input.cpp questions.cpp -o breakthecode_complet
@@ -105,7 +120,7 @@ python3 "Version Web/src/construire.py"
 
 | Dossier | Contenu |
 |:--|:--|
-| `Version Terminal/` | le jeu et les bots en C++, le programme Windows |
+| `Version Terminal/` | le jeu et les bots en C++, les programmes Windows |
 | `Version Web/src/` | l'interface et le lien avec le code C++ |
 | `Version Web/index.html` | le site, prêt à l'emploi |
 | `Version Web/regles_zh-CN.pdf` | les règles traduites en chinois (non officiel) |
@@ -198,9 +213,25 @@ Averages over the games in which the bot found every hand, which is more than 99
 
 ## Terminal version (Windows)
 
-[`breakthecode_complet.exe`](Version%20Terminal/breakthecode_complet.exe) (2.9 MB to download, the same on disk: nothing
-to install) runs on its own on a 64-bit PC. Its menus and messages are in French (the questions are shown in English) and it is built for **4 players**: for 2 or 3, change
-`nbJoueurs` in [`main.h`](Version%20Terminal/main.h) and rebuild from the `Version Terminal` folder:
+One program per number of players, for a 64-bit Windows 10 or 11 PC:
+
+<div align="center">
+
+| Players | Full version (2.9 MB) | Light version (0.2 MB) |
+|:-:|:-:|:-:|
+| 2 | [Download](Version%20Terminal/breakthecode_2joueurs_complet.exe?raw=true) | [Download](Version%20Terminal/breakthecode_2joueurs.exe?raw=true) |
+| 3 | [Download](Version%20Terminal/breakthecode_3joueurs_complet.exe?raw=true) | [Download](Version%20Terminal/breakthecode_3joueurs.exe?raw=true) |
+| 4 | [Download](Version%20Terminal/breakthecode_4joueurs_complet.exe?raw=true) | [Download](Version%20Terminal/breakthecode_4joueurs.exe?raw=true) |
+
+</div>
+
+- **Full** (`breakthecode_2joueurs_complet.exe`…; *joueurs* means players): runs on its own, nothing to install; it
+  takes as much space on disk as the download. This is the one to pick.
+- **Light** (`breakthecode_2joueurs.exe`…): needs the MinGW libraries (`libstdc++-6.dll`, `libgcc_s_seh-1.dll`), for
+  those who already have that compiler.
+
+Menus and messages are in French (the questions are shown in English). To rebuild, set `nbJoueurs` (2, 3 or 4) in
+[`main.h`](Version%20Terminal/main.h), then, from the `Version Terminal` folder:
 
 ```
 g++ -std=c++17 -O2 -static main.cpp jeu.cpp bot.cpp input.cpp questions.cpp -o breakthecode_complet
@@ -221,7 +252,7 @@ python3 "Version Web/src/construire.py"
 
 | Folder | Contents |
 |:--|:--|
-| `Version Terminal/` | the game and the bots in C++, the Windows program |
+| `Version Terminal/` | the game and the bots in C++, the Windows programs |
 | `Version Web/src/` | the interface and the link to the C++ code |
 | `Version Web/index.html` | the website, ready to use |
 | `Version Web/regles_zh-CN.pdf` | the rules translated into Chinese (unofficial) |
@@ -307,9 +338,22 @@ Courier Prime (SIL OFL).
 
 ## 终端版（Windows）
 
-[`breakthecode_complet.exe`](Version%20Terminal/breakthecode_complet.exe)（下载 2.9 MB，占用空间相同，无需安装）可在
-64 位电脑上直接运行。程序界面为法文（问题文字为英文），按 **4 人** 编译：如需 2 或 3 人，请修改
-[`main.h`](Version%20Terminal/main.h) 中的 `nbJoueurs`，并在 `Version Terminal` 文件夹中重新编译：
+每种人数各有一个程序，适用于 64 位的 Windows 10 或 11 电脑：
+
+<div align="center">
+
+| 人数 | 完整版（2.9 MB） | 轻量版（0.2 MB） |
+|:-:|:-:|:-:|
+| 2 | [下载](Version%20Terminal/breakthecode_2joueurs_complet.exe?raw=true) | [下载](Version%20Terminal/breakthecode_2joueurs.exe?raw=true) |
+| 3 | [下载](Version%20Terminal/breakthecode_3joueurs_complet.exe?raw=true) | [下载](Version%20Terminal/breakthecode_3joueurs.exe?raw=true) |
+| 4 | [下载](Version%20Terminal/breakthecode_4joueurs_complet.exe?raw=true) | [下载](Version%20Terminal/breakthecode_4joueurs.exe?raw=true) |
+
+</div>
+
+- **完整版**（`breakthecode_2joueurs_complet.exe` 等，*joueurs* 意为“玩家”）：可直接运行，无需安装；占用空间与下载大小相同。推荐使用这一版。
+- **轻量版**（`breakthecode_2joueurs.exe` 等）：需要 MinGW 的运行库（`libstdc++-6.dll`、`libgcc_s_seh-1.dll`），适合已经装有该编译器的用户。
+
+程序界面为法文（问题文字为英文）。如需重新编译，请在 [`main.h`](Version%20Terminal/main.h) 中把 `nbJoueurs` 设为 2、3 或 4，然后在 `Version Terminal` 文件夹中运行：
 
 ```
 g++ -std=c++17 -O2 -static main.cpp jeu.cpp bot.cpp input.cpp questions.cpp -o breakthecode_complet

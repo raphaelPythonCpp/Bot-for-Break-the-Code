@@ -4,7 +4,8 @@ Version Web/designs.html
 Version Web/CLAUDE.md
 Version Web/MODIFICATIONS.txt
 Version Terminal/sortie.txt
-# a besoin des bibliothèques de MinGW : seule la version « complet » est publiée
+# sorties de VS Code (nombre de joueurs de main.h) : on publie les breakthecode_<n>joueurs[_complet].exe
 Version Terminal/breakthecode.exe
+Version Terminal/breakthecode_complet.exe
 __pycache__/
 *.tmp
