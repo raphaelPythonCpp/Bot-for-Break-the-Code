@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Prépare les images de la boîte du jeu pour le README, à partir de la photo officielle (© IELLO) :
-la boîte détourée et penchée à gauche du titre, son image
-en miroir à droite, puis droite avec sa source pour « Le jeu en bref ».
+la boîte détourée et penchée à gauche du titre, sa
+symétrique à droite (forme en miroir, inscriptions à l'endroit), puis droite avec sa source pour « Le jeu en bref ».
 
     python3 images/boite/preparer.py [photo.jpg]      (sans argument : télécharge la photo avec curl)
 
@@ -23,6 +23,9 @@ SOURCE = {"fr": "Image : © IELLO", "en": "Image: © IELLO", "zh": "图片：© 
 ROBOTO = "/usr/share/fonts/truetype/roboto/unhinted/RobotoTTF/Roboto-Medium.ttf"
 NOTO = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
 GRIS = (139, 148, 158, 255)                   # lisible en thème clair comme en thème sombre
+# coins des deux faces sur la photo : haut gauche, haut droit, bas droit, bas gauche
+FACES = (((50, 58), (137, 51), (137, 848), (50, 827)),       # tranche
+         ((137, 51), (557, 69), (557, 776), (137, 848)))     # dessus
 DENSITE = 3                                   # pixels d'image par pixel affiché
 
 
@@ -53,7 +56,45 @@ def detourer(photo):
     ImageDraw.Draw(masque).polygon([(x * k, y * k) for x, y in enveloppe(points)], fill=255)
     sortie = photo.convert("RGBA")
     sortie.putalpha(masque.resize(photo.size, Image.LANCZOS))
-    return sortie.crop(sortie.getchannel("A").getbbox())
+    cadre = sortie.getchannel("A").getbbox()
+    return sortie.crop(cadre), cadre[:2]
+
+
+def perspective(depuis, vers):
+    """Les huit coefficients de Pillow : pour chaque point de « depuis », le point de « vers » où prendre la couleur."""
+    lignes = []
+    for (u, v), (x, y) in zip(depuis, vers):
+        lignes.append([u, v, 1, 0, 0, 0, -u * x, -v * x, x])
+        lignes.append([0, 0, 0, u, v, 1, -u * y, -v * y, y])
+    for i in range(8):                        # pivot de Gauss
+        pivot = max(range(i, 8), key=lambda k: abs(lignes[k][i]))
+        lignes[i], lignes[pivot] = lignes[pivot], lignes[i]
+        for k in range(8):
+            if k != i:
+                r = lignes[k][i] / lignes[i][i]
+                lignes[k] = [a - r * b for a, b in zip(lignes[k], lignes[i])]
+    return [lignes[i][8] / lignes[i][i] for i in range(8)]
+
+
+def symetrique(boite, origine):
+    """La boîte vue en miroir (axe vertical), chaque face gardant son dessin à l'endroit."""
+    sortie = ImageOps.mirror(boite)
+    couleurs, k = sortie.convert("RGB"), 4
+    for face in FACES:
+        coins = [(x - origine[0], y - origine[1]) for x, y in face]
+        hg, hd, bd, bg = [(boite.width - x, y) for x, y in coins]
+        cible = [hd, hg, bg, bd]              # le miroir échange la gauche et la droite
+        redressee = boite.convert("RGB").transform(boite.size, Image.PERSPECTIVE, perspective(cible, coins), Image.BICUBIC)
+        masque = Image.new("L", (boite.width * k, boite.height * k), 0)
+        ImageDraw.Draw(masque).polygon([(x * k, y * k) for x, y in cible], fill=255)
+        couleurs.paste(redressee, (0, 0), masque.resize(boite.size, Image.LANCZOS))
+    couleurs.putalpha(sortie.getchannel("A"))
+    return couleurs
+
+
+def pencher(boite, angle):
+    penchee = boite.rotate(angle, Image.BICUBIC, expand=True)
+    return a_la_largeur(penchee.crop(penchee.getchannel("A").getbbox()), TITRE * DENSITE)
 
 
 def a_la_largeur(image, largeur):
@@ -70,11 +111,9 @@ def main():
         octets = Path(sys.argv[1]).read_bytes()
     else:                                     # le serveur ne répond pas au client HTTP de Python
         octets = subprocess.run(["curl", "-fsSL", "--max-time", "60", PHOTO], check=True, capture_output=True).stdout
-    boite = detourer(Image.open(io.BytesIO(octets)).convert("RGB"))
-    penchee = boite.rotate(PENCHE, Image.BICUBIC, expand=True)
-    gauche = a_la_largeur(penchee.crop(penchee.getchannel("A").getbbox()), TITRE * DENSITE)
-    enregistrer(gauche, "titre-gauche.webp")
-    enregistrer(ImageOps.mirror(gauche), "titre-droite.webp")      # symétrie d'axe vertical, demandée
+    boite, origine = detourer(Image.open(io.BytesIO(octets)).convert("RGB"))
+    enregistrer(pencher(boite, PENCHE), "titre-gauche.webp")
+    enregistrer(pencher(symetrique(boite, origine), -PENCHE), "titre-droite.webp")
     for langue, largeur in JEU.items():
         police = ImageFont.truetype(NOTO if langue == "zh" else ROBOTO, round(largeur * DENSITE / 8.4))
         photo = a_la_largeur(boite, largeur * DENSITE)
