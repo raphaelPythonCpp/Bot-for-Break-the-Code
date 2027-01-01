@@ -30,7 +30,7 @@ TABLEAUX = {
         "tours": (("Joueurs", "Aléatoire", "Espérance", "Entropie"), (
             ("2", "15,9", "9,6", "9,6"), ("3", "11,6", "7,2", "7,2"), ("4", "7,9", "4,9", "4,9"))),
         "vitesse": (("Joueurs", "Parties par seconde", "10 000 parties"), (
-            ("2", "1 178 à 1 342", "7 à 8 s"), ("3", "986 à 1 138", "9 à 10 s"), ("4", "2 025 à 2 523", "4 à 5 s"))),
+            ("2", "1 200 à 1 300", "7 à 8 s"), ("3", "1 000 à 1 100", "9 à 10 s"), ("4", "2 000 à 2 500", "4 à 5 s"))),
         "depot": (("Dossier", "Contenu"), tuple(zip(DOSSIERS, (
             "le jeu et les bots en C++, les programmes Windows",
             "l'interface et le lien avec le code C++",
@@ -47,7 +47,7 @@ TABLEAUX = {
         "tours": (("Players", "Random", "Expectation", "Entropy"), (
             ("2", "15.9", "9.6", "9.6"), ("3", "11.6", "7.2", "7.2"), ("4", "7.9", "4.9", "4.9"))),
         "vitesse": (("Players", "Games per second", "10,000 games"), (
-            ("2", "1,178 to 1,342", "7 to 8 s"), ("3", "986 to 1,138", "9 to 10 s"), ("4", "2,025 to 2,523", "4 to 5 s"))),
+            ("2", "1,200 to 1,300", "7 to 8 s"), ("3", "1,000 to 1,100", "9 to 10 s"), ("4", "2,000 to 2,500", "4 to 5 s"))),
         "depot": (("Folder", "Contents"), tuple(zip(DOSSIERS, (
             "the game and the bots in C++, the Windows programs",
             "the interface and the link to the C++ code",
@@ -64,7 +64,7 @@ TABLEAUX = {
         "tours": (("人数", "随机", "期望", "熵"), (
             ("2", "15.9", "9.6", "9.6"), ("3", "11.6", "7.2", "7.2"), ("4", "7.9", "4.9", "4.9"))),
         "vitesse": (("人数", "每秒局数", "10,000 局"), (
-            ("2", "1,178 至 1,342", "7 至 8 秒"), ("3", "986 至 1,138", "9 至 10 秒"), ("4", "2,025 至 2,523", "4 至 5 秒"))),
+            ("2", "1,200 至 1,300", "7 至 8 秒"), ("3", "1,000 至 1,100", "9 至 10 秒"), ("4", "2,000 至 2,500", "4 至 5 秒"))),
         "depot": (("文件夹", "内容"), tuple(zip(DOSSIERS, (
             "C++ 编写的游戏和机器人，Windows 程序",
             "网页界面以及与 C++ 代码的连接",

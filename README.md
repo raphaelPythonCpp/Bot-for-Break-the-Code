@@ -139,20 +139,19 @@ particulier ceux des simulations.
 
 ### Vitesse des simulations
 
-Vitesse de référence pour chaque nombre de joueurs, mesurée avec la version complète sur le PC Windows de Raphaël (elle
-dépend de la machine et des méthodes choisies pour les bots) :
+**Ordres de grandeur sur un PC normal** (version terminale complète, sous Windows) ; la vitesse réelle dépend de la
+machine et des méthodes choisies pour les bots :
 
 <div align="center">
 <picture>
 <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="images/tableaux/vitesse-fr-etroit-sombre.svg">
 <source media="(max-width: 600px)" srcset="images/tableaux/vitesse-fr-etroit.svg">
 <source media="(prefers-color-scheme: dark)" srcset="images/tableaux/vitesse-fr-sombre.svg">
-<img src="images/tableaux/vitesse-fr.svg" alt="Joueurs | Parties par seconde | 10 000 parties. 2 | 1 178 à 1 342 | 7 à 8 s. 3 | 986 à 1 138 | 9 à 10 s. 4 | 2 025 à 2 523 | 4 à 5 s.">
+<img src="images/tableaux/vitesse-fr.svg" alt="Joueurs | Parties par seconde | 10 000 parties. 2 | 1 200 à 1 300 | 7 à 8 s. 3 | 1 000 à 1 100 | 9 à 10 s. 4 | 2 000 à 2 500 | 4 à 5 s.">
 </picture>
 </div>
 
-À quatre joueurs, un million de parties a pris de 5 min 30 à 7 min 20 (2 282 à 3 050
-parties par seconde).
+À quatre joueurs, un million de parties prend environ 5 à 7 minutes (2 300 à 3 100 parties par seconde).
 
 ---
 
@@ -329,20 +328,19 @@ especially those of simulations. Menus and messages are in French (the questions
 
 ### Simulation speed
 
-Reference speed for each number of players, measured with the full version on Raphaël's Windows PC (it depends on the
-machine and on the methods chosen for the bots):
+**Orders of magnitude on an ordinary PC** (full terminal version, on Windows); the actual speed depends on the machine
+and on the methods chosen for the bots:
 
 <div align="center">
 <picture>
 <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="images/tableaux/vitesse-en-etroit-sombre.svg">
 <source media="(max-width: 600px)" srcset="images/tableaux/vitesse-en-etroit.svg">
 <source media="(prefers-color-scheme: dark)" srcset="images/tableaux/vitesse-en-sombre.svg">
-<img src="images/tableaux/vitesse-en.svg" alt="Players | Games per second | 10,000 games. 2 | 1,178 to 1,342 | 7 to 8 s. 3 | 986 to 1,138 | 9 to 10 s. 4 | 2,025 to 2,523 | 4 to 5 s.">
+<img src="images/tableaux/vitesse-en.svg" alt="Players | Games per second | 10,000 games. 2 | 1,200 to 1,300 | 7 to 8 s. 3 | 1,000 to 1,100 | 9 to 10 s. 4 | 2,000 to 2,500 | 4 to 5 s.">
 </picture>
 </div>
 
-With four players, a million games took from 5 min 30 s to 7 min 20 s (2,282 to 3,050 games
-per second).
+With four players, a million games takes about 5 to 7 minutes (2,300 to 3,100 games per second).
 
 ---
 
@@ -506,18 +504,18 @@ g++ -std=c++17 -O2 main.cpp jeu.cpp bot.cpp input.cpp questions.cpp -o breakthec
 
 ### 模拟速度
 
-各人数的参考速度，用完整版在 Raphaël 的 Windows 电脑上测得（速度取决于电脑性能和机器人所选的方式）：
+**普通电脑上的大致速度（数量级）**（Windows 终端完整版）；实际速度取决于电脑性能和机器人所选的方式：
 
 <div align="center">
 <picture>
 <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="images/tableaux/vitesse-zh-etroit-sombre.svg">
 <source media="(max-width: 600px)" srcset="images/tableaux/vitesse-zh-etroit.svg">
 <source media="(prefers-color-scheme: dark)" srcset="images/tableaux/vitesse-zh-sombre.svg">
-<img src="images/tableaux/vitesse-zh.svg" alt="人数 | 每秒局数 | 10,000 局. 2 | 1,178 至 1,342 | 7 至 8 秒. 3 | 986 至 1,138 | 9 至 10 秒. 4 | 2,025 至 2,523 | 4 至 5 秒.">
+<img src="images/tableaux/vitesse-zh.svg" alt="人数 | 每秒局数 | 10,000 局. 2 | 1,200 至 1,300 | 7 至 8 秒. 3 | 1,000 至 1,100 | 9 至 10 秒. 4 | 2,000 至 2,500 | 4 至 5 秒.">
 </picture>
 </div>
 
-4 人时，一百万局耗时 5 分 30 秒至 7 分 20 秒（每秒 2,282 至 3,050 局）。
+4 人时，一百万局约需 5 至 7 分钟（每秒约 2,300 至 3,100 局）。
 
 ---
 
