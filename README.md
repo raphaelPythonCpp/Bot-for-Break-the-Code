@@ -1,6 +1,13 @@
 <div align="center">
 
-# Bot for Break the Code
+<h1 align="center">
+<picture>
+<source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="images/titre-etroit-sombre.svg">
+<source media="(max-width: 600px)" srcset="images/titre-etroit.svg">
+<source media="(prefers-color-scheme: dark)" srcset="images/titre-sombre.svg">
+<img src="images/titre.svg" alt="Bot for Break the Code">
+</picture>
+</h1>
 
 README disponible en 3 langues : cliquez sur une langue pour ouvrir ou fermer son contenu.<br>
 README available in 3 languages: click a language to open or close it.<br>
@@ -26,7 +33,7 @@ officiel.*
 
 ---
 
-## Le jeu en bref
+# Le jeu en bref
 
 Vingt tuiles numérotées de 0 à 9, noires ou blanches (les deux 5 sont verts). Chacun reçoit 5 tuiles (4 à quatre
 joueurs), rangées dans l'ordre croissant et cachées aux autres. Six cartes Question sont sur la table : à son tour, on en
@@ -35,7 +42,7 @@ deux joueurs, celles restées au centre à trois ou quatre.
 
 Règles officielles : [en français](https://iello.fr/wp-content/uploads/2019/08/BTC_rulebook_FR.pdf) (PDF, 10,5 Mo)
 
-## Ce que fait le programme
+# Ce que fait le programme
 
 - **Jouer** entre humains, contre des bots, ou les deux.
 - **Avec ou sans le vrai jeu** : l'application distribue les tuiles et les cartes, ou bien suit une partie physique.
@@ -49,7 +56,7 @@ Règles officielles : [en français](https://iello.fr/wp-content/uploads/2019/08
 Les annonces du code se font entre joueurs : le programme ne les vérifie pas. La partie s'arrête quand les bots et
 l'observateur ont tout déduit.
 
-## Les bots
+# Les bots
 
 Trois façons de choisir la question :
 
@@ -78,7 +85,7 @@ par case) :
 
 Moyennes sur les parties trouvées, soit plus de 99,7 % d'entre elles.
 
-## Version terminal (Windows)
+# Version terminal (Windows)
 
 Un programme par nombre de joueurs, pour un PC Windows 10 ou 11 en 64 bits :
 
@@ -128,7 +135,7 @@ le programme, en remplaçant `?` par le nombre de joueurs (pour la version lég�
 Lancé par double-clic, le programme ferme sa fenêtre dès qu'il se termine : on ne voit pas les résultats, en
 particulier ceux des simulations.
 
-## Version web
+# Version web
 
 La page reprend le même code C++, sans le modifier, compilé en WebAssembly avec
 [Emscripten](https://emscripten.org/). Tout tient dans un seul fichier de 2,1 Mo,
@@ -138,7 +145,7 @@ La page reprend le même code C++, sans le modifier, compilé en WebAssembly ave
 python3 "Version Web/src/construire.py"
 ```
 
-## Contenu du dépôt
+# Contenu du dépôt
 
 <div align="center">
 
@@ -152,7 +159,7 @@ python3 "Version Web/src/construire.py"
 
 </div>
 
-## Vibe Codage
+# Vibe Codage
 
 - **Modèle et période** : vibe codé par Raphaël Garivier en utilisant Claude Sonnet 5.6 (High) de décembre 2026 à
   janvier 2027.
@@ -185,7 +192,7 @@ Nothing to install (about 1 MB to load) · computer, tablet or phone · 2 to 4 p
 
 ---
 
-## The game in brief
+# The game in brief
 
 Twenty tiles numbered 0 to 9, black or white (both 5s are green). Each player gets 5 tiles (4 with four players),
 sorted in ascending order and hidden from the others. Six Question cards lie on the table: on your turn you pick one,
@@ -194,7 +201,7 @@ or the tiles left in the middle with three or four.
 
 Official rules: [in English](https://iellogames.com/wp-content/uploads/2019/08/Break-the-Code_Rulebook_EN_Light.pdf) (PDF, 10.4 MB)
 
-## What the program does
+# What the program does
 
 - **Play** with other people, against bots, or both.
 - **With or without the physical game**: the app deals the tiles and cards, or follows a game played on a real table.
@@ -207,7 +214,7 @@ Official rules: [in English](https://iellogames.com/wp-content/uploads/2019/08/B
 Guesses are made between the players: the program does not check them. A game ends once the bots and the observer have
 worked everything out.
 
-## The bots
+# The bots
 
 Three ways of choosing a question:
 
@@ -235,7 +242,7 @@ Average turn at which a bot knows every hand (all bots at the table playing the 
 
 Averages over the games in which the bot found every hand, which is more than 99.7% of them.
 
-## Terminal version (Windows)
+# Terminal version (Windows)
 
 One program per number of players, for a 64-bit Windows 10 or 11 PC:
 
@@ -285,7 +292,7 @@ In the file name, replace `?` with the number of players you set.
 Started with a double-click, the program closes its window as soon as it ends, so you cannot see the results,
 especially those of simulations. Menus and messages are in French (the questions are shown in English).
 
-## Web version
+# Web version
 
 The page uses the same C++ code, unchanged, compiled to WebAssembly with [Emscripten](https://emscripten.org/).
 Everything fits in a single 2.1 MB file, [`index.html`](Version%20Web/index.html), which also opens offline.
@@ -294,7 +301,7 @@ Everything fits in a single 2.1 MB file, [`index.html`](Version%20Web/index.html
 python3 "Version Web/src/construire.py"
 ```
 
-## What is in the repository
+# What is in the repository
 
 <div align="center">
 
@@ -308,7 +315,7 @@ python3 "Version Web/src/construire.py"
 
 </div>
 
-## Vibe coding
+# Vibe coding
 
 - **Model and period**: vibe coded by Raphaël Garivier using Claude Sonnet 5.6 (High) from December 2026 to January 2027.
 - **What was vibe coded**: the web version (design proposals, interface, link to the C++ code, translations, summary of
@@ -340,13 +347,13 @@ Courier Prime (SIL OFL).
 
 ---
 
-## 游戏简介
+# 游戏简介
 
 20 张数字牌，数字从 0 到 9，分黑、白两色（两张 5 是绿色）。每人拿 5 张（4 人时 4 张），按从小到大排好，不让别人看到。桌上放着 6 张问题卡：轮到自己时选一张提问，其他人回答，大家据此推理。2 人时目标是猜出对手的牌，3 或 4 人时则是猜出扣在中央的牌。
 
 规则：[中文版](https://bot-for-break-the-code.pages.dev/regles_zh-CN.pdf)（PDF，约 470 KB；非官方，仅为官方英文规则的翻译；出版社未提供中文规则）
 
-## 功能
+# 功能
 
 - **对局**：真人之间、对战机器人，或两者混合。
 - **有没有实体桌游都能玩**：由网页发牌和管理问题卡，或者配合真实的桌游进行记录和推理。
@@ -356,7 +363,7 @@ Courier Prime (SIL OFL).
 
 猜牌由玩家之间进行，程序不做判定。当机器人和旁观者都推出全部手牌时，对局结束。
 
-## 机器人
+# 机器人
 
 三种选问题的方式：
 
@@ -384,7 +391,7 @@ Courier Prime (SIL OFL).
 
 只统计成功推出的对局，占全部对局的 99.7% 以上。
 
-## 终端版（Windows）
+# 终端版（Windows）
 
 每种人数各有一个程序，适用于 64 位的 Windows 10 或 11 电脑：
 
@@ -429,7 +436,7 @@ g++ -std=c++17 -O2 main.cpp jeu.cpp bot.cpp input.cpp questions.cpp -o breakthec
 
 如果双击运行，程序一结束窗口就会关闭，看不到结果（尤其是模拟结果）。程序界面为法文（问题文字为英文）。
 
-## 网页版
+# 网页版
 
 网页直接使用同一套 C++ 代码（未作修改），用 [Emscripten](https://emscripten.org/) 编译为 WebAssembly。全部内容都在一个
 2.1 MB 的文件 [`index.html`](Version%20Web/index.html) 中，离线也能打开。
@@ -438,7 +445,7 @@ g++ -std=c++17 -O2 main.cpp jeu.cpp bot.cpp input.cpp questions.cpp -o breakthec
 python3 "Version Web/src/construire.py"
 ```
 
-## 仓库内容
+# 仓库内容
 
 <div align="center">
 
@@ -452,7 +459,7 @@ python3 "Version Web/src/construire.py"
 
 </div>
 
-## Vibe Coding
+# Vibe Coding
 
 - **模型与时间**：由 Raphaël Garivier 使用 Claude Sonnet 5.6 (High) 以 vibe coding 方式制作（2026 年 12 月至 2027 年 1 月）。
 - **AI 生成的部分**：网页版（设计方案、界面、与 C++ 代码的连接、翻译、中文规则简介）、规则的中文译本，以及本三语 README。
