@@ -2,20 +2,22 @@
 :root{color-scheme:light;--card:#fbf8ee;--fg:#1d241f;--mut:#5c655e;--line:#cfc8b2;--acc:#2f9e28;--acc2:#e3f3df;--on:#fff;--err:#b3261e;
   --feutre:radial-gradient(circle at 50% 30%,#3f9a5e,#235c37);--bois:#4a2f1a;
   /* largeur d'une tuile : suit la largeur et la hauteur de la fenêtre */
-  --tw:clamp(30px,min(2.7vw,5.2vh),58px);--txt:clamp(14px,min(1.1vw,2vh),18px)}
+  --tw:clamp(30px,min(2.7vw,5.2vh),58px);--txt:clamp(14px,min(1.1vw,2vh),18px);
+  /* les polices intégrées n'ont pas de caractères chinois : celles du système */
+  --cjk:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC"}
 :root[data-theme=sombre]{color-scheme:dark;--card:#232a26;--fg:#eef4ef;--mut:#a3b0a7;--line:#3d4a42;--acc:#3fae2a;--acc2:#1f3d25;--err:#ff8a80;
   --feutre:radial-gradient(circle at 50% 30%,#1d4a2d,#0b2013)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:#235c37}
 :root[data-theme=sombre]{background:#0b2013}
-body{color:var(--fg);font:var(--txt)/1.35 "Roboto BTC",sans-serif}
+body{color:var(--fg);font:var(--txt)/1.35 "Roboto BTC",var(--cjk),sans-serif}
 .app{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--feutre)}
 .attente{color:#fff;padding:24px}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 button:disabled{cursor:default;opacity:.45}
 :focus-visible{outline:3px solid #ffd54a;outline-offset:2px}
-h1,h2,h3,.br,.no,.tu{font-family:"Machine",monospace}
+h1,h2,h3,.br,.no,.tu{font-family:"Machine",var(--cjk),monospace}
 h3{font-size:1.1em;overflow-wrap:anywhere}
 small{font-size:.82em;color:var(--mut)}
 
@@ -23,12 +25,12 @@ header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align
 .br{font-weight:700;font-size:1.5em;text-align:center}
 .gauche,.droite{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .droite{justify-content:flex-end}
-.contexte{font-family:"Machine",monospace;font-weight:700;font-size:1.15em;overflow-wrap:anywhere}
+.contexte{font-family:"Machine",var(--cjk),monospace;font-weight:700;font-size:1.15em;overflow-wrap:anywhere}
 .sp{flex:1}
 .th{display:flex;gap:4px}
-.regles{position:relative}
+.langues{position:relative}
+a.b{display:inline-block;text-decoration:none}
 .menu{position:absolute;right:0;top:calc(100% + 6px);display:flex;flex-direction:column;gap:6px;min-width:8.5em;z-index:5}
-.menu a{text-decoration:none;text-align:center}
 header .b{color:var(--fg)}
 header .b.on{color:var(--on)}
 .b{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:.4em .85em;font-weight:700;white-space:nowrap}
@@ -62,7 +64,7 @@ main{flex:1;width:100%;max-width:1700px;margin:0 auto;padding:16px;display:flex;
 .sieges{flex:1;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px;min-height:240px}
 .s{display:flex;flex-direction:column;align-items:center;gap:10px}
 .nom{flex:1;width:100%;min-height:96px;border-radius:9px;background:var(--acc2);display:flex;align-items:center;justify-content:center;container-type:inline-size;padding:8px}
-.nom input{width:100%;border:0;border-bottom:3px dashed transparent;background:none;text-align:center;color:var(--acc);font-family:"Machine",monospace;font-weight:700;
+.nom input{width:100%;border:0;border-bottom:3px dashed transparent;background:none;text-align:center;color:var(--acc);font-family:"Machine",var(--cjk),monospace;font-weight:700;
   /* le nom entier tient dans la case */
   font-size:clamp(11px,calc(150cqw / var(--len)),64px)}
 .nom input:hover,.nom input:focus{border-bottom-color:var(--acc)}
@@ -77,11 +79,20 @@ main{flex:1;width:100%;max-width:1700px;margin:0 auto;padding:16px;display:flex;
 .opt input{width:8.5em;padding:.3em .5em;border:1px solid var(--line);border-radius:8px;background:var(--card);text-align:right}
 .opt.cache{visibility:hidden}
 .lancer{padding:1em}
-.mention{color:#fff;text-align:center;font-weight:700;font-size:1.25em;text-wrap:balance}
-.mention small{display:block;margin-top:4px;color:inherit;font-weight:400;font-size:.72em}
+/* mention IA : petite, sans gras, le même style sur toutes ses lignes */
+.mention{color:#fff;text-align:center;font-size:.8em;text-wrap:balance;opacity:.9}
 
 .changer{align-self:flex-start}
 @media (max-height:640px){.sieges{min-height:200px}}
+
+/* ---------- règles en chinois, par-dessus la page ---------- */
+.voile{position:fixed;inset:0;z-index:10;background:#000a;display:flex;justify-content:center;align-items:flex-start;padding:16px}
+.livre{width:min(760px,100%);max-height:100%;overflow:auto;line-height:1.6}
+.livre .tete{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.livre h3{margin:14px 0 4px}
+.livre ul{padding-left:1.3em}
+.livre li{margin:3px 0}
+.livre a{color:var(--acc);font-weight:700}
 
 /* ---------- préparation ---------- */
 .prep{justify-content:safe center;align-items:center}
@@ -115,7 +126,7 @@ main.jeu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax
 .rep .qui small{display:block}
 .rep .qui .b{margin-top:4px}
 .rep .saisie{flex:1;min-width:190px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.rep .valeur{font-family:"Machine",monospace;font-weight:700;font-size:1.5em;color:var(--acc)}
+.rep .valeur{font-family:"Machine",var(--cjk),monospace;font-weight:700;font-size:1.5em;color:var(--acc)}
 .rep.absent{opacity:.55;flex:none}
 .k{min-width:2.5em;min-height:2.5em;border:2px solid var(--line);background:var(--card);border-radius:8px;font-weight:700;padding:0 .4em}
 .k.on{background:var(--acc);border-color:var(--acc);color:var(--on)}
@@ -189,12 +200,13 @@ th,td{border-bottom:1px solid var(--line);padding:3px 8px}
   .cartes .q{padding:5px 10px}
   .q .no{height:1.9em}
 }
-/* largeurs intermédiaires : bandeau resserré pour que « Règles » et le thème restent sur une ligne */
+/* largeurs intermédiaires : bandeau resserré pour que « Règles », « Langue » et le thème restent sur une ligne */
 @media (min-width:761px) and (max-width:980px){
   header{padding:10px 12px;column-gap:8px}
   .br{font-size:1.25em}
-  .gauche,.droite{gap:6px}
-  header .b{padding:.35em .6em}
+  .gauche,.droite,.th{gap:4px}
+  header .b{padding:.35em .45em;font-size:.88em}
+  .contexte{font-size:1em}
 }
 @media (max-width:760px){
   :root{--tw:34px;--txt:14px}
@@ -223,5 +235,7 @@ th,td{border-bottom:1px solid var(--line);padding:3px 8px}
   .s{padding:6px 5px}
   .nom{padding:2px}
   .nom input{padding:0}
-  .menu{right:auto;left:0}
+  /* menu des langues calé sur le bord du bandeau : jamais hors de l'écran */
+  .langues{position:static}
+  .menu{right:10px}
 }

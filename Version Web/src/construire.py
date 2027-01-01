@@ -45,7 +45,7 @@ def main():
     lire = lambda nom: (SRC / nom).read_text(encoding="utf-8")
     page = lire("page.html")
     for marque, contenu in (("/*STYLE*/", lire("polices.css") + lire("style.css")),
-                            ("/*MOTEURS*/", moteurs), ("/*APPLI*/", lire("appli.js"))):
+                            ("/*MOTEURS*/", moteurs), ("/*APPLI*/", lire("langues.js") + lire("appli.js"))):
         if "</script" in contenu or "</style" in contenu:
             raise SystemExit(f"{marque} : balise fermante dans le contenu")
         page = page.replace(marque, contenu, 1)

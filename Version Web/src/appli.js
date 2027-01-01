@@ -1,54 +1,39 @@
-"use strict";
-// Interface de Break the Code. Les réponses, les déductions et les choix des bots viennent du code C++ (moteur).
+// Interface de Break the Code (textes dans langues.js). Les réponses, les déductions et les choix des bots viennent du code C++ (moteur).
 
-const QUESTIONS = [null,
-  "Où sont tes tuiles 0 ?", "Où sont tes tuiles 5 ?", "Où sont tes tuiles 1 ou 2 ?", "Où sont tes tuiles 3 ou 4 ?",
-  "Où sont tes tuiles 6 ou 7 ?", "Où sont tes tuiles 8 ou 9 ?",
-  "Combien de tes tuiles ont un chiffre noir ?", "Combien de tes tuiles ont un chiffre blanc ?",
-  "Combien de tuiles paires as-tu ?", "Combien de tuiles impaires as-tu ?", "Combien de tes tuiles ont le même chiffre ?",
-  "Quelle est la somme de tes tuiles ?", "Quelle est la somme de tes chiffres noirs ?",
-  "Quelle est la somme de tes chiffres blancs ?", "Quelle est la somme de tes 3 tuiles les plus à gauche ?",
-  "Quelle est la somme de tes 3 tuiles les plus à droite ?", "Quelle est la somme de tes tuiles centrales ?",
-  "Quel est l'écart entre ton plus petit et ton plus grand chiffre ?", "Quelles tuiles voisines ont la même couleur ?",
-  "Quelles tuiles voisines ont des chiffres qui se suivent ?", "Ta tuile C est-elle plus grande que 4 ?",
-].map(t => t && t.replace(/ \?$/, "\u00a0?"));
 const CHIFFRES = { 3: [1, 2], 4: [3, 4], 5: [6, 7], 6: [8, 9] };
-const TYPES = ["Aléatoire", "Espérance", "Entropie"];
 const L = "ABCDE";
-const MENTION = "Vibe codé par Raphaël Garivier en utilisant Claude Sonnet 5.6 (High) de décembre 2026 à janvier 2027";
-// règles officielles, sur les sites de l'éditeur (IELLO)
-const REGLES = [
-  ["Français", "https://iello.fr/wp-content/uploads/2019/08/BTC_rulebook_FR.pdf"],
-  ["English", "https://iellogames.com/wp-content/uploads/2019/08/Break-the-Code_Rulebook_EN_Light.pdf"],
-];
 
 const reglages = {
   simulation: false, n: 4, tuilesAuto: true, piocheAuto: true, repondre: true, auto: false,
   nbParties: 1000, toursMax: 100,
   sieges: [0, 1, 2, 3].map(i => ({ nom: "", bot: i > 0, type: 2 })),
 };
+let langue = "fr", T = LANGUES.fr;
 let ecran = "accueil";
 let moteur = null;      // { n, f... } pour le nombre de joueurs en cours
 let P = null;           // partie en cours
 let prep = null;        // étapes avant le premier tour
 let sim = null;         // simulation en cours
-let confirmation = null, occupe = false, reglesOuvertes = false;
+let confirmation = null, occupe = false;
+let menuLangues = false, livreOuvert = false; // menu « Langue », règles en chinois
 
 // ---------------------------------------------------------------- outils
 
 const $ = s => document.querySelector(s);
 const app = () => $("#app");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const nomSiege = i => reglages.sieges[i].nom.trim() || `${reglages.sieges[i].bot || reglages.simulation ? "Bot" : "Joueur"} ${i + 1}`;
+const nomDefaut = (bot, i) => bot ? T.nomBot(i + 1) : T.nomJoueur(i + 1);
+const nomSiege = i => reglages.sieges[i].nom.trim() || nomDefaut(reglages.sieges[i].bot || reglages.simulation, i);
+// largeur d'un nom pour qu'il tienne dans sa case : un caractère chinois est bien plus large qu'une lettre
+const largeur = nom => Math.max(6, [...nom].reduce((a, c) => a + (c.charCodeAt(0) > 0x2e7f ? 1.7 : 1), 0));
 const bits = c => [...Array(20).keys()].filter(i => c >> i & 1);
 const graine = () => crypto.getRandomValues(new Uint32Array(1))[0];
 
 function tuile(t, classe = "") {
-  if (t === "dos") return `<span class="tu dos ${classe}" title="Tuile cachée"></span>`;
+  if (t === "dos") return `<span class="tu dos ${classe}" title="${T.cachee}"></span>`;
   if (t === null || t < 0) return `<span class="tu inc ${classe}">?</span>`;
   const couleur = t === 10 || t === 11 ? "vert" : t % 2 ? "blanc" : "noir";
-  const nom = { vert: "verte", blanc: "blanche", noir: "noire" }[couleur];
-  return `<span class="tu ${couleur} ${classe}" title="${Math.floor(t / 2)} (${nom})">${Math.floor(t / 2)}</span>`;
+  return `<span class="tu ${couleur} ${classe}" title="${T.infobulle(Math.floor(t / 2), T.couleurs[couleur])}">${Math.floor(t / 2)}</span>`;
 }
 const tuiles = (liste, classe = "", lettres = true) =>
   `<div class="mn">${liste.map((t, k) => `<span class="pos">${tuile(t, classe)}${lettres ? `<i>${L[k]}</i>` : ""}</span>`).join("")}</div>`;
@@ -83,9 +68,9 @@ const decoderPositions = (r, nbT) => [Math.floor(r / (nbT + 2)) - 1, r % (nbT + 
 
 function texteReponse(q, r, nbT) {
   if (r === null || r < 0) return "—";
-  if (aPositions(q)) return decoderPositions(r, nbT).map(p => L[p]).join(" et ") || "aucune";
-  if (aVoisins(q)) return [...Array(nbT - 1).keys()].filter(i => r >> i & 1).map(i => `${L[i]}–${L[i + 1]}`).join(", ") || "aucun";
-  if (q === 21) return r ? "oui" : "non";
+  if (aPositions(q)) return decoderPositions(r, nbT).map(p => L[p]).join(T.et) || T.aucune;
+  if (aVoisins(q)) return [...Array(nbT - 1).keys()].filter(i => r >> i & 1).map(i => `${L[i]}–${L[i + 1]}`).join(T.liste) || T.aucun;
+  if (q === 21) return r ? T.oui : T.non;
   return String(r);
 }
 
@@ -115,14 +100,14 @@ const valide = r => r !== null && moteur.possibles(carte(), P.saisie.k).includes
 
 function manques() {
   const q = carte(), m = [];
-  if (q === null) return ["la question"];
-  if (!pret(q)) return ["le chiffre"];
-  if (!P.piocheAuto && !P.saisie.carte) m.push("la carte de remplacement");
+  if (q === null) return [T.manqueQuestion];
+  if (!pret(q)) return [T.manqueChiffre];
+  if (!P.piocheAuto && !P.saisie.carte) m.push(T.manqueCarte);
   for (let i = 0; i < P.n; i++) {
     if (!repond(i) || P.bots[i]) continue;
     if (connue(i) && !P.saisie.posee) continue;
     const r = P.saisie.rep[i];
-    if (r === null || !valide(r)) m.push(`la réponse de ${P.noms[i]}`);
+    if (r === null || !valide(r)) m.push(T.manqueReponse(P.noms[i]));
   }
   return m;
 }
@@ -161,8 +146,7 @@ function validerTour() {
   const bug = moteur.appliquer(s.index, q, s.k, P.piocheAuto ? 0 : s.carte, ...reps);
   if (bug) {
     P.bloque = true;
-    P.erreur = `Réponses incompatibles avec les précédentes. Vérifiez la saisie${P.bots[d] ? "" : " ou la question"}${
-      !P.auto && P.etat.annulable ? ", ou annulez un tour précédent" : ""}.`;
+    P.erreur = true;
     return rendre();
   }
   P.bloque = false;
@@ -187,15 +171,23 @@ function annulerTour() {
 
 // ---------------------------------------------------------------- écrans
 
-// bandeau : à gauche ce qui concerne l'écran, au centre le nom du jeu, à droite les règles et le thème
+// bandeau : à gauche ce qui concerne l'écran, au centre le nom du jeu, à droite les règles, la langue et le thème
 function entete(gauche = "") {
   const t = lireTheme();
-  const menu = reglesOuvertes ? `<div class="box menu">${REGLES.map(([langue, adresse]) =>
-    `<a class="b" href="${adresse}" target="_blank" rel="noopener noreferrer">${langue}</a>`).join("")}</div>` : "";
-  return `<header><div class="gauche">${gauche}</div><div class="br">Break the Code</div><div class="droite">
-    <div class="regles"><button class="b" data-a="regles" aria-expanded="${reglesOuvertes}">Règles</button>${menu}</div><div class="th">${
-    ["auto", "clair", "sombre"].map(v => `<button class="b ${t === v ? "on" : ""}" data-a="theme" data-v="${v}" aria-pressed="${t === v}">${v[0].toUpperCase() + v.slice(1)}</button>`).join("")}</div></div></header>`;
+  // les règles s'ouvrent directement dans la langue choisie ; en chinois, résumé dans la page
+  const regles = langue === "zh" ? `<button class="b" data-a="regles" aria-haspopup="dialog">${T.regles}</button>`
+    : `<a class="b" href="${langue === "fr" ? PDF_FR : PDF_EN}" target="_blank" rel="noopener noreferrer" title="${T.reglesPdf}">${T.regles}</a>`;
+  const menu = menuLangues ? `<div class="box menu">${Object.entries(LANGUES).map(([code, l]) =>
+    `<button class="b ${code === langue ? "on" : ""}" data-a="choisirLangue" data-v="${code}" lang="${l.html}" aria-pressed="${code === langue}">${l.nom}</button>`).join("")}</div>` : "";
+  return `<header><div class="gauche">${gauche}</div><div class="br">Break the Code</div><div class="droite">${regles}
+    <div class="langues"><button class="b" data-a="langues" aria-expanded="${menuLangues}">${T.langue}</button>${menu}</div><div class="th">${
+    ["auto", "clair", "sombre"].map(v => `<button class="b ${t === v ? "on" : ""}" data-a="theme" data-v="${v}" aria-pressed="${t === v}">${T.themes[v]}</button>`).join("")}</div></div></header>`;
 }
+// règles en chinois, par-dessus la page
+const livre = () => `<div class="voile"><div class="box livre" role="dialog" aria-modal="true" aria-label="${REGLES_ZH.titre}" lang="zh-CN">
+  <div class="tete"><h2>${REGLES_ZH.titre}</h2><button class="b" data-a="fermerLivre">${REGLES_ZH.fermer}</button></div>
+  <p>${REGLES_ZH.avis}</p><p><a href="${PDF_EN}" target="_blank" rel="noopener noreferrer">${REGLES_ZH.officiel}</a></p>${
+  REGLES_ZH.sections.map(([titre, points]) => `<h3>${titre}</h3><ul>${points.map(p => `<li>${p}</li>`).join("")}</ul>`).join("")}</div></div>`;
 const contexte = texte => `<span class="contexte">${esc(texte)}</span>`;
 const bouton = (texte, a, v = "", on = false, classe = "") =>
   `<button class="b ${classe} ${on ? "on" : ""}" data-a="${a}" data-v="${v}" aria-pressed="${on}">${texte}</button>`;
@@ -205,27 +197,27 @@ const interrupteur = (texte, cle, cache = false) =>
 function ecranAccueil() {
   const R = reglages, sim = R.simulation;
   const sieges = R.sieges.slice(0, R.n).map((s, i) => `<div class="box s">
-    <div class="nom"><input data-nom="${i}" value="${esc(nomSiege(i))}" maxlength="18" aria-label="Nom du joueur ${i + 1}" autocomplete="off" spellcheck="false" style="--len:${Math.max(6, nomSiege(i).length)}"></div>
-    ${sim ? "" : `<div class="g">${bouton("Humain", "humain", i, !s.bot)}${bouton("Bot", "bot", i, s.bot)}</div>`}
-    <div class="niv">${s.bot || sim ? TYPES.map((t, v) => bouton(t, "niveau", `${i}-${v}`, s.type === v, "sm")).join("") : ""}</div></div>`).join("");
+    <div class="nom"><input data-nom="${i}" value="${esc(nomSiege(i))}" maxlength="18" aria-label="${T.champNom(i + 1)}" autocomplete="off" spellcheck="false" style="--len:${largeur(nomSiege(i))}"></div>
+    ${sim ? "" : `<div class="g">${bouton(T.humain, "humain", i, !s.bot)}${bouton(T.bot, "bot", i, s.bot)}</div>`}
+    <div class="niv">${s.bot || sim ? T.types.map((t, v) => bouton(t, "niveau", `${i}-${v}`, s.type === v, "sm")).join("") : ""}</div></div>`).join("");
   const options = sim
-    ? `<label class="box opt"><span>Nombre de parties (1 à 1 000 000)</span><input type="number" data-num="nbParties" min="1" max="1000000" value="${R.nbParties}"></label>
-       <label class="box opt"><span>Tours au maximum par partie (15 à 1000)</span><input type="number" data-num="toursMax" min="15" max="1000" value="${R.toursMax}"></label>`
-    : interrupteur("L'appli distribue les tuiles", "tuilesAuto") + interrupteur("L'appli gère les cartes Question", "piocheAuto")
-      + interrupteur("Les tours avancent seuls", "auto")
+    ? `<label class="box opt"><span>${T.nbParties}</span><input type="number" data-num="nbParties" min="1" max="1000000" value="${R.nbParties}"></label>
+       <label class="box opt"><span>${T.toursMax}</span><input type="number" data-num="toursMax" min="15" max="1000" value="${R.toursMax}"></label>`
+    : interrupteur(T.distribue, "tuilesAuto") + interrupteur(T.gere, "piocheAuto")
+      + interrupteur(T.avancent, "auto")
       // à 2 ou 3 joueurs l'option garde sa place, invisible : rien ne bouge quand on change le nombre de joueurs
-      + interrupteur("Répondre à sa propre question", "repondre", R.n !== 4);
-  return entete(bouton("Partie", "mode", 0, !sim) + bouton("Simulation", "mode", 1, sim)) + `<main>
+      + interrupteur(T.sienne, "repondre", R.n !== 4);
+  return entete(bouton(T.partie, "mode", 0, !sim) + bouton(T.simulation, "mode", 1, sim)) + `<main>
     <div class="ch"><span class="sp"></span>
-      <label>Joueurs</label>${[2, 3, 4].map(n => bouton(n, "nb", n, R.n === n)).join("")}</div>
+      <label>${T.joueurs}</label>${[2, 3, 4].map(n => bouton(n, "nb", n, R.n === n)).join("")}</div>
     <div class="sieges" style="--n:${R.n}">${sieges}</div>
     <div class="opts">${options}</div>
-    <button class="b go lancer" data-a="lancer" ${occupe ? "disabled" : ""}>${occupe ? "Préparation…" : sim ? "Lancer la simulation" : "Commencer la partie"}</button><p class="mention">${MENTION}<small>Vibe codé : cette version web. Fait par Raphaël : le jeu en C++ (règles, déductions, bots), les idées et les demandes de modification.</small></p></main>`;
+    <button class="b go lancer" data-a="lancer" ${occupe ? "disabled" : ""}>${occupe ? T.preparation : sim ? T.lancerSimulation : T.commencer}</button><p class="mention">${T.mention}<br>${T.mentionVibe}<br>${T.mentionRaphael}</p></main>`;
 }
 
 function ecranPreparation() {
   const e = prep.etapes[0];
-  const annuler = bouton("Retour", "accueil", "", false, "go second");
+  const annuler = bouton(T.retour, "accueil", "", false, "go second");
   if (e.type === "saisie") {
     const prises = P.mains.reduce((a, c, i) => i === e.i ? a : a | c, 0);
     const nb5 = P.mains.reduce((a, c, i) => i === e.i ? a : a + (c >> 10 & 1) + (c >> 11 & 1), 0);
@@ -237,23 +229,23 @@ function ecranPreparation() {
     }).join("");
     const main = [...e.choix].sort((a, b) => a - b);
     while (main.length < P.nbT) main.push(null);
-    return entete(contexte("Main du bot")) + `<main class="prep"><div class="box"><h1>${esc(P.noms[e.i])}</h1>
+    return entete(contexte(T.mainDuBot)) + `<main class="prep"><div class="box"><h1>${esc(P.noms[e.i])}</h1>
       <div class="choix-tuiles">${boutons}</div>${tuiles(main, "grand")}
-      <div class="act">${annuler}<button class="b go" data-a="mainBot" ${e.choix.length === P.nbT ? "" : "disabled"}>Valider la main</button></div></div></main>`;
+      <div class="act">${annuler}<button class="b go" data-a="mainBot" ${e.choix.length === P.nbT ? "" : "disabled"}>${T.validerMain}</button></div></div></main>`;
   }
   if (e.type === "voir") {
-    return entete(contexte("Tuiles de départ")) + `<main class="prep"><div class="box"><h1>${esc(P.noms[e.i])}</h1>
+    return entete(contexte(T.tuilesDepart)) + `<main class="prep"><div class="box"><h1>${esc(P.noms[e.i])}</h1>
       <div class="grand" data-main="${e.i}">${tuiles(Array(P.nbT).fill("dos"), "grand")}</div>
-      <div class="act">${annuler}<button class="b go second" data-voir="${e.i}">Maintenir pour voir</button>
-      <button class="b go" data-a="suivant">Suivant</button></div></div></main>`;
+      <div class="act">${annuler}<button class="b go second" data-voir="${e.i}">${T.maintenir}</button>
+      <button class="b go" data-a="suivant">${T.suivant}</button></div></div></main>`;
   }
   const choisies = e.choix;
-  return entete(contexte("Cartes sur la table")) + `<main class="prep"><div class="box"><h1>${choisies.length} carte${choisies.length > 1 ? "s" : ""} sur 6</h1>
-    <div class="cartes21">${QUESTIONS.slice(1).map((t, i) => {
+  return entete(contexte(T.cartesTable)) + `<main class="prep"><div class="box"><h1>${T.cartesSur6(choisies.length)}</h1>
+    <div class="cartes21">${T.questions.slice(1).map((t, i) => {
       const c = i + 1, rang = choisies.indexOf(c);
-      return `<button class="box q ${rang >= 0 ? "sel" : ""}" data-a="carte21" data-v="${c}" aria-pressed="${rang >= 0}"><span class="no">${c}</span><p>${t}</p>${rang >= 0 ? `<span class="cons">n° ${rang + 1}</span>` : ""}</button>`;
+      return `<button class="box q ${rang >= 0 ? "sel" : ""}" data-a="carte21" data-v="${c}" aria-pressed="${rang >= 0}"><span class="no">${c}</span><p>${t}</p>${rang >= 0 ? `<span class="cons">${T.rang(rang + 1)}</span>` : ""}</button>`;
     }).join("")}</div>
-    <div class="act">${annuler}<button class="b go" data-a="cartesPosees" ${choisies.length === 6 ? "" : "disabled"}>Valider les 6 cartes</button></div></div></main>`;
+    <div class="act">${annuler}<button class="b go" data-a="cartesPosees" ${choisies.length === 6 ? "" : "disabled"}>${T.validerCartes}</button></div></div></main>`;
 }
 
 function widget(i) {
@@ -262,15 +254,15 @@ function widget(i) {
   const k = (texte, v, on, classe = "") => `<button class="k ${classe} ${on ? "on" : ""}" data-a="rep" data-v="${i}:${v}" aria-pressed="${on}">${texte}</button>`;
   if (aPositions(q)) {
     const pos = r === null ? [] : decoderPositions(r, P.nbT);
-    return [...L.slice(0, P.nbT)].map((l, p) => k(l, p, pos.includes(p))).join("") + k("Aucune", "x", r === 0, "mot");
+    return [...L.slice(0, P.nbT)].map((l, p) => k(l, p, pos.includes(p))).join("") + k(T.boutonAucune, "x", r === 0, "mot");
   }
   if (aVoisins(q))
-    return [...Array(P.nbT - 1).keys()].map(b => k(`${L[b]}–${L[b + 1]}`, b, r !== null && !!(r >> b & 1))).join("") + k("Aucun", "x", r === 0, "mot");
-  if (q === 21) return k("Oui", 1, r === 1) + k("Non", 0, r === 0);
+    return [...Array(P.nbT - 1).keys()].map(b => k(`${L[b]}–${L[b + 1]}`, b, r !== null && !!(r >> b & 1))).join("") + k(T.boutonAucun, "x", r === 0, "mot");
+  if (q === 21) return k(T.boutonOui, 1, r === 1) + k(T.boutonNon, 0, r === 0);
   const possibles = moteur.possibles(q, -1);
   if (q >= 12 && q <= 17) {
     const min = Math.min(...possibles), max = Math.max(...possibles);
-    return `<input class="nombre ${r !== null && !possibles.includes(r) ? "faux" : ""}" data-somme="${i}" inputmode="numeric" autocomplete="off" value="${r ?? ""}" placeholder="${min} à ${max}" aria-label="Réponse de ${esc(P.noms[i])}">`;
+    return `<input class="nombre ${r !== null && !possibles.includes(r) ? "faux" : ""}" data-somme="${i}" inputmode="numeric" autocomplete="off" value="${r ?? ""}" placeholder="${T.bornes(min, max)}" aria-label="${esc(T.reponseDe(P.noms[i]))}">`;
   }
   return possibles.map(v => k(v, v, r === v)).join("");
 }
@@ -299,7 +291,7 @@ function saisirReponse(i, v) {
 // ligne sous les réponses : ce qui manque, sinon les réponses qui ne correspondent pas à la main
 function avis(m) {
   const faux = P.noms.filter((_, i) => differe(i));
-  const texte = m.length ? "Il manque " + m.join(", ") : faux.length ? `Ne correspond pas à la main : ${faux.join(", ")}` : "";
+  const texte = m.length ? T.ilManque(m) : faux.length ? T.ecart(faux) : "";
   return `<small id="manque" class="${!m.length && faux.length ? "erreur" : ""}">${esc(texte)}</small>`;
 }
 
@@ -307,28 +299,28 @@ function panneauTour() {
   const s = P.saisie, q = carte(), d = demandeur(), botDemande = P.bots[d];
   let chiffre = "";
   if (q !== null && demandeChiffre(q))
-    chiffre = `<div class="rangee"><span>Chiffre demandé</span>${CHIFFRES[q].map(v =>
+    chiffre = `<div class="rangee"><span>${T.chiffreDemande}</span>${CHIFFRES[q].map(v =>
       `<button class="k ${s.k === v ? "on" : ""}" data-a="chiffre" data-v="${v}" aria-pressed="${s.k === v}" ${botDemande || s.posee ? "disabled" : ""}>${v}</button>`).join("")}</div>`;
   const lignes = P.noms.map((nom, i) => {
-    if (!repond(i)) return `<div class="rep absent"><span class="qui"><b>${esc(nom)}</b></span><span class="saisie">pose la question</span></div>`;
+    if (!repond(i)) return `<div class="rep absent"><span class="qui"><b>${esc(nom)}</b></span><span class="saisie">${T.pose}</span></div>`;
     const contenu = P.bots[i]
       ? `<span class="valeur">${s.posee ? texteReponse(q, reponseBot(i), P.nbT) : "…"}</span>`
       : connue(i) && !s.posee ? `<span class="valeur">…</span>` : widget(i);
-    const voir = connue(i) ? `<button class="b sm" data-voir="${i}">Voir sa main</button>` : "";
-    return `<div class="rep"><span class="qui"><b>${esc(nom)}</b><small>${P.bots[i] ? `Bot · ${strategie(i)}` : connue(i) ? "Humain · prérempli" : "Humain"}</small>${voir}</span><span class="saisie">${contenu}${
-      differe(i) ? `<b class="erreur ecart" role="alert">Sa main donne : ${texteReponse(q, moteur.reponseMain(i, q, s.k), P.nbT)}</b>` : ""}</span>${voir ? `<div data-main="${i}"></div>` : ""}</div>`;
+    const voir = connue(i) ? `<button class="b sm" data-voir="${i}">${T.voirMain}</button>` : "";
+    return `<div class="rep"><span class="qui"><b>${esc(nom)}</b><small>${P.bots[i] ? T.botStrategie(strategie(i)) : connue(i) ? T.prerempli : T.humain}</small>${voir}</span><span class="saisie">${contenu}${
+      differe(i) ? `<b class="erreur ecart" role="alert">${T.mainDonne(texteReponse(q, moteur.reponseMain(i, q, s.k), P.nbT))}</b>` : ""}</span>${voir ? `<div data-main="${i}"></div>` : ""}</div>`;
   }).join("");
-  const libres = QUESTIONS.map((t, c) => c).filter(c => c > 0 && !P.etat.interdites.includes(c));
-  const remplacement = P.piocheAuto ? "" : `<div class="rangee"><label for="remplacement">Carte de remplacement</label>
-    <select id="remplacement"><option value="">Choisir…</option>${libres.map(c => `<option value="${c}" ${s.carte === c ? "selected" : ""}>${c} · ${QUESTIONS[c]}</option>`).join("")}</select></div>`;
+  const libres = T.questions.map((t, c) => c).filter(c => c > 0 && !P.etat.interdites.includes(c));
+  const remplacement = P.piocheAuto ? "" : `<div class="rangee"><label for="remplacement">${T.remplacement}</label>
+    <select id="remplacement"><option value="">${T.choisir}</option>${libres.map(c => `<option value="${c}" ${s.carte === c ? "selected" : ""}>${c} · ${T.questions[c]}</option>`).join("")}</select></div>`;
   const m = s.posee ? manques() : pret(q) ? [] : manques().slice(0, 1);
-  return `<section class="box tour"><h2>${q === null ? `${esc(P.noms[d])} choisit une carte` : QUESTIONS[q]}</h2>${chiffre}
+  return `<section class="box tour"><h2>${q === null ? esc(T.choisit(P.noms[d])) : T.questions[q]}</h2>${chiffre}
     <div class="reps">${lignes}</div>${remplacement}
-    ${P.erreur ? `<p class="erreur" role="alert">${esc(P.erreur)}</p>` : ""}
-    ${P.bloque && !botDemande && s.posee ? `<button class="b sm changer" data-a="changer">Changer de question</button>` : ""}
+    ${P.erreur ? `<p class="erreur" role="alert">${T.incompatible(!botDemande, !P.auto && P.etat.annulable)}</p>` : ""}
+    ${P.bloque && !botDemande && s.posee ? `<button class="b sm changer" data-a="changer">${T.changer}</button>` : ""}
     <div class="valider">${avis(m)}
-    ${s.posee ? `<button class="b go" id="valider" data-a="valider" ${m.length ? "disabled" : ""}>Tour suivant ↵</button>`
-      : `<button class="b go" id="valider" data-a="poser" ${pret(q) ? "" : "disabled"}>Poser la question ↵</button>`}</div></section>`;
+    ${s.posee ? `<button class="b go" id="valider" data-a="valider" ${m.length ? "disabled" : ""}>${T.tourSuivant} ↵</button>`
+      : `<button class="b go" id="valider" data-a="poser" ${pret(q) ? "" : "disabled"}>${T.poser} ↵</button>`}</div></section>`;
 }
 
 // pendant la partie, toutes les tuiles restent cachées : comme dans le terminal, on ne voit que les nombres de
@@ -336,41 +328,41 @@ function panneauTour() {
 function plateau() {
   const E = P.etat.externe;
   const lignes = P.noms.map((nom, i) => {
-    return `<div class="box j ${i === demandeur() ? "demande" : ""}"><div><h3>${esc(nom)}</h3><small>${E.possibles[i]} possibilité${E.possibles[i] > 1 ? "s" : ""}</small>
-      ${P.mains[i] && !P.bots[i] ? `<div><button class="b sm" data-voir="${i}" data-cible="plateau">Maintenir pour voir</button></div>` : ""}</div>
+    return `<div class="box j ${i === demandeur() ? "demande" : ""}"><div><h3>${esc(nom)}</h3><small>${T.possibilites(E.possibles[i])}</small>
+      ${P.mains[i] && !P.bots[i] ? `<div><button class="b sm" data-voir="${i}" data-cible="plateau">${T.maintenir}</button></div>` : ""}</div>
       <div data-main="plateau${i}">${tuiles(Array(P.nbT).fill("dos"))}</div></div>`;
   }).join("");
   const nbCentre = 20 - P.n * P.nbT;
-  return `<section class="plateau">${lignes}<div class="box j"><div><h3>Centre</h3></div>${tuiles(Array(nbCentre).fill("dos"), nbCentre > 5 ? "pt" : "", nbCentre <= 5)}</div></section>`;
+  return `<section class="plateau">${lignes}<div class="box j"><div><h3>${T.centre}</h3></div>${tuiles(Array(nbCentre).fill("dos"), nbCentre > 5 ? "pt" : "", nbCentre <= 5)}</div></section>`;
 }
 
 function tableHistorique() {
-  if (!P.historique.length) return `<p class="vide">Aucun tour joué</p>`;
-  return `<table><tr><th class="col">Tour</th>${P.noms.map(n => `<th>${esc(n)}</th>`).join("")}</tr>${P.historique.map(t =>
-    `<tr><td rowspan="2" class="col">${t.tour}</td><td colspan="${P.n}" class="hq">${esc(P.noms[t.dem])} · ${QUESTIONS[t.q]}${demandeChiffre(t.q) ? ` → ${t.k}` : ""}</td></tr>
+  if (!P.historique.length) return `<p class="vide">${T.aucunTour}</p>`;
+  return `<table><tr><th class="col">${T.tour}</th>${P.noms.map(n => `<th>${esc(n)}</th>`).join("")}</tr>${P.historique.map(t =>
+    `<tr><td rowspan="2" class="col">${t.tour}</td><td colspan="${P.n}" class="hq">${esc(P.noms[t.dem])} · ${T.questions[t.q]}${demandeChiffre(t.q) ? ` → ${t.k}` : ""}</td></tr>
      <tr>${t.reps.map(r => `<td><b>${texteReponse(t.q, r, P.nbT)}</b></td>`).join("")}</tr>`).join("")}</table>`;
 }
 
-const nomObservateur = o => o.qui < 0 ? "Observateur externe" : P.noms[o.qui];
-const strategie = i => TYPES[P.types >> 2 * i & 3];
+const nomObservateur = o => o.qui < 0 ? T.externe : P.noms[o.qui];
+const strategie = i => T.types[P.types >> 2 * i & 3];
 
 function tablePossibilites() {
-  return `<table><tr><th>Possibilités d'après</th>${P.noms.map(n => `<th>${esc(n)}</th>`).join("")}</tr>${
+  return `<table><tr><th>${T.dapres}</th>${P.noms.map(n => `<th>${esc(n)}</th>`).join("")}</tr>${
     [...P.etat.bots, P.etat.externe].map(o => `<tr><td>${esc(nomObservateur(o))}</td>${o.possibles.map(x => `<td>${x}</td>`).join("")}</tr>`).join("")}</table>`;
 }
 
 function boutonArret() {
-  return bouton(confirmation ? "Confirmer l'arrêt" : "Arrêter", "arreter", "", !!confirmation, "go second arret");
+  return bouton(confirmation ? T.confirmerArret : T.arreter, "arreter", "", !!confirmation, "go second arret");
 }
 
 function ecranJeu() {
   const d = demandeur(), s = P.saisie;
-  const cartes = P.etat.cartes.map((c, i) => `<button class="box q ${s.index === i ? "sel" : ""}" data-a="carte" data-v="${i}" aria-pressed="${s.index === i}" ${P.bots[d] || s.posee ? "disabled" : ""}><span class="no">${c}</span><p>${QUESTIONS[c]}</p></button>`).join("");
+  const cartes = P.etat.cartes.map((c, i) => `<button class="box q ${s.index === i ? "sel" : ""}" data-a="carte" data-v="${i}" aria-pressed="${s.index === i}" ${P.bots[d] || s.posee ? "disabled" : ""}><span class="no">${c}</span><p>${T.questions[c]}</p></button>`).join("");
   // « les tours avancent seuls » : comme dans le terminal, ni arrêt ni retour en arrière
   // (seul l'arrêt revient quand des réponses sont incompatibles, pour ne pas rester bloqué)
-  const actions = !P.auto ? `${boutonArret()}<button class="b go second" data-a="annuler" ${P.etat.annulable ? "" : "disabled"}>Annuler le tour d'avant</button>`
+  const actions = !P.auto ? `${boutonArret()}<button class="b go second" data-a="annuler" ${P.etat.annulable ? "" : "disabled"}>${T.annulerTour}</button>`
     : P.bloque ? boutonArret() : "";
-  return entete(contexte(`Tour ${P.etat.tour + 1} · à ${P.noms[d]}`)) + `<main class="jeu ${P.bots[d] ? "bot-demande" : ""}">
+  return entete(contexte(T.titreTour(P.etat.tour + 1, P.noms[d]))) + `<main class="jeu ${P.bots[d] ? "bot-demande" : ""}">
     <section class="cartes">${cartes}</section>${panneauTour()}${plateau()}
     <section class="box histo">${tableHistorique()}</section><section class="box poss">${tablePossibilites()}</section>
     <div class="act actions">${actions}</div></main>`;
@@ -382,18 +374,21 @@ function ecranFin() {
   const cartesRang = rangs.map(o => {
     const centre = bits(~o.commun & 0xfffff);
     const mains = o.positions.map((pos, i) => `<div class="main-j"><span>${esc(P.noms[i])}</span>${
-      o.possibles[i] === 1 ? tuiles(pos, "pt") : `<small>${o.possibles[i]} possibilités</small>`}</div>`).join("");
+      o.possibles[i] === 1 ? tuiles(pos, "pt") : `<small>${T.possibilites(o.possibles[i])}</small>`}</div>`).join("");
     return `<div class="box r ${o.fini && o.tourFin === meilleur ? "premier" : ""}"><div class="tete"><h3>${esc(nomObservateur(o))}${o.qui >= 0 && P.bots[o.qui] ? ` <small>${strategie(o.qui)}</small>` : ""}</h3>
-      <span class="cons ${o.fini ? "" : "non"}">${o.fini ? `Trouvé au tour ${o.tourFin + 1}` : "Pas trouvé"}</span></div>${mains}
-      <div class="main-j"><span>Centre ou incertaines</span>${tuiles(centre, "pt", false)}</div></div>`;
+      <span class="cons ${o.fini ? "" : "non"}">${o.fini ? T.trouveAu(o.tourFin + 1) : T.pasTrouve}</span></div>${mains}
+      <div class="main-j"><span>${T.centreOu}</span>${tuiles(centre, "pt", false)}</div></div>`;
   }).join("");
   const trouve = P.etat.fini;
   return entete() + `<main>
-    <div class="box hero"><h1>${trouve ? "Code trouvé" : "Partie arrêtée"}</h1><small>${P.historique.length} tour${P.historique.length > 1 ? "s" : ""} joué${P.historique.length > 1 ? "s" : ""}</small></div>
+    <div class="box hero"><h1>${trouve ? T.codeTrouve : T.arretee}</h1><small>${T.toursJoues(P.historique.length)}</small></div>
     <div class="rangs">${cartesRang}</div>
     <section class="box" style="padding:0;overflow:auto">${tableHistorique()}</section>
-    <div class="act"><button class="b go second" data-a="accueil">Nouvelle partie</button><button class="b go" data-a="lancer">Rejouer</button></div></main>`;
+    <div class="act"><button class="b go second" data-a="accueil">${T.nouvelle}</button><button class="b go" data-a="lancer">${T.rejouer}</button></div></main>`;
 }
+
+// virgule ou point selon la langue
+const decimal = (x, n) => x.toLocaleString(T.locale, { minimumFractionDigits: n, maximumFractionDigits: n });
 
 function ecranSimulation() {
   const fini = sim.faites >= sim.total || sim.arret;
@@ -401,17 +396,17 @@ function ecranSimulation() {
   const moyenne = o => o.nbParties ? o.somme / o.nbParties : Infinity;
   const lignes = [sim.etat.externe, ...sim.etat.bots].sort((a, b) => (moyenne(a) > moyenne(b)) - (moyenne(a) < moyenne(b))).map(o => {
     const pct = sim.faites ? Math.round(100 * o.pasTerminees / sim.faites) : 0;
-    const nom = o.qui < 0 ? "Observateur externe" : `${esc(nomSiege(o.qui))} <small>${TYPES[reglages.sieges[o.qui].type]}</small>`;
-    return `<tr><td>${nom}</td><td><b>${o.nbParties ? (o.somme / o.nbParties).toFixed(2) : "—"}</b></td><td>${o.pasTerminees} (${pct} %)</td></tr>`;
+    const nom = o.qui < 0 ? T.externe : `${esc(nomSiege(o.qui))} <small>${T.types[reglages.sieges[o.qui].type]}</small>`;
+    return `<tr><td>${nom}</td><td><b>${o.nbParties ? decimal(o.somme / o.nbParties, 2) : "—"}</b></td><td>${o.pasTerminees} (${T.pourcent(pct)})</td></tr>`;
   }).join("");
   const s = sim.duree / 1000;
-  return entete(contexte("Simulation")) + `<main>
-    <div class="box hero"><h1>Partie ${sim.faites.toLocaleString("fr-FR")} sur ${sim.total.toLocaleString("fr-FR")}</h1>
+  return entete(contexte(T.simulation)) + `<main>
+    <div class="box hero"><h1>${T.partieSur(sim.faites.toLocaleString(T.locale), sim.total.toLocaleString(T.locale))}</h1>
       <div class="barre"><i style="width:${100 * sim.faites / sim.total}%"></i></div>
-      <small>${s.toFixed(1)} s${s > 0 ? ` · ${Math.round(sim.faites / s).toLocaleString("fr-FR")} parties/s` : ""} · ${reglages.n} joueurs · ${sim.toursMax} tours au maximum</small></div>
-    <section class="box classement"><table><tr><th>Classement</th><th>Tours en moyenne pour trouver</th><th>N'a pas trouvé</th></tr>${sim.faites ? lignes : ""}</table></section>
-    <div class="act">${fini ? `<button class="b go second" data-a="accueil">Retour</button><button class="b go" data-a="lancer">Relancer</button>`
-      : `<button class="b go second" data-a="arretSim">Arrêter</button>`}</div></main>`;
+      <small>${T.secondes(decimal(s, 1))}${s > 0 ? ` · ${T.parSeconde(Math.round(sim.faites / s).toLocaleString(T.locale))}` : ""} · ${T.nbJoueurs(reglages.n)} · ${T.auMaximum(sim.toursMax)}</small></div>
+    <section class="box classement"><table><tr><th>${T.classement}</th><th>${T.toursMoyenne}</th><th>${T.aPasTrouve}</th></tr>${sim.faites ? lignes : ""}</table></section>
+    <div class="act">${fini ? `<button class="b go second" data-a="accueil">${T.retour}</button><button class="b go" data-a="lancer">${T.relancer}</button>`
+      : `<button class="b go second" data-a="arretSim">${T.stopper}</button>`}</div></main>`;
 }
 
 // Met la page à jour sans recréer ce qui ne change pas : un bouton en cours de clic reste le même élément.
@@ -435,9 +430,12 @@ function rendre() {
   const bas = !h || h.scrollTop + h.clientHeight >= h.scrollHeight - 4;
   const haut = h?.scrollTop;
   const page = document.createElement("div");
-  page.innerHTML = { accueil: ecranAccueil, preparation: ecranPreparation, jeu: ecranJeu, fin: ecranFin, simulation: ecranSimulation }[ecran]();
+  page.innerHTML = { accueil: ecranAccueil, preparation: ecranPreparation, jeu: ecranJeu, fin: ecranFin, simulation: ecranSimulation }[ecran]()
+    + (livreOuvert ? livre() : "");
   cacher();
   ajusterEnfants(app(), page);
+  // derrière les règles, la page ne reçoit ni clic ni clavier
+  for (const e of app().children) e.inert = livreOuvert && !e.classList.contains("voile");
   const h2 = $(".histo");
   if (h2) h2.scrollTop = bas ? h2.scrollHeight : haut;
 }
@@ -456,7 +454,8 @@ async function lancer() {
     if (R.simulation) return lancerSimulation(types);
     const bots = R.sieges.slice(0, R.n).map(s => s.bot);
     P = {
-      n: R.n, nbT: R.n === 4 ? 4 : 5, noms: bots.map((_, i) => nomSiege(i)), bots, types,
+      n: R.n, nbT: R.n === 4 ? 4 : 5, bots, types, saisis: bots.map((_, i) => R.sieges[i].nom.trim()),
+      get noms() { return this.saisis.map((nom, i) => nom || nomDefaut(this.bots[i], i)); },
       regle: R.n === 4 ? R.repondre : true, tuilesAuto: R.tuilesAuto, piocheAuto: R.piocheAuto, auto: R.auto,
       mains: Array(R.n).fill(0), historique: [], erreur: "", bloque: false,
     };
@@ -526,10 +525,34 @@ function appliquerTheme() {
 }
 sombreSysteme.addEventListener("change", appliquerTheme);
 
+// ---------------------------------------------------------------- langue
+
+// au premier passage : celle du navigateur (anglais si ce n'est ni le français ni le chinois), puis le choix gardé
+function lireLangue() {
+  try {
+    const gardee = localStorage.getItem("btc-langue");
+    if (Object.hasOwn(LANGUES, gardee)) return gardee;
+  } catch { }
+  const nav = (navigator.language || "").toLowerCase();
+  return nav.startsWith("fr") ? "fr" : nav.startsWith("zh") ? "zh" : "en";
+}
+function appliquerLangue(code) {
+  langue = code;
+  T = LANGUES[code];
+  document.documentElement.lang = T.html;
+}
+
 // ---------------------------------------------------------------- événements
 
 const ACTIONS = {
-  regles: () => { reglesOuvertes = !reglesOuvertes; },
+  regles: () => { livreOuvert = true; },
+  fermerLivre: () => { livreOuvert = false; },
+  langues: () => { menuLangues = !menuLangues; },
+  choisirLangue: v => {
+    menuLangues = false;
+    appliquerLangue(v);
+    try { localStorage.setItem("btc-langue", v); } catch { }
+  },
   theme: v => { themeSession = v; try { localStorage.setItem("btc-theme", v); } catch { } appliquerTheme(); },
   mode: v => { reglages.simulation = v === "1"; },
   nb: v => { reglages.n = +v; },
@@ -587,12 +610,31 @@ const ACTIONS = {
 const SANS_RENDU = new Set(["lancer", "valider", "annuler", "mainBot", "cartesPosees", "suivant"]);
 
 let debutSerie = null; // action du premier clic d'une série de clics rapprochés
-const fermerRegles = () => { if (reglesOuvertes) { reglesOuvertes = false; rendre(); } };
-document.addEventListener("keydown", ev => { if (ev.key === "Escape") fermerRegles(); });
+let appuiSurVoile = false, relacheSurVoile = false;
+document.addEventListener("pointerdown", ev => { appuiSurVoile = ev.target.classList.contains("voile"); });
+document.addEventListener("pointerup", ev => { relacheSurVoile = ev.target.classList.contains("voile"); });
+const fermerMenu = () => { if (menuLangues) { menuLangues = false; rendre(); } };
+function fermerLivre() {
+  if (!livreOuvert) return;
+  livreOuvert = false;
+  rendre();
+  $('header [data-a="regles"]')?.focus();
+}
+const boutonLangue = () => $('header [data-a="langues"]');
+document.addEventListener("keydown", ev => {
+  if (ev.key !== "Escape") return;
+  const dedans = menuLangues && ev.target.closest?.(".langues");
+  fermerMenu();
+  if (dedans) boutonLangue().focus();
+  fermerLivre();
+});
+document.addEventListener("focusout", ev => {
+  if (menuLangues && ev.target.closest?.(".langues") && ev.relatedTarget && !ev.relatedTarget.closest(".langues")) fermerMenu();
+});
 document.addEventListener("click", ev => {
-  // le menu des règles se ferme après un choix (le lien s'ouvre d'abord) ou au clic à côté
-  if (ev.target.closest(".menu a")) setTimeout(fermerRegles, 0);
-  else if (!ev.target.closest(".regles")) fermerRegles();
+  // le menu des langues se ferme au clic à côté ; les règles aussi
+  if (!ev.target.closest(".langues")) fermerMenu();
+  if (ev.target.classList.contains("voile")) { if (ev.detail <= 1 && appuiSurVoile && relacheSurVoile) fermerLivre(); return; }
   // somme préremplie : un clic la sélectionne, la frappe la remplace
   const somme = ev.target.dataset?.somme;
   if (somme !== undefined && P.saisie.prerempli[+somme]) ev.target.select();
@@ -604,23 +646,35 @@ document.addEventListener("click", ev => {
   if (ev.detail > 2 && debutSerie === "poser") return; // triple clic sur « Poser la question »
   ACTIONS[a](b.dataset.v);
   if (!SANS_RENDU.has(a)) rendre();
+  if (a === "regles") $(".livre button")?.focus();
+  if (a === "fermerLivre") $('header [data-a="regles"]')?.focus();
+  if (a === "choisirLangue") boutonLangue().focus();
 });
 
-document.addEventListener("input", ev => {
-  const e = ev.target;
+// un nom tient dans sa case : 18 lettres, ou une dizaine de caractères chinois
+function couper(nom) {
+  while (largeur(nom) > 18) nom = [...nom].slice(0, -1).join("");
+  return nom;
+}
+function saisir(e) {
   if (e.dataset.nom !== undefined) {
-    reglages.sieges[+e.dataset.nom].nom = e.value;
-    e.style.setProperty("--len", Math.max(6, e.value.length));
+    const nom = couper(e.value);
+    if (nom !== e.value) e.value = nom;
+    reglages.sieges[+e.dataset.nom].nom = nom;
+    e.style.setProperty("--len", largeur(e.value));
   } else if (e.dataset.num) reglages[e.dataset.num] = +e.value;
   else if (e.dataset.somme !== undefined) {
-    const i = +e.dataset.somme, texte = e.value.replace(/\D/g, "");
+    const i = +e.dataset.somme, texte = e.value.normalize("NFKC").replace(/\D/g, "");
     e.value = texte;
     P.saisie.rep[i] = texte === "" ? null : +texte;
     P.saisie.prerempli[i] = false;
     P.erreur = "";
     rendre(); // le champ en cours de frappe reste le même élément
   }
-});
+}
+// pendant la composition d'un caractère chinois, on ne réécrit pas le champ
+document.addEventListener("input", ev => { if (!ev.isComposing) saisir(ev.target); });
+document.addEventListener("compositionend", ev => saisir(ev.target));
 
 document.addEventListener("change", ev => {
   if (ev.target.id === "remplacement") { P.saisie.carte = +ev.target.value || null; P.erreur = ""; rendre(); }
@@ -638,10 +692,11 @@ let auClavier = false;
 document.addEventListener("pointerdown", () => { auClavier = false; }, true);
 document.addEventListener("keydown", ev => {
   if (ev.key === "Tab") auClavier = true;
-  if (ev.key !== "Enter" || ev.ctrlKey || ev.altKey || ev.metaKey) return;
+  // pendant la saisie d'un nom en chinois, Entrée choisit les caractères : on la laisse faire
+  if (ev.isComposing || ev.key !== "Enter" || ev.ctrlKey || ev.altKey || ev.metaKey) return;
   if (ev.repeat) return ev.preventDefault(); // maintenir Entrée ne valide qu'une fois
   if (ev.target.closest?.("[data-voir]")) return ev.preventDefault(); // la main se montre avec Espace seulement
-  if (reglesOuvertes || (auClavier && ev.target.closest?.("button, a"))) return;
+  if (menuLangues || livreOuvert || (auClavier && ev.target.closest?.("button, a"))) return;
   ev.preventDefault();
   if (ecran === "fin" || ecran === "simulation") return; // pas de relance ni de retour par mégarde
   // à l'accueil, Entrée termine la saisie d'un champ sans lancer la partie
@@ -680,4 +735,5 @@ document.addEventListener("focusin", ev => {
 });
 
 appliquerTheme();
+appliquerLangue(lireLangue());
 rendre();
