@@ -91,6 +91,8 @@ const LANGUES = {
     trop: n => `Trop d'essais : réessayez dans ${n} min.`, incorrect: "Mot de passe incorrect.",
     court: "Au moins 8 caractères.", tropLong: "Texte trop long.", sessionFinie: "Session terminée : reconnectez-vous.",
     differents: "Les deux nouveaux mots de passe diffèrent.", change: "Mot de passe changé.",
+    mdpReserve: "C'est le mot de passe des visiteurs : choisissez-en un autre.",
+    aideVisiteur: lien => `Mot de passe visiteur : sur la <a href="${lien}">page GitHub du projet</a>`,
   },
 
   en: {
@@ -163,6 +165,8 @@ const LANGUES = {
     anonyme: "Anonymous", tonNom: "Your name (optional)", tonIdee: "Your idea…", sansLimite: "no limit", envoyer: "Send",
     proposees: "Suggested", faites: "Done", marquerFaite: "Mark as done", remettre: "Put back", supprimer: "Delete",
     confirmerSuppression: "Confirm deletion", aucuneIdee: "No ideas yet.", aucuneFaite: "Nothing done yet.",
+    mdpReserve: "That is the visitor password: choose another one.",
+    aideVisiteur: lien => `Visitor password: on the <a href="${lien}">project's GitHub page</a>`,
     chargement: "Loading…", reessayer: "Try again", injoignable: "The server is not responding.",
     horsLigne: "Available on the website:",
     trop: n => `Too many attempts: try again in ${n} min.`, incorrect: "Wrong password.",
@@ -233,6 +237,8 @@ const LANGUES = {
 
     // 改进建议和设置
     reglages: "设置", ameliorations: "改进建议", voir: "查看",
+    mdpReserve: "这是访客密码，请换一个。",
+    aideVisiteur: lien => `访客密码见<a href="${lien}">项目的 GitHub 页面</a>`,
     motDePasse: "密码", connecteVisiteur: "当前身份：<b>访客</b>",
     connecteAdmin: "当前身份：<b>管理员</b>", mdpAdmin: "管理员密码", entrer: "登录", quitter: "退出",
     changerMotDePasse: "修改密码", mdpActuel: "当前密码", mdpNouveau: "新密码",

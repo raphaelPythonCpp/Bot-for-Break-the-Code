@@ -580,7 +580,7 @@ const perdu = r => { if (r.statut === 403) { idees.admin = false; r.code = "fini
 function message(r) {
   if (!r) return "";
   const texte = { trop: () => T.trop(Math.ceil(r.attente / 60)), incorrect: () => T.incorrect, court: () => T.court,
-    long: () => T.tropLong, fini: () => T.sessionFinie, differents: () => T.differents, change: () => T.change }[r.code];
+    long: () => T.tropLong, fini: () => T.sessionFinie, differents: () => T.differents, change: () => T.change, reserve: () => T.mdpReserve, ferme: () => T.sessionFinie }[r.code];
   return `<p class="avis ${r.code === "change" ? "bon" : ""}" role="status">${texte ? texte() : T.injoignable}</p>`;
 }
 
@@ -649,7 +649,8 @@ const vider = () => { for (const c of document.querySelectorAll("[data-libre]"))
 
 function connexion() {
   const mdp = $("#mdp")?.value;
-  if (mdp) demander("/api/connexion", { mdp }, vider);
+  // le champ des Réglages est celui de l'administrateur : le mot de passe visiteur y est refusé
+  if (mdp) demander("/api/connexion", { mdp }, () => { if (idees.admin) vider(); else compte.message = { code: "incorrect" }; });
 }
 function changerMdp() {
   const [actuel, nouveau, encore] = ["#mdp-actuel", "#mdp-nouveau", "#mdp-encore"].map(s => $(s)?.value ?? "");

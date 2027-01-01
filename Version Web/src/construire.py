@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Construit ../index.html : le code C++ de « Version Terminal » compilé en WebAssembly (2, 3 et 4 joueurs)
-et l'interface, le tout dans un seul fichier.  Lancer après toute modification du code C++ ou de src/.
+et l'interface, le tout dans un seul fichier ; et ../serveur/entree.html, l'écran d'entrée du site.  Lancer après toute modification du code C++ ou de src/.
 Il faut Emscripten : em++ dans le PATH, ou la variable EMPP contenant son chemin.
 Sans Emscripten, quand seule l'interface change : --meme-moteur reprend le moteur déjà compilé dans index.html."""
 import os
@@ -14,6 +14,7 @@ from pathlib import Path
 SRC = Path(__file__).resolve().parent
 TERMINAL = SRC.parents[1] / "Version Terminal"
 SORTIE = SRC.parent / "index.html"
+ENTREE = SRC.parent / "serveur" / "entree.html"  # l'écran d'entrée que le serveur montre avant le mot de passe
 EMPP = os.environ.get("EMPP") or shutil.which("em++")
 
 
@@ -46,6 +47,29 @@ def moteurs_gardes():
     return page[debut:page.index("</script>", debut)]
 
 
+def assembler(gabarit, sortie, morceaux):
+    """Remplace les marques du gabarit et écrit la page d'un coup : jamais à moitié écrite."""
+    page = (SRC / gabarit).read_text(encoding="utf-8")
+    for marque, contenu in morceaux:
+        if "</script" in contenu or "</style" in contenu:
+            raise SystemExit(f"{marque} : balise fermante dans le contenu")
+        page = page.replace(marque, contenu, 1)
+    brouillon = sortie.with_suffix(".tmp")
+    brouillon.write_text(page, encoding="utf-8")
+    os.replace(brouillon, sortie)
+    print(f"{sortie} : {sortie.stat().st_size / 1e6:.1f} Mo")
+
+
+def polices_entree(polices):
+    """Seules les polices de l'écran d'entrée : texte (400, 700) et titre (700)."""
+    faces = re.findall(r"@font-face\{[^}]*\}", polices)
+    voulues = [f for f in faces if ('"Roboto BTC";font-weight:400' in f or '"Roboto BTC";font-weight:700' in f
+                                    or '"Machine";font-weight:700' in f)]
+    if len(voulues) != 3:
+        raise SystemExit("polices.css : polices de l'écran d'entrée introuvables")
+    return "".join(voulues)
+
+
 def main():
     if "--meme-moteur" in sys.argv[1:]:
         moteurs = moteurs_gardes()
@@ -55,17 +79,11 @@ def main():
     else:
         raise SystemExit(__doc__)
     lire = lambda nom: (SRC / nom).read_text(encoding="utf-8")
-    page = lire("page.html")
-    for marque, contenu in (("/*STYLE*/", lire("polices.css") + lire("style.css")),
-                            ("/*MOTEURS*/", moteurs), ("/*APPLI*/", lire("langues.js") + lire("appli.js"))):
-        if "</script" in contenu or "</style" in contenu:
-            raise SystemExit(f"{marque} : balise fermante dans le contenu")
-        page = page.replace(marque, contenu, 1)
-    # remplacement d'un coup : la page ouverte ou testée n'est jamais à moitié écrite
-    brouillon = SORTIE.with_suffix(".tmp")
-    brouillon.write_text(page, encoding="utf-8")
-    os.replace(brouillon, SORTIE)
-    print(f"{SORTIE} : {SORTIE.stat().st_size / 1e6:.1f} Mo")
+    style, textes = lire("style.css"), lire("langues.js")
+    assembler("page.html", SORTIE, (("/*STYLE*/", lire("polices.css") + style), ("/*MOTEURS*/", moteurs),
+                                   ("/*APPLI*/", textes + lire("appli.js"))))
+    assembler("entree.html", ENTREE, (("/*STYLE*/", polices_entree(lire("polices.css")) + style + lire("entree.css")),
+                                     ("/*APPLI*/", textes + lire("entree.js"))))
 
 
 if __name__ == "__main__":

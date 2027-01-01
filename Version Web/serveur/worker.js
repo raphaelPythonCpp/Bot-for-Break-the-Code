@@ -1,11 +1,12 @@
-// Serveur de la page « Améliorations » de Break the Code (Cloudflare Pages + D1).
-// Seules les adresses /api/* passent ici (_routes.json) : le jeu reste un fichier statique.
+// Serveur de Break the Code (Cloudflare Pages + D1) : entrée par mot de passe et page « Améliorations ».
+// Toutes les adresses passent ici (_routes.json), sauf les règles chinoises en PDF. Sans mot de passe saisi,
+// le site ne montre que l'écran d'entrée (entree.html) ; le jeu reste un fichier statique.
 //
 //   GET    /api/idees            liste des idées, et si la personne est connectée en administrateur
 //   POST   /api/idees            { texte, nom, tactile }
 //   PATCH  /api/idees/<n>        { faite }                     administrateur
 //   DELETE /api/idees/<n>                                      administrateur
-//   POST   /api/connexion        { mdp }
+//   POST   /api/connexion        { mdp }                        visiteur ou administrateur
 //   POST   /api/deconnexion
 //   POST   /api/mdp              { actuel, nouveau }           administrateur
 //
@@ -15,6 +16,11 @@
 const HOTE = 'bot-for-break-the-code.pages.dev';
 const COOKIE = 'btc_session';
 const DUREE = 7 * 86400;
+// Le mot de passe visiteur est public (affiché sur GitHub) : il n'ouvre que ce qui peut être montré à tout le monde.
+const MDP_VISITEUR = 'botforbreakthecode_visiteur';
+const VISITE = 'btc_visite';
+const DUREE_VISITE = 30 * 86400;
+const LIBRE = '/regles_zh-CN.pdf'; // le README y renvoie directement
 const LIMITE_TEXTE = 1000, LIMITE_NOM = 30, NOUVEAU_MIN = 8;
 const CORPS_VISITEUR = 20000, CORPS_ADMIN = 1000000; // la base refuse de toute façon un texte de 2 Mo
 const PROPOSEES = 300, FAITES = 200, GARDE = 30; // idées montrées par pile ; secondes de cache de la liste
@@ -91,6 +97,16 @@ async function ouvrirSession(env) {
       .bind(await hmac(env, 'session|' + jeton), t + DUREE),
   ]);
   return cookie(jeton, DUREE);
+}
+
+// Le droit d'entrer est un cookie signé (échéance et signature) : rien à écrire dans la base pour un visiteur.
+async function cookieVisite(env) {
+  const fin = maintenant() + DUREE_VISITE;
+  return `${VISITE}=${fin}.${await hmac(env, 'visite|' + fin)}; Path=/; Max-Age=${DUREE_VISITE}; HttpOnly; Secure; SameSite=Lax`;
+}
+async function aVisite(request, env) {
+  const m = new RegExp(`(?:^|;)\\s*${VISITE}=(\\d{1,12})\\.([A-Za-z0-9_-]{43})(?:;|$)`).exec(request.headers.get('cookie') || '');
+  return Boolean(m) && Number(m[1]) >= maintenant() && egal(m[2], await hmac(env, 'visite|' + m[1]));
 }
 
 // Une adresse IPv6 change facilement à l'intérieur de son préfixe /64 : on limite le préfixe entier.
@@ -215,13 +231,16 @@ async function ajouter(request, env) {
 async function connexion(request, env) {
   const corps = await lire(request, 2000);
   if (!corps || typeof corps.mdp !== 'string' || !corps.mdp || corps.mdp.length > 200) return erreur(400, 'demande');
+  // avant tout décompte : les visiteurs n'entament pas les essais réservés à l'administrateur
+  if (egal(await hmac(env, 'mdp|' + corps.mdp), await hmac(env, 'mdp|' + MDP_VISITEUR)))
+    return avecCookies({ admin: false }, await cookieVisite(env));
   const empreinte = await attendu(env);
   const limite = await compter(env, request, 'mdp', await appareilConnu(request, env, empreinte));
   if (limite.attente) return trop(limite.attente);
   if (!egal(await hmac(env, 'mdp|' + corps.mdp), empreinte)) return erreur(401, 'incorrect');
   // Une réussite rend son essai, sans effacer les échecs.
   await env.DB.batch(limite.cles.map(c => env.DB.prepare('UPDATE btc_essais SET n = n - 1 WHERE cle = ?1 AND n > 0').bind(c)));
-  return avecCookies({ admin: true }, await cookieAppareil(env, empreinte), await ouvrirSession(env));
+  return avecCookies({ admin: true }, await cookieAppareil(env, empreinte), await ouvrirSession(env), await cookieVisite(env));
 }
 
 async function deconnexion(request, env) {
@@ -235,6 +254,7 @@ async function changer(request, env) {
   const corps = await lire(request, 2000);
   if (!corps || typeof corps.actuel !== 'string' || typeof corps.nouveau !== 'string') return erreur(400, 'demande');
   if (corps.nouveau.length < NOUVEAU_MIN || corps.nouveau.length > 200) return erreur(400, 'court');
+  if (corps.nouveau === MDP_VISITEUR) return erreur(400, 'reserve');
   const empreinte = await attendu(env);
   const limite = await compter(env, request, 'mdp', await appareilConnu(request, env, empreinte));
   if (limite.attente) return trop(limite.attente);
@@ -247,7 +267,7 @@ async function changer(request, env) {
     env.DB.prepare('DELETE FROM btc_sessions'),
     ...limite.cles.map(c => env.DB.prepare('UPDATE btc_essais SET n = n - 1 WHERE cle = ?1 AND n > 0').bind(c)),
   ]);
-  return avecCookies({ admin: true }, await cookieAppareil(env, neuve), await ouvrirSession(env));
+  return avecCookies({ admin: true }, await cookieAppareil(env, neuve), await ouvrirSession(env), await cookieVisite(env));
 }
 
 async function modifier(request, env, id) {
@@ -274,6 +294,7 @@ async function api(request, env) {
   if (methode !== 'GET' && request.headers.get('origin') !== url.origin) return erreur(403, 'interdit');
 
   const chemin = url.pathname;
+  if (chemin.startsWith('/api/idees') && !await aVisite(request, env)) return erreur(403, 'ferme');
   if (chemin === '/api/idees') {
     if (methode === 'GET') return lister(request, env);
     if (methode === 'POST') return ajouter(request, env);
@@ -288,9 +309,25 @@ async function api(request, env) {
   return erreur(404, 'absente');
 }
 
+// Le jeu pour qui a saisi un mot de passe, sinon l'écran d'entrée, à la même adresse.
+async function page(request, env) {
+  const url = new URL(request.url);
+  if (url.pathname === LIBRE) return env.ASSETS.fetch(request);
+  if (env.CLE && await aVisite(request, env)) {
+    const r = await env.ASSETS.fetch(request);
+    const h = new Headers(r.headers);
+    h.set('cache-control', 'private, no-cache'); // le navigateur revérifie : il ne garde pas le jeu une fois l'accès fini
+    return new Response(r.body, { status: r.status, headers: h });
+  }
+  if (request.method !== 'GET' && request.method !== 'HEAD') return new Response(null, { status: 405 });
+  const entree = await env.ASSETS.fetch(new URL('/entree', url));
+  return new Response(entree.body, { status: 200, headers: { 'content-type': 'text/html; charset=utf-8',
+    'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } });
+}
+
 export default {
   async fetch(request, env) {
-    if (!new URL(request.url).pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
+    if (!new URL(request.url).pathname.startsWith('/api/')) return page(request, env);
     try {
       return await api(request, env);
     } catch (e) {

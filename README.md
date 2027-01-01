@@ -21,6 +21,8 @@ README 提供 3 种语言：点击语言名称即可展开或收起内容。
 <a href="https://youtu.be/P0l1OgAETxM"><picture><source media="(prefers-color-scheme: dark)" srcset="images/video-terminal-fr-sombre.svg"><img src="images/video-terminal-fr.svg" width="224" height="66" alt="Vidéo de la version terminal, en anglais (1:32)"></picture></a>
 <a href="https://youtu.be/RB0T9dUHaJk"><picture><source media="(prefers-color-scheme: dark)" srcset="images/video-web-fr-sombre.svg"><img src="images/video-web-fr.svg" width="224" height="66" alt="Vidéo de la version web, en français (1:23)"></picture></a>
 
+<sub>Mot de passe du site : <code>botforbreakthecode_visiteur</code></sub>
+
 </div>
 
 *Le jeu de déduction Break the Code sur le web et dans un terminal, avec des bots écrits en C++. Projet de fan non
@@ -178,7 +180,7 @@ python3 "Version Web/src/construire.py" --meme-moteur    # interface seule, sans
 <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="images/tableaux/depot-fr-etroit-sombre.svg">
 <source media="(max-width: 600px)" srcset="images/tableaux/depot-fr-etroit.svg">
 <source media="(prefers-color-scheme: dark)" srcset="images/tableaux/depot-fr-sombre.svg">
-<img src="images/tableaux/depot-fr.svg" alt="Dossier | Contenu. Version Terminal/ : le jeu et les bots en C++, les programmes Windows. Version Web/src/ : l&#x27;interface et le lien avec le code C++. Version Web/serveur/ : le serveur de la page Améliorations. Version Web/index.html : le site, prêt à l&#x27;emploi. Version Web/regles_zh-CN.pdf : les règles traduites en chinois (non officiel). images/ : les images du README (boutons, tableaux, boîte).">
+<img src="images/tableaux/depot-fr.svg" alt="Dossier | Contenu. Version Terminal/ : le jeu et les bots en C++, les programmes Windows. Version Web/src/ : l&#x27;interface et le lien avec le code C++. Version Web/serveur/ : le serveur du site : entrée et Améliorations. Version Web/index.html : le site, prêt à l&#x27;emploi. Version Web/regles_zh-CN.pdf : les règles traduites en chinois (non officiel). images/ : les images du README (boutons, tableaux, boîte).">
 </picture>
 </div>
 
@@ -211,6 +213,8 @@ Prime (SIL OFL).
 
 <a href="https://youtu.be/P0l1OgAETxM"><picture><source media="(prefers-color-scheme: dark)" srcset="images/video-terminal-en-sombre.svg"><img src="images/video-terminal-en.svg" width="172" height="66" alt="Video of the terminal version (1:32)"></picture></a>
 <a href="https://youtu.be/pb0vB-sWsmc"><picture><source media="(prefers-color-scheme: dark)" srcset="images/video-web-en-sombre.svg"><img src="images/video-web-en.svg" width="172" height="66" alt="Video of the web version (1:51)"></picture></a>
+
+<sub>Website password: <code>botforbreakthecode_visiteur</code></sub>
 
 </div>
 
@@ -365,7 +369,7 @@ python3 "Version Web/src/construire.py" --meme-moteur    # interface only, witho
 <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="images/tableaux/depot-en-etroit-sombre.svg">
 <source media="(max-width: 600px)" srcset="images/tableaux/depot-en-etroit.svg">
 <source media="(prefers-color-scheme: dark)" srcset="images/tableaux/depot-en-sombre.svg">
-<img src="images/tableaux/depot-en.svg" alt="Folder | Contents. Version Terminal/ : the game and the bots in C++, the Windows programs. Version Web/src/ : the interface and the link to the C++ code. Version Web/serveur/ : the server behind the Improvements page. Version Web/index.html : the website, ready to use. Version Web/regles_zh-CN.pdf : the rules translated into Chinese (unofficial). images/ : the images of the README (buttons, tables, box).">
+<img src="images/tableaux/depot-en.svg" alt="Folder | Contents. Version Terminal/ : the game and the bots in C++, the Windows programs. Version Web/src/ : the interface and the link to the C++ code. Version Web/serveur/ : the site&#x27;s server: sign-in and Improvements. Version Web/index.html : the website, ready to use. Version Web/regles_zh-CN.pdf : the rules translated into Chinese (unofficial). images/ : the images of the README (buttons, tables, box).">
 </picture>
 </div>
 
@@ -397,6 +401,8 @@ Courier Prime (SIL OFL).
 
 <a href="https://youtu.be/P0l1OgAETxM"><picture><source media="(prefers-color-scheme: dark)" srcset="images/video-terminal-zh-sombre.svg"><img src="images/video-terminal-zh.svg" width="185" height="66" alt="终端版视频，英文（1:32）"></picture></a>
 <a href="https://youtu.be/Wa5xDZO84p8"><picture><source media="(prefers-color-scheme: dark)" srcset="images/video-web-zh-sombre.svg"><img src="images/video-web-zh.svg" width="185" height="66" alt="网页版视频，中文（1:21）"></picture></a>
+
+<sub>网站密码：<code>botforbreakthecode_visiteur</code></sub>
 
 </div>
 
@@ -536,7 +542,7 @@ python3 "Version Web/src/construire.py" --meme-moteur    # 仅界面改动，无
 <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="images/tableaux/depot-zh-etroit-sombre.svg">
 <source media="(max-width: 600px)" srcset="images/tableaux/depot-zh-etroit.svg">
 <source media="(prefers-color-scheme: dark)" srcset="images/tableaux/depot-zh-sombre.svg">
-<img src="images/tableaux/depot-zh.svg" alt="文件夹 | 内容. Version Terminal/ : C++ 编写的游戏和机器人，Windows 程序. Version Web/src/ : 网页界面以及与 C++ 代码的连接. Version Web/serveur/ : “改进建议”页面的服务器. Version Web/index.html : 可直接使用的网站. Version Web/regles_zh-CN.pdf : 规则的中文译本（非官方）. images/ : README 中的图片（按钮、表格、桌游盒）.">
+<img src="images/tableaux/depot-zh.svg" alt="文件夹 | 内容. Version Terminal/ : C++ 编写的游戏和机器人，Windows 程序. Version Web/src/ : 网页界面以及与 C++ 代码的连接. Version Web/serveur/ : 网站服务器：登录与“改进建议”. Version Web/index.html : 可直接使用的网站. Version Web/regles_zh-CN.pdf : 规则的中文译本（非官方）. images/ : README 中的图片（按钮、表格、桌游盒）.">
 </picture>
 </div>
 

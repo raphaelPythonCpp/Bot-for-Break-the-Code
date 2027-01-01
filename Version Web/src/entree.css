@@ -1,0 +1,17 @@
+/* écran d'entrée : maquette 3 (cinq tuiles cachées), choisie le 01/01/2027, et le bouton « Langue » d'avant */
+h1{margin:0}
+.ent{align-items:center;justify-content:center;gap:16px;text-align:center}
+.ent .br{color:#fff;font-size:clamp(28px,min(8vw,9vh),48px);flex:none}  /* le titre du bandeau s'étire au téléphone : pas ici */
+.ent-tuiles{display:flex;gap:10px}
+.ent-tuiles .tu{--tw:clamp(36px,min(12vw,13vh),66px)}
+.ent-form{display:flex;gap:10px;align-items:stretch;width:min(470px,100%);padding:16px 18px}
+.ent-form .champ{flex:1}
+.ent-form .b.go{padding:.6em 1.2em}
+.ent .avis{margin:0;background:var(--card);border-radius:8px;padding:.4em .8em}
+.ent .mention{margin:0}
+.ent .mention a{color:inherit;display:inline-block;padding:.35em 0}
+.ent-langue{position:absolute;top:12px;right:14px;z-index:3}
+.deroulant .menu{position:absolute;right:0;top:calc(100% + 6px);display:flex;flex-direction:column;gap:6px;min-width:9.5em;z-index:5}
+@media (max-width:760px){
+  .ent{padding-top:64px}
+}

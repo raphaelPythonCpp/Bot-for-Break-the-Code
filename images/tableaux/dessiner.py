@@ -34,7 +34,7 @@ TABLEAUX = {
         "depot": (("Dossier", "Contenu"), tuple(zip(DOSSIERS, (
             "le jeu et les bots en C++, les programmes Windows",
             "l'interface et le lien avec le code C++",
-            "le serveur de la page Améliorations",
+            "le serveur du site : entrée et Améliorations",
             "le site, prêt à l'emploi",
             "les règles traduites en chinois (non officiel)",
             "les images du README (boutons, tableaux, boîte)")))),
@@ -51,7 +51,7 @@ TABLEAUX = {
         "depot": (("Folder", "Contents"), tuple(zip(DOSSIERS, (
             "the game and the bots in C++, the Windows programs",
             "the interface and the link to the C++ code",
-            "the server behind the Improvements page",
+            "the site's server: sign-in and Improvements",
             "the website, ready to use",
             "the rules translated into Chinese (unofficial)",
             "the images of the README (buttons, tables, box)")))),
@@ -68,7 +68,7 @@ TABLEAUX = {
         "depot": (("文件夹", "内容"), tuple(zip(DOSSIERS, (
             "C++ 编写的游戏和机器人，Windows 程序",
             "网页界面以及与 C++ 代码的连接",
-            "“改进建议”页面的服务器",
+            "网站服务器：登录与“改进建议”",
             "可直接使用的网站",
             "规则的中文译本（非官方）",
             "README 中的图片（按钮、表格、桌游盒）")))),
