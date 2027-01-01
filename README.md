@@ -20,8 +20,8 @@ README 提供 3 种语言：点击语言名称即可展开或收起内容。
 
 Rien à installer (page d'environ 1 Mo à charger) · ordinateur, tablette ou téléphone · 2 à 4 joueurs · français, anglais, chinois
 
-<a href="https://youtu.be/P0l1OgAETxM"><img src="images/video-terminal-fr.svg" width="224" height="66" alt="Vidéo de la version terminal, en anglais (1:32)"></a>
-<a href="https://youtu.be/RB0T9dUHaJk"><img src="images/video-web-fr.svg" width="224" height="66" alt="Vidéo de la version web, en français (1:23)"></a>
+<a href="https://youtu.be/P0l1OgAETxM"><picture><source media="(prefers-color-scheme: dark)" srcset="images/video-terminal-fr-sombre.svg"><img src="images/video-terminal-fr.svg" width="224" height="66" alt="Vidéo de la version terminal, en anglais (1:32)"></picture></a>
+<a href="https://youtu.be/RB0T9dUHaJk"><picture><source media="(prefers-color-scheme: dark)" srcset="images/video-web-fr-sombre.svg"><img src="images/video-web-fr.svg" width="224" height="66" alt="Vidéo de la version web, en français (1:23)"></picture></a>
 
 </div>
 
@@ -151,7 +151,7 @@ dépend de la machine et des méthodes choisies pour les bots) :
 </picture>
 </div>
 
-À quatre joueurs, un million de parties a pris de 5 min 30 à 7 min 20 (2 282 à 3 050
+À quatre joueurs, un million de parties a pris de 5 min 30 à 7 min 20 (2 282 à 3 050
 parties par seconde).
 
 ---
@@ -213,8 +213,8 @@ Prime (SIL OFL).
 
 Nothing to install (about 1 MB to load) · computer, tablet or phone · 2 to 4 players · English, French, Chinese
 
-<a href="https://youtu.be/P0l1OgAETxM"><img src="images/video-terminal-en.svg" width="172" height="66" alt="Video of the terminal version (1:32)"></a>
-<a href="https://youtu.be/pb0vB-sWsmc"><img src="images/video-web-en.svg" width="172" height="66" alt="Video of the web version (1:51)"></a>
+<a href="https://youtu.be/P0l1OgAETxM"><picture><source media="(prefers-color-scheme: dark)" srcset="images/video-terminal-en-sombre.svg"><img src="images/video-terminal-en.svg" width="172" height="66" alt="Video of the terminal version (1:32)"></picture></a>
+<a href="https://youtu.be/pb0vB-sWsmc"><picture><source media="(prefers-color-scheme: dark)" srcset="images/video-web-en-sombre.svg"><img src="images/video-web-en.svg" width="172" height="66" alt="Video of the web version (1:51)"></picture></a>
 
 </div>
 
@@ -341,7 +341,7 @@ machine and on the methods chosen for the bots):
 </picture>
 </div>
 
-With four players, a million games took from 5 min 30 s to 7 min 20 s (2,282 to 3,050 games
+With four players, a million games took from 5 min 30 s to 7 min 20 s (2,282 to 3,050 games
 per second).
 
 ---
@@ -401,8 +401,8 @@ Courier Prime (SIL OFL).
 
 无需安装（加载约 1 MB）· 电脑、平板或手机 · 2 至 4 人 · 中文、英文、法文
 
-<a href="https://youtu.be/P0l1OgAETxM"><img src="images/video-terminal-zh.svg" width="185" height="66" alt="终端版视频，英文（1:32）"></a>
-<a href="https://youtu.be/Wa5xDZO84p8"><img src="images/video-web-zh.svg" width="185" height="66" alt="网页版视频，中文（1:21）"></a>
+<a href="https://youtu.be/P0l1OgAETxM"><picture><source media="(prefers-color-scheme: dark)" srcset="images/video-terminal-zh-sombre.svg"><img src="images/video-terminal-zh.svg" width="185" height="66" alt="终端版视频，英文（1:32）"></picture></a>
+<a href="https://youtu.be/Wa5xDZO84p8"><picture><source media="(prefers-color-scheme: dark)" srcset="images/video-web-zh-sombre.svg"><img src="images/video-web-zh.svg" width="185" height="66" alt="网页版视频，中文（1:21）"></picture></a>
 
 </div>
 
@@ -517,7 +517,7 @@ g++ -std=c++17 -O2 main.cpp jeu.cpp bot.cpp input.cpp questions.cpp -o breakthec
 </picture>
 </div>
 
-4 人时，一百万局耗时 5 分 30 秒至 7 分 20 秒（每秒 2,282 至 3,050 局）。
+4 人时，一百万局耗时 5 分 30 秒至 7 分 20 秒（每秒 2,282 至 3,050 局）。
 
 ---
 
