@@ -37,7 +37,7 @@ TABLEAUX = {
             "le serveur de la page Améliorations",
             "le site, prêt à l'emploi",
             "les règles traduites en chinois (non officiel)",
-            "les images du README (bouton, tableaux, boîte)")))),
+            "les images du README (boutons, tableaux, boîte)")))),
     },
     "en": {
         "bots": (("Bot", "Its question"), (
@@ -54,7 +54,7 @@ TABLEAUX = {
             "the server behind the Improvements page",
             "the website, ready to use",
             "the rules translated into Chinese (unofficial)",
-            "the images of the README (button, tables, box)")))),
+            "the images of the README (buttons, tables, box)")))),
     },
     "zh": {
         "bots": (("机器人", "选择的问题"), (

@@ -9,8 +9,6 @@ README disponible en 3 langues : cliquez sur une langue pour ouvrir ou fermer so
 README available in 3 languages: click a language to open or close it.<br>
 README 提供 3 种语言：点击语言名称即可展开或收起内容。
 
-<!-- Photos et vidéos à ajouter ici : visibles sans déplier une langue -->
-
 </div>
 
 <details name="langue">
@@ -21,6 +19,9 @@ README 提供 3 种语言：点击语言名称即可展开或收起内容。
 <a href="https://bot-for-break-the-code.pages.dev"><img src="images/jouer-fr.svg" width="257" height="60" alt="Jouer en ligne"></a>
 
 Rien à installer (page d'environ 1 Mo à charger) · ordinateur, tablette ou téléphone · 2 à 4 joueurs · français, anglais, chinois
+
+<a href="https://youtu.be/P0l1OgAETxM"><img src="images/video-terminal-fr.svg" width="224" height="66" alt="Vidéo de la version terminal, en anglais (1:32)"></a>
+<a href="https://youtu.be/RB0T9dUHaJk"><img src="images/video-web-fr.svg" width="224" height="66" alt="Vidéo de la version web, en français (1:23)"></a>
 
 </div>
 
@@ -178,7 +179,7 @@ python3 "Version Web/src/construire.py" --meme-moteur    # interface seule, sans
 <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="images/tableaux/depot-fr-etroit-sombre.svg">
 <source media="(max-width: 600px)" srcset="images/tableaux/depot-fr-etroit.svg">
 <source media="(prefers-color-scheme: dark)" srcset="images/tableaux/depot-fr-sombre.svg">
-<img src="images/tableaux/depot-fr.svg" alt="Dossier | Contenu. Version Terminal/ : le jeu et les bots en C++, les programmes Windows. Version Web/src/ : l&#x27;interface et le lien avec le code C++. Version Web/serveur/ : le serveur de la page Améliorations. Version Web/index.html : le site, prêt à l&#x27;emploi. Version Web/regles_zh-CN.pdf : les règles traduites en chinois (non officiel). images/ : les images du README (bouton, tableaux, boîte).">
+<img src="images/tableaux/depot-fr.svg" alt="Dossier | Contenu. Version Terminal/ : le jeu et les bots en C++, les programmes Windows. Version Web/src/ : l&#x27;interface et le lien avec le code C++. Version Web/serveur/ : le serveur de la page Améliorations. Version Web/index.html : le site, prêt à l&#x27;emploi. Version Web/regles_zh-CN.pdf : les règles traduites en chinois (non officiel). images/ : les images du README (boutons, tableaux, boîte).">
 </picture>
 </div>
 
@@ -210,6 +211,9 @@ Prime (SIL OFL).
 <a href="https://bot-for-break-the-code.pages.dev"><img src="images/jouer-en.svg" width="228" height="60" alt="Play online"></a>
 
 Nothing to install (about 1 MB to load) · computer, tablet or phone · 2 to 4 players · English, French, Chinese
+
+<a href="https://youtu.be/P0l1OgAETxM"><img src="images/video-terminal-en.svg" width="172" height="66" alt="Video of the terminal version (1:32)"></a>
+<a href="https://youtu.be/pb0vB-sWsmc"><img src="images/video-web-en.svg" width="172" height="66" alt="Video of the web version (1:51)"></a>
 
 </div>
 
@@ -363,7 +367,7 @@ python3 "Version Web/src/construire.py" --meme-moteur    # interface only, witho
 <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="images/tableaux/depot-en-etroit-sombre.svg">
 <source media="(max-width: 600px)" srcset="images/tableaux/depot-en-etroit.svg">
 <source media="(prefers-color-scheme: dark)" srcset="images/tableaux/depot-en-sombre.svg">
-<img src="images/tableaux/depot-en.svg" alt="Folder | Contents. Version Terminal/ : the game and the bots in C++, the Windows programs. Version Web/src/ : the interface and the link to the C++ code. Version Web/serveur/ : the server behind the Improvements page. Version Web/index.html : the website, ready to use. Version Web/regles_zh-CN.pdf : the rules translated into Chinese (unofficial). images/ : the images of the README (button, tables, box).">
+<img src="images/tableaux/depot-en.svg" alt="Folder | Contents. Version Terminal/ : the game and the bots in C++, the Windows programs. Version Web/src/ : the interface and the link to the C++ code. Version Web/serveur/ : the server behind the Improvements page. Version Web/index.html : the website, ready to use. Version Web/regles_zh-CN.pdf : the rules translated into Chinese (unofficial). images/ : the images of the README (buttons, tables, box).">
 </picture>
 </div>
 
@@ -394,6 +398,9 @@ Courier Prime (SIL OFL).
 <a href="https://bot-for-break-the-code.pages.dev"><img src="images/jouer-zh.svg" width="209" height="60" alt="在线游玩"></a>
 
 无需安装（加载约 1 MB）· 电脑、平板或手机 · 2 至 4 人 · 中文、英文、法文
+
+<a href="https://youtu.be/P0l1OgAETxM"><img src="images/video-terminal-zh.svg" width="185" height="66" alt="终端版视频，英文（1:32）"></a>
+<a href="https://youtu.be/Wa5xDZO84p8"><img src="images/video-web-zh.svg" width="185" height="66" alt="网页版视频，中文（1:21）"></a>
 
 </div>
 
