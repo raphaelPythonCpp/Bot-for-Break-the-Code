@@ -107,16 +107,16 @@ Pour recompiler, régler `nbJoueurs` (2, 3 ou 4) dans [`main.h`](Version%20Termi
 Version complète :
 
 ```
-g++ -std=c++17 -O2 -static main.cpp jeu.cpp bot.cpp input.cpp questions.cpp -o breakthecode_4joueurs_complet
+g++ -std=c++17 -O2 -static main.cpp jeu.cpp bot.cpp input.cpp questions.cpp -o breakthecode_?joueurs_complet
 ```
 
 Version légère :
 
 ```
-g++ -std=c++17 -O2 main.cpp jeu.cpp bot.cpp input.cpp questions.cpp -o breakthecode_4joueurs
+g++ -std=c++17 -O2 main.cpp jeu.cpp bot.cpp input.cpp questions.cpp -o breakthecode_?joueurs
 ```
 
-Dans le nom du fichier, remplacer 4 par le nombre de joueurs réglé.
+Dans le nom du fichier, remplacer `?` par le nombre de joueurs réglé.
 
 ## Version web
 
@@ -254,16 +254,16 @@ Menus and messages are in French (the questions are shown in English). To rebuil
 Full version:
 
 ```
-g++ -std=c++17 -O2 -static main.cpp jeu.cpp bot.cpp input.cpp questions.cpp -o breakthecode_4joueurs_complet
+g++ -std=c++17 -O2 -static main.cpp jeu.cpp bot.cpp input.cpp questions.cpp -o breakthecode_?joueurs_complet
 ```
 
 Light version:
 
 ```
-g++ -std=c++17 -O2 main.cpp jeu.cpp bot.cpp input.cpp questions.cpp -o breakthecode_4joueurs
+g++ -std=c++17 -O2 main.cpp jeu.cpp bot.cpp input.cpp questions.cpp -o breakthecode_?joueurs
 ```
 
-In the file name, replace 4 with the number of players you set.
+In the file name, replace `?` with the number of players you set.
 
 ## Web version
 
@@ -388,16 +388,16 @@ Courier Prime (SIL OFL).
 完整版：
 
 ```
-g++ -std=c++17 -O2 -static main.cpp jeu.cpp bot.cpp input.cpp questions.cpp -o breakthecode_4joueurs_complet
+g++ -std=c++17 -O2 -static main.cpp jeu.cpp bot.cpp input.cpp questions.cpp -o breakthecode_?joueurs_complet
 ```
 
 轻量版：
 
 ```
-g++ -std=c++17 -O2 main.cpp jeu.cpp bot.cpp input.cpp questions.cpp -o breakthecode_4joueurs
+g++ -std=c++17 -O2 main.cpp jeu.cpp bot.cpp input.cpp questions.cpp -o breakthecode_?joueurs
 ```
 
-请把文件名中的 4 换成您设置的人数。
+请把文件名中的 `?` 换成您设置的人数。
 
 ## 网页版
 
