@@ -306,9 +306,11 @@ th,td{border-bottom:1px solid var(--line);padding:3px 8px}
   .rep>[data-main] .tu{margin-bottom:4px}
   .tour .rangee label[for=remplacement]{flex:none}
   .tour .rangee select{flex:1;min-width:0;width:0}
-  /* les noms longs passent à la ligne au lieu d'élargir les tableaux */
+  /* colonnes de largeur égale ; un nom trop long finit par « … », jamais coupé au milieu ni sur trois lignes */
   .poss table,.histo table,.fin-histo table{table-layout:fixed}
-  .histo th,.fin-histo th,.poss th,.poss td{overflow-wrap:anywhere}
+  .histo th,.fin-histo th,.poss th{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:2px;padding-right:2px}
+  .poss th:first-child{white-space:normal}
+  .poss td{overflow-wrap:anywhere}
   .histo .col,.fin-histo .col{width:3.4em}
   .poss th:first-child{width:32%}
   .fin .rangs{flex:0 1 auto;min-height:0;overflow:auto}
@@ -409,7 +411,7 @@ th,td{border-bottom:1px solid var(--line);padding:3px 8px}
   .poss table{font-size:.8em}
   .poss th,.poss td{padding:1px 2px}
   .fin{gap:6px}
-  .fin-histo{min-height:54px}
+  .fin-histo{min-height:72px}
   .fin .act .b{padding:.45em 1.2em;font-size:1em}
   .rg-bloc{padding:10px 14px;gap:7px}
   .rg-mdp{gap:6px}
