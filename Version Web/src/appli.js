@@ -186,7 +186,8 @@ function entete(gauche = "") {
 // règles en chinois, par-dessus la page
 const livre = () => `<div class="voile"><div class="box livre" role="dialog" aria-modal="true" aria-label="${REGLES_ZH.titre}" lang="zh-CN">
   <div class="tete"><h2>${REGLES_ZH.titre}</h2><button class="b" data-a="fermerLivre">${REGLES_ZH.fermer}</button></div>
-  <p>${REGLES_ZH.avis}</p><p><a href="${PDF_EN}" target="_blank" rel="noopener noreferrer">${REGLES_ZH.officiel}</a></p>${
+  <p>${REGLES_ZH.avis}</p><p><a href="${PDF_ZH}" target="_blank" rel="noopener noreferrer">${REGLES_ZH.complet}</a></p>
+  <p><a href="${PDF_EN}" target="_blank" rel="noopener noreferrer">${REGLES_ZH.officiel}</a></p>${
   REGLES_ZH.sections.map(([titre, points]) => `<h3>${titre}</h3><ul>${points.map(p => `<li>${p}</li>`).join("")}</ul>`).join("")}</div></div>`;
 const contexte = texte => `<span class="contexte">${esc(texte)}</span>`;
 const bouton = (texte, a, v = "", on = false, classe = "") =>

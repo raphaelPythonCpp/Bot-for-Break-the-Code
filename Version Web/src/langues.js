@@ -2,9 +2,11 @@
 // Tous les textes de l'interface : français, anglais (Royaume-Uni), chinois mandarin simplifié.
 // Les trois entrées ont les mêmes clés. Les questions anglaises suivent celles de questions.h.
 
-// règles officielles, sur les sites de l'éditeur (IELLO) ; il n'en existe pas en chinois
+// règles officielles, sur les sites de l'éditeur (IELLO) ; il n'en existe pas en chinois : le site en propose une
+// traduction non officielle (regles_zh-CN.pdf, fabriquée par faire_regles.py)
 const PDF_FR = "https://iello.fr/wp-content/uploads/2019/08/BTC_rulebook_FR.pdf";
 const PDF_EN = "https://iellogames.com/wp-content/uploads/2019/08/Break-the-Code_Rulebook_EN_Light.pdf";
+const PDF_ZH = "https://bot-for-break-the-code.pages.dev/regles_zh-CN.pdf";
 
 const LANGUES = {
   fr: {
@@ -18,7 +20,7 @@ const LANGUES = {
       "Quelle est la somme de tes chiffres blancs ?", "Quelle est la somme de tes 3 tuiles les plus à gauche ?",
       "Quelle est la somme de tes 3 tuiles les plus à droite ?", "Quelle est la somme de tes tuiles centrales ?",
       "Quel est l'écart entre ton plus petit et ton plus grand chiffre ?", "Quelles tuiles voisines ont la même couleur ?",
-      "Quelles tuiles voisines ont des chiffres qui se suivent ?", "Ta tuile C est-elle plus grande que 4 ?",
+      "Quelles tuiles voisines ont des chiffres qui se suivent ?", "Ta tuile C est-elle (strictement) plus grande que 4 ?",
     ].map(t => t && t.replace(/ \?$/, "\u00a0?")),
 
     // bandeau
@@ -87,7 +89,7 @@ const LANGUES = {
       "What is the sum of your white numbers?", "What is the sum of your 3 left-most tiles?",
       "What is the sum of your 3 right-most tiles?", "What is the sum of your central tiles?",
       "What is the difference between your lowest and highest numbers?", "Which neighbouring tiles have the same colour?",
-      "Which neighbouring tiles have consecutive numbers?", "Is your C tile greater than 4?",
+      "Which neighbouring tiles have consecutive numbers?", "Is your C tile (strictly) greater than 4?",
     ],
 
     regles: "Rules", reglesPdf: "Official rules (IELLO), 10.4 MB PDF", langue: "Language", themes: { auto: "Auto", clair: "Light", sombre: "Dark" },
@@ -149,7 +151,7 @@ const LANGUES = {
       "你白色牌的数字之和是多少？", "你最左边 3 张牌的数字之和是多少？",
       "你最右边 3 张牌的数字之和是多少？", "你中间几张牌的数字之和是多少？",
       "你的最大数字与最小数字相差多少？", "哪些相邻的牌颜色相同？",
-      "哪些相邻的牌数字连续？", "你的 C 牌大于 4 吗？",
+      "哪些相邻的牌数字连续？", "你的 C 牌（严格）大于 4 吗？",
     ],
 
     regles: "规则", reglesPdf: "官方英文规则（PDF，10.4 MB）", langue: "语言", themes: { auto: "自动", clair: "浅色", sombre: "深色" },
@@ -205,6 +207,7 @@ const LANGUES = {
 const REGLES_ZH = {
   titre: "规则简介（非官方）",
   avis: "这是本网站编写的中文简介，不是出版社的官方规则书。出版社未提供中文规则。",
+  complet: "完整规则（中文 PDF，非官方译本，约 470 KB）",
   officiel: "官方英文规则（PDF，10.4 MB）",
   fermer: "关闭",
   sections: [

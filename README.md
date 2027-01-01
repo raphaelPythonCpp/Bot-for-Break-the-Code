@@ -2,6 +2,10 @@
 
 # Bot for Break the Code
 
+README disponible en 3 langues : cliquez sur une langue pour ouvrir ou fermer son contenu.<br>
+README available in 3 languages: click a language to open or close it.<br>
+README 提供 3 种语言：点击语言名称即可展开或收起内容。
+
 <!-- Photos et vidéos à ajouter ici : visibles sans déplier une langue -->
 
 </div>
@@ -11,15 +15,14 @@
 
 <div align="center">
 
-**Le jeu de déduction, avec des bots qui trouvent le code**
-
 <a href="https://bot-for-break-the-code.pages.dev"><img src="images/jouer-fr.svg" width="257" height="60" alt="Jouer en ligne"></a>
 
 Rien à installer (page d'environ 1 Mo à charger) · ordinateur, tablette ou téléphone · 2 à 4 joueurs · français, anglais, chinois
 
 </div>
 
-*The deduction game Break the Code on the web and in a terminal, with bots written in C++. Unofficial fan project.*
+*Le jeu de déduction Break the Code sur le web et dans un terminal, avec des bots écrits en C++. Projet de fan non
+officiel.*
 
 ---
 
@@ -30,8 +33,7 @@ joueurs), rangées dans l'ordre croissant et cachées aux autres. Six cartes Que
 choisit une, les joueurs répondent, et chacun recoupe les indices. Le but est de deviner les tuiles de l'adversaire à
 deux joueurs, celles restées au centre à trois ou quatre.
 
-Règles officielles : [en français](https://iello.fr/wp-content/uploads/2019/08/BTC_rulebook_FR.pdf) (PDF, 10,5 Mo) ·
-[in English](https://iellogames.com/wp-content/uploads/2019/08/Break-the-Code_Rulebook_EN_Light.pdf) (PDF, 10,4 Mo)
+Règles officielles : [en français](https://iello.fr/wp-content/uploads/2019/08/BTC_rulebook_FR.pdf) (PDF, 10,5 Mo)
 
 ## Ce que fait le programme
 
@@ -41,7 +43,8 @@ Règles officielles : [en français](https://iello.fr/wp-content/uploads/2019/08
   avec les tuiles déjà certaines. Un observateur externe fait de même sans connaître aucune main.
 - **Simuler** jusqu'à un million de parties entre bots, avec leur classement.
 - **Choisir sa langue** sur le site : français, anglais (Royaume-Uni) ou chinois simplifié, avec les règles dans la
-  langue choisie (en chinois, où l'éditeur n'en publie pas, un résumé écrit pour le site).
+  langue choisie (en chinois, où l'éditeur n'en publie pas, un résumé écrit pour le site et une traduction non
+  officielle en PDF).
 
 Les annonces du code se font entre joueurs : le programme ne les vérifie pas. La partie s'arrête quand les bots et
 l'observateur ont tout déduit.
@@ -50,20 +53,28 @@ l'observateur ont tout déduit.
 
 Trois façons de choisir la question :
 
+<div align="center">
+
 | Bot | Sa question |
-|---|---|
+|:--|:--|
 | Aléatoire | au hasard parmi les six |
 | Espérance | celle qui laisse en moyenne le moins de mains possibles |
 | Entropie | celle qui apporte en moyenne le plus d'information |
 
+</div>
+
 Tour moyen auquel un bot connaît toutes les mains (tous les bots de la table jouant de la même façon, 100 000 parties
 par case) :
+
+<div align="center">
 
 | Joueurs | Aléatoire | Espérance | Entropie |
 |:-:|:-:|:-:|:-:|
 | 2 | 15,9 | 9,6 | 9,6 |
 | 3 | 11,6 | 7,2 | 7,2 |
 | 4 | 7,9 | 4,9 | 4,9 |
+
+</div>
 
 Moyennes sur les parties trouvées, soit plus de 99,7 % d'entre elles.
 
@@ -90,19 +101,24 @@ python3 "Version Web/src/construire.py"
 
 ## Contenu du dépôt
 
+<div align="center">
+
 | Dossier | Contenu |
-|---|---|
+|:--|:--|
 | `Version Terminal/` | le jeu et les bots en C++, le programme Windows |
 | `Version Web/src/` | l'interface et le lien avec le code C++ |
 | `Version Web/index.html` | le site, prêt à l'emploi |
-| `images/` | le bouton des README |
+| `Version Web/regles_zh-CN.pdf` | les règles traduites en chinois (non officiel) |
+| `images/` | le bouton du README |
+
+</div>
 
 ## Vibe Codage
 
 - **Modèle et période** : vibe codé par Raphaël Garivier en utilisant Claude Sonnet 5.6 (High) de décembre 2026 à
   janvier 2027.
 - **Ce qui a été vibe codé** : la version web (propositions de design, interface, lien avec le code C++, traductions,
-  résumé des règles en chinois) et ce README avec ses traductions.
+  résumé des règles en chinois), la traduction chinoise des règles et ce README en trois langues.
 - **Ce que Raphaël a fait lui-même** : le jeu en C++ de `Version Terminal/` (règles, déductions, bots, simulations,
   version terminal ; seul l'affichage caché des mains a été écrit en grande partie avec une IA), ainsi que les idées,
   les choix et les demandes de modification de la version web.
@@ -120,15 +136,13 @@ Prime (SIL OFL).
 
 <div align="center">
 
-**The deduction game, with bots that crack the code**
-
 <a href="https://bot-for-break-the-code.pages.dev"><img src="images/jouer-en.svg" width="228" height="60" alt="Play online"></a>
 
 Nothing to install (about 1 MB to load) · computer, tablet or phone · 2 to 4 players · English, French, Chinese
 
 </div>
 
-*Break the Code on the web and in a terminal, with bots written in C++. Unofficial fan project.*
+*The deduction game Break the Code on the web and in a terminal, with bots written in C++. Unofficial fan project.*
 
 ---
 
@@ -139,7 +153,7 @@ sorted in ascending order and hidden from the others. Six Question cards lie on 
 the players answer, and everyone cross-checks the clues. The aim is to work out your opponent's tiles with two players,
 or the tiles left in the middle with three or four.
 
-Official rules: [in English](https://iellogames.com/wp-content/uploads/2019/08/Break-the-Code_Rulebook_EN_Light.pdf) (PDF, 10.4 MB) · [in French](https://iello.fr/wp-content/uploads/2019/08/BTC_rulebook_FR.pdf) (PDF, 10.5 MB)
+Official rules: [in English](https://iellogames.com/wp-content/uploads/2019/08/Break-the-Code_Rulebook_EN_Light.pdf) (PDF, 10.4 MB)
 
 ## What the program does
 
@@ -149,7 +163,7 @@ Official rules: [in English](https://iellogames.com/wp-content/uploads/2019/08/B
   already known for certain. An outside observer does the same without knowing any hand.
 - **Simulate** up to a million games between bots, and rank them.
 - **Pick your language** on the website: English (UK), French or simplified Chinese, with the rules in that language
-  (the publisher offers no rules in Chinese, so the site gives its own summary).
+  (the publisher offers no rules in Chinese, so the site gives its own summary and an unofficial PDF translation).
 
 Guesses are made between the players: the program does not check them. A game ends once the bots and the observer have
 worked everything out.
@@ -158,19 +172,27 @@ worked everything out.
 
 Three ways of choosing a question:
 
+<div align="center">
+
 | Bot | Its question |
-|---|---|
+|:--|:--|
 | Random | any of the six |
 | Expectation | the one that leaves the fewest possible hands on average |
 | Entropy | the one that brings the most information on average |
 
+</div>
+
 Average turn at which a bot knows every hand (all bots at the table playing the same way, 100,000 games per cell):
+
+<div align="center">
 
 | Players | Random | Expectation | Entropy |
 |:-:|:-:|:-:|:-:|
 | 2 | 15.9 | 9.6 | 9.6 |
 | 3 | 11.6 | 7.2 | 7.2 |
 | 4 | 7.9 | 4.9 | 4.9 |
+
+</div>
 
 Averages over the games in which the bot found every hand, which is more than 99.7% of them.
 
@@ -195,18 +217,23 @@ python3 "Version Web/src/construire.py"
 
 ## What is in the repository
 
+<div align="center">
+
 | Folder | Contents |
-|---|---|
+|:--|:--|
 | `Version Terminal/` | the game and the bots in C++, the Windows program |
 | `Version Web/src/` | the interface and the link to the C++ code |
 | `Version Web/index.html` | the website, ready to use |
-| `images/` | the button of the READMEs |
+| `Version Web/regles_zh-CN.pdf` | the rules translated into Chinese (unofficial) |
+| `images/` | the button of the README |
+
+</div>
 
 ## Vibe coding
 
 - **Model and period**: vibe coded by Raphaël Garivier using Claude Sonnet 5.6 (High) from December 2026 to January 2027.
 - **What was vibe coded**: the web version (design proposals, interface, link to the C++ code, translations, summary of
-  the rules in Chinese) and this README with its translations.
+  the rules in Chinese), the Chinese translation of the rules and this README in three languages.
 - **What Raphaël did personally**: the C++ game in `Version Terminal/` (rules, deductions, bots, simulations, terminal
   version; only the hidden display of hands was largely written with an AI), as well as the ideas, choices and change
   requests for the web version.
@@ -224,15 +251,13 @@ Courier Prime (SIL OFL).
 
 <div align="center">
 
-**推理桌游，配有能破解密码的机器人**
-
 <a href="https://bot-for-break-the-code.pages.dev"><img src="images/jouer-zh.svg" width="209" height="60" alt="在线游玩"></a>
 
 无需安装（加载约 1 MB）· 电脑、平板或手机 · 2 至 4 人 · 中文、英文、法文
 
 </div>
 
-*网页版和终端版的桌游 Break the Code，机器人用 C++ 编写。非官方爱好者项目。*
+*网页版和终端版的推理桌游 Break the Code，机器人用 C++ 编写。非官方爱好者项目。*
 
 ---
 
@@ -240,7 +265,7 @@ Courier Prime (SIL OFL).
 
 20 张数字牌，数字从 0 到 9，分黑、白两色（两张 5 是绿色）。每人拿 5 张（4 人时 4 张），按从小到大排好，不让别人看到。桌上放着 6 张问题卡：轮到自己时选一张提问，其他人回答，大家据此推理。2 人时目标是猜出对手的牌，3 或 4 人时则是猜出扣在中央的牌。
 
-官方规则（没有中文版）：[英文版](https://iellogames.com/wp-content/uploads/2019/08/Break-the-Code_Rulebook_EN_Light.pdf)（PDF，10.4 MB）· [法文版](https://iello.fr/wp-content/uploads/2019/08/BTC_rulebook_FR.pdf)（PDF，10.5 MB）
+规则：[中文版](https://bot-for-break-the-code.pages.dev/regles_zh-CN.pdf)（PDF，约 470 KB；非官方，仅为官方英文规则的翻译；出版社未提供中文规则）
 
 ## 功能
 
@@ -248,7 +273,7 @@ Courier Prime (SIL OFL).
 - **有没有实体桌游都能玩**：由网页发牌和管理问题卡，或者配合真实的桌游进行记录和推理。
 - **推理**：每次回答后，各机器人先排除与回答矛盾的手牌，再排除与已确定的牌冲突的手牌。另有一位不知道任何手牌的旁观者做同样的推理。
 - **模拟**：机器人之间最多模拟一百万局，并给出排名。
-- **选择语言**：网站提供中文（简体）、英文（英式）和法文，规则按所选语言显示（出版社未提供中文规则，因此网站提供自己写的简介）。
+- **选择语言**：网站提供中文（简体）、英文（英式）和法文，规则按所选语言显示（出版社未提供中文规则，因此网站提供自己写的简介和一份非官方译本 PDF）。
 
 猜牌由玩家之间进行，程序不做判定。当机器人和旁观者都推出全部手牌时，对局结束。
 
@@ -256,19 +281,27 @@ Courier Prime (SIL OFL).
 
 三种选问题的方式：
 
+<div align="center">
+
 | 机器人 | 选择的问题 |
-|---|---|
+|:--|:--|
 | 随机 | 在 6 张卡中随机选一张 |
 | 期望 | 平均而言剩下的可能手牌最少的问题 |
 | 熵 | 平均而言带来信息最多的问题 |
 
+</div>
+
 机器人推出全部手牌时的平均回合数（同桌机器人用同一种方式，每格模拟 100,000 局）：
+
+<div align="center">
 
 | 人数 | 随机 | 期望 | 熵 |
 |:-:|:-:|:-:|:-:|
 | 2 | 15.9 | 9.6 | 9.6 |
 | 3 | 11.6 | 7.2 | 7.2 |
 | 4 | 7.9 | 4.9 | 4.9 |
+
+</div>
 
 只统计成功推出的对局，占全部对局的 99.7% 以上。
 
@@ -293,17 +326,22 @@ python3 "Version Web/src/construire.py"
 
 ## 仓库内容
 
+<div align="center">
+
 | 文件夹 | 内容 |
-|---|---|
+|:--|:--|
 | `Version Terminal/` | C++ 编写的游戏和机器人，Windows 程序 |
 | `Version Web/src/` | 网页界面以及与 C++ 代码的连接 |
 | `Version Web/index.html` | 可直接使用的网站 |
+| `Version Web/regles_zh-CN.pdf` | 规则的中文译本（非官方） |
 | `images/` | README 中的按钮 |
+
+</div>
 
 ## Vibe Coding
 
 - **模型与时间**：由 Raphaël Garivier 使用 Claude Sonnet 5.6 (High) 以 vibe coding 方式制作（2026 年 12 月至 2027 年 1 月）。
-- **AI 生成的部分**：网页版（设计方案、界面、与 C++ 代码的连接、翻译、中文规则简介），以及本 README 及其译文。
+- **AI 生成的部分**：网页版（设计方案、界面、与 C++ 代码的连接、翻译、中文规则简介）、规则的中文译本，以及本三语 README。
 - **Raphaël 本人完成的部分**：`Version Terminal/` 中的 C++ 游戏（规则、推理、机器人、模拟、终端版；只有隐藏手牌的显示部分主要借助 AI 编写），以及网页版的创意、选择和修改要求。
 
 ---

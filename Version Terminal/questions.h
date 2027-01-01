@@ -44,7 +44,7 @@ const array<string, 22> lNomsQuestions = {
     "What is the difference between your lowest and highest numbers?", // 18
     "Which neighbouring tiles have the same color?",                   // 19
     "Which neighbouring tiles have consecutive numbers?",              // 20
-    "Is your C tile greater than 4?"                                   // 21
+    "Is your C tile (strictly) greater than 4?"                        // 21
 };
 
 const array<pair<int, int>, 26> lQuestions = {
