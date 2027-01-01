@@ -1,0 +1,10 @@
+# non publiés : notes de travail, planches de design, fichiers locaux
+.vscode/
+Version Web/designs.html
+Version Web/CLAUDE.md
+Version Web/MODIFICATIONS.txt
+Version Terminal/sortie.txt
+# a besoin des bibliothèques de MinGW : seule la version « complet » est publiée
+Version Terminal/breakthecode.exe
+__pycache__/
+*.tmp

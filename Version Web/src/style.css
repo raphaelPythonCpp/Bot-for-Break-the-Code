@@ -1,0 +1,227 @@
+/* Design « Table de jeu » (n° 12) : tapis vert, bandeau bois, cartes posées, tuiles en relief. */
+:root{color-scheme:light;--card:#fbf8ee;--fg:#1d241f;--mut:#5c655e;--line:#cfc8b2;--acc:#2f9e28;--acc2:#e3f3df;--on:#fff;--err:#b3261e;
+  --feutre:radial-gradient(circle at 50% 30%,#3f9a5e,#235c37);--bois:#4a2f1a;
+  /* largeur d'une tuile : suit la largeur et la hauteur de la fenêtre */
+  --tw:clamp(30px,min(2.7vw,5.2vh),58px);--txt:clamp(14px,min(1.1vw,2vh),18px)}
+:root[data-theme=sombre]{color-scheme:dark;--card:#232a26;--fg:#eef4ef;--mut:#a3b0a7;--line:#3d4a42;--acc:#3fae2a;--acc2:#1f3d25;--err:#ff8a80;
+  --feutre:radial-gradient(circle at 50% 30%,#1d4a2d,#0b2013)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#235c37}
+:root[data-theme=sombre]{background:#0b2013}
+body{color:var(--fg);font:var(--txt)/1.35 "Roboto BTC",sans-serif}
+.app{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--feutre)}
+.attente{color:#fff;padding:24px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.45}
+:focus-visible{outline:3px solid #ffd54a;outline-offset:2px}
+h1,h2,h3,.br,.no,.tu{font-family:"Machine",monospace}
+h3{font-size:1.1em;overflow-wrap:anywhere}
+small{font-size:.82em;color:var(--mut)}
+
+header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px 14px;padding:10px 20px;background:var(--bois);color:#fff;box-shadow:0 5px 14px #0006;position:relative;z-index:2}
+.br{font-weight:700;font-size:1.5em;text-align:center}
+.gauche,.droite{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.droite{justify-content:flex-end}
+.contexte{font-family:"Machine",monospace;font-weight:700;font-size:1.15em;overflow-wrap:anywhere}
+.sp{flex:1}
+.th{display:flex;gap:4px}
+.regles{position:relative}
+.menu{position:absolute;right:0;top:calc(100% + 6px);display:flex;flex-direction:column;gap:6px;min-width:8.5em;z-index:5}
+.menu a{text-decoration:none;text-align:center}
+header .b{color:var(--fg)}
+header .b.on{color:var(--on)}
+.b{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:.4em .85em;font-weight:700;white-space:nowrap}
+.b.on{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.b.sm{padding:.2em .6em;font-size:.85em}
+.b.go{padding:.75em 1.4em;font-size:1.12em;background:var(--acc);border-color:var(--acc);color:var(--on)}
+.b.go.second{background:var(--card);border-color:var(--line);color:var(--fg)}
+.b.go.second.on{background:var(--acc);border-color:var(--acc);color:var(--on)}
+/* même largeur avec « Confirmer l'arrêt » : le bouton voisin ne bouge pas */
+.b.arret{min-width:11em}
+
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;box-shadow:0 10px 18px #0007,0 2px 0 #0003}
+main{flex:1;width:100%;max-width:1700px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:14px}
+
+/* tuiles */
+.tu{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--tw);height:calc(var(--tw)*1.24);border:3px solid #3fae2a;border-radius:9px;font-weight:700;font-size:calc(var(--tw)*.58);line-height:1;box-shadow:0 6px 0 #1f6b17,0 9px 8px #0006;margin-bottom:6px}
+.tu.noir{background:#141414;color:#fff}
+.tu.blanc{background:#fff;color:#141414}
+.tu.vert{background:#2f9e28;color:#fff;border-color:#9be08d}
+.tu.inc{background:var(--acc2);color:var(--acc);border-style:dashed}
+.tu.dos{background:repeating-linear-gradient(45deg,var(--acc) 0 4px,var(--acc2) 4px 8px)}
+.tu.pt{--tw:clamp(24px,min(1.8vw,3.4vh),38px)}
+.mn{display:flex;gap:7px;flex-wrap:wrap}
+.pos{display:flex;flex-direction:column;align-items:center}
+/* la lettre est nettement détachée de la tuile */
+.pos i{font-style:normal;font-weight:700;font-size:.85em;color:var(--mut);margin-top:9px}
+
+/* ---------- accueil ---------- */
+.ch{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ch label{color:#fff;font-weight:500}
+.sieges{flex:1;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px;min-height:240px}
+.s{display:flex;flex-direction:column;align-items:center;gap:10px}
+.nom{flex:1;width:100%;min-height:96px;border-radius:9px;background:var(--acc2);display:flex;align-items:center;justify-content:center;container-type:inline-size;padding:8px}
+.nom input{width:100%;border:0;border-bottom:3px dashed transparent;background:none;text-align:center;color:var(--acc);font-family:"Machine",monospace;font-weight:700;
+  /* le nom entier tient dans la case */
+  font-size:clamp(11px,calc(150cqw / var(--len)),64px)}
+.nom input:hover,.nom input:focus{border-bottom-color:var(--acc)}
+.g{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.niv{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;min-height:2.1em;align-content:flex-start}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:1em 1.1em;text-align:left;width:100%}
+.sw{width:42px;height:23px;border-radius:23px;background:var(--line);position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:left .15s}
+[aria-pressed=true] .sw{background:var(--acc)}
+[aria-pressed=true] .sw::after{left:22px}
+.opt input{width:8.5em;padding:.3em .5em;border:1px solid var(--line);border-radius:8px;background:var(--card);text-align:right}
+.opt.cache{visibility:hidden}
+.lancer{padding:1em}
+.mention{color:#fff;text-align:center;font-weight:700;font-size:1.25em;text-wrap:balance}
+.mention small{display:block;margin-top:4px;color:inherit;font-weight:400;font-size:.72em}
+
+.changer{align-self:flex-start}
+@media (max-height:640px){.sieges{min-height:200px}}
+
+/* ---------- préparation ---------- */
+.prep{justify-content:safe center;align-items:center}
+.prep>.box{width:min(960px,100%);display:flex;flex-direction:column;align-items:center;gap:22px;padding:28px 18px;text-align:center}
+.prep h1{font-size:1.9em;overflow-wrap:anywhere}
+.grand{--tw:clamp(46px,min(7vw,11vh),96px)}
+.choix-tuiles{display:grid;grid-template-columns:repeat(10,auto);gap:12px 8px;justify-content:center}
+.choix-tuiles button{background:none;border:0;border-radius:9px}
+.choix-tuiles button.pris .tu{opacity:.2;box-shadow:none}
+.cartes21{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;width:100%}
+.act{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+
+/* ---------- partie ---------- */
+.q{display:flex;align-items:center;gap:10px;text-align:left;width:100%}
+.q p{flex:1;font-weight:700}
+.q .no,.no{display:inline-flex;align-items:center;justify-content:center;min-width:2.2em;height:2.2em;border-radius:8px;background:var(--acc2);color:var(--acc);font-weight:700;flex:none}
+.q.sel{border:3px solid var(--acc);background:var(--acc2)}
+.q.sel .no{background:var(--acc);color:var(--on)}
+button.q:disabled{opacity:.6}
+button.q.sel:disabled{opacity:1}
+
+main.jeu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.25fr);grid-template-rows:auto minmax(150px,1fr) auto;grid-template-areas:"cartes tour plateau" "histo histo poss" "actions actions actions"}
+.cartes{grid-area:cartes;display:flex;flex-direction:column;gap:9px}
+.cartes .q{flex:1}
+.tour{grid-area:tour;display:flex;flex-direction:column;gap:10px}
+.tour h2{font-size:1.25em;line-height:1.25}
+.tour .rangee{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.reps{flex:1;display:flex;flex-direction:column}
+.rep{flex:1;display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--line)}
+.rep .qui{width:8.5em;flex:none;overflow-wrap:anywhere}
+.rep .qui small{display:block}
+.rep .qui .b{margin-top:4px}
+.rep .saisie{flex:1;min-width:190px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.rep .valeur{font-family:"Machine",monospace;font-weight:700;font-size:1.5em;color:var(--acc)}
+.rep.absent{opacity:.55;flex:none}
+.k{min-width:2.5em;min-height:2.5em;border:2px solid var(--line);background:var(--card);border-radius:8px;font-weight:700;padding:0 .4em}
+.k.on{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.k.mot{font-size:.9em}
+/* le chiffre choisi par un bot reste bien lisible */
+.k.on:disabled{opacity:1}
+/* « Maintenir pour voir » : un glissement du doigt ne masque pas la main */
+[data-voir]{touch-action:none;user-select:none;-webkit-user-select:none}
+.nombre{width:6.5em;padding:.4em .6em;border:2px solid var(--line);border-radius:8px;background:var(--card);font-weight:700}
+.nombre.faux{border-color:var(--err);color:var(--err)}
+select{padding:.45em .5em;border:2px solid var(--line);border-radius:8px;background:var(--card);max-width:100%}
+.erreur{color:var(--err);font-weight:700}
+.valider small.erreur{color:var(--err)}
+.ecart{flex:1 1 100%;font-size:.9em}
+.valider{display:flex;flex-direction:column;gap:5px}
+.valider .b{width:100%}
+.valider small{text-align:center;min-height:1.3em}
+
+.plateau{grid-area:plateau;display:flex;flex-direction:column;gap:9px}
+.j{flex:1;display:flex;justify-content:space-between;align-items:center;gap:6px 12px;flex-wrap:wrap;padding:8px 12px}
+.j>div:first-child{flex:1;min-width:7em}
+.j.demande{border:3px solid var(--acc)}
+
+.actions{grid-area:actions}
+.actions:empty{display:none}
+.histo{grid-area:histo;padding:0;overflow:auto;min-height:0;contain:size}
+.poss{grid-area:poss;padding:0;overflow:auto;min-height:0;contain:size}
+table{width:100%;border-collapse:collapse;text-align:center;font-size:.9em}
+th{position:sticky;top:0;background:var(--card);overflow-wrap:anywhere}
+th,td{border-bottom:1px solid var(--line);padding:3px 8px}
+.hq{text-align:left;color:var(--mut)}
+.col{width:1%;white-space:nowrap}
+.vide{padding:14px;color:var(--mut);text-align:center}
+
+/* ---------- fin et simulation ---------- */
+.hero{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px}
+.hero h1{font-size:2em}
+.rangs{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.r{display:flex;flex-direction:column;gap:12px;justify-content:space-between}
+.r.premier{border:3px solid var(--acc)}
+.r .tete{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.cons{background:var(--acc);color:var(--on);border-radius:99px;padding:.15em .8em;font-size:.85em;font-weight:700;white-space:nowrap}
+.cons.non{background:var(--line);color:var(--fg)}
+.main-j{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:8px}
+.main-j>span:first-child{font-weight:700;overflow-wrap:anywhere;flex:1;min-width:5em}
+.barre{width:100%;height:16px;border-radius:99px;background:var(--line);overflow:hidden}
+.barre i{display:block;height:100%;background:var(--acc)}
+.classement{flex:1;padding:0;overflow:auto}
+.classement table{height:100%;font-size:1.1em}
+.classement th{height:3em}
+.classement td,.classement th{padding:.7em 10px}
+
+/* ---------- écrans moyens et téléphones ---------- */
+/* écrans peu hauts (portable) : on resserre pour que tout tienne sans défiler */
+@media (min-width:981px) and (max-height:950px){
+  :root{--tw:clamp(28px,min(2.7vw,4.7vh),58px)}
+  header{padding:7px 20px}
+  main.jeu{padding:11px 16px;gap:10px;grid-template-rows:auto minmax(80px,1fr) auto}
+  .actions .b{padding:.45em 1.2em;font-size:1em}
+  .cartes,.plateau{gap:7px}
+  .j{padding:4px 12px}
+  .pos i{margin-top:8px}
+}
+@media (max-width:980px){
+  main.jeu{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto auto minmax(180px,1fr) auto auto;grid-template-areas:"cartes tour" "plateau plateau" "histo histo" "poss poss" "actions actions"}
+  .poss{contain:none}
+}
+/* écrans très bas : nom et nombre de possibilités sur la même ligne */
+@media (min-width:981px) and (max-height:640px){
+  .j>div:first-child{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
+  .cartes .q{padding:5px 10px}
+  .q .no{height:1.9em}
+}
+/* largeurs intermédiaires : bandeau resserré pour que « Règles » et le thème restent sur une ligne */
+@media (min-width:761px) and (max-width:980px){
+  header{padding:10px 12px;column-gap:8px}
+  .br{font-size:1.25em}
+  .gauche,.droite{gap:6px}
+  header .b{padding:.35em .6em}
+}
+@media (max-width:760px){
+  :root{--tw:34px;--txt:14px}
+  header{display:flex;flex-wrap:wrap;padding:8px 10px;gap:6px}
+  .br{font-size:1.2em;flex:1 1 100%;order:-1}
+  .droite{margin-left:auto}
+  main{padding:10px;gap:10px}
+  .sieges{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .nom{min-height:70px}
+  .opts{grid-template-columns:1fr}
+  main.jeu{display:flex;flex-direction:column}
+  .tour{order:2}
+  .cartes{order:1;display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .cartes .q{flex-direction:column;align-items:flex-start;gap:5px;padding:7px 9px;font-size:.9em}
+  .bot-demande .tour{order:0}
+  .plateau{order:3}
+  .histo,.poss{order:4;contain:none;max-height:60vh}
+  .actions{order:5;flex-wrap:nowrap}
+  .actions .b{flex:1;min-width:0;white-space:normal;padding:.6em .4em;font-size:1em}
+  .cartes21{grid-template-columns:1fr}
+  .choix-tuiles{grid-template-columns:repeat(5,auto)}
+  th,td{padding:2px 4px}
+}
+/* petits téléphones : marges réduites pour que les noms restent entiers sur deux colonnes */
+@media (max-width:420px){
+  .s{padding:6px 5px}
+  .nom{padding:2px}
+  .nom input{padding:0}
+  .menu{right:auto;left:0}
+}
