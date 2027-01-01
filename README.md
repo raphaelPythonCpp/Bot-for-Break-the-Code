@@ -136,6 +136,22 @@ le programme, en remplaçant `?` par le nombre de joueurs (pour la version lég�
 Lancé par double-clic, le programme ferme sa fenêtre dès qu'il se termine : on ne voit pas les résultats, en
 particulier ceux des simulations.
 
+### Vitesse des simulations
+
+Vitesse de référence pour chaque nombre de joueurs, mesurée avec la version complète sur le PC Windows de Raphaël (elle
+dépend de la machine et des méthodes choisies pour les bots) :
+
+<div align="center">
+<picture>
+<source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="images/tableaux/vitesse-fr-etroit-sombre.svg">
+<source media="(max-width: 600px)" srcset="images/tableaux/vitesse-fr-etroit.svg">
+<source media="(prefers-color-scheme: dark)" srcset="images/tableaux/vitesse-fr-sombre.svg">
+<img src="images/tableaux/vitesse-fr.svg" alt="Joueurs | Parties par seconde | 10 000 parties. 2 | 1 200 à 1 300 | 7 à 8 s. 3 | 1 000 à 1 100 | 9 à 10 s. 4 | 2 000 à 3 000 | 4 à 5 s.">
+</picture>
+</div>
+
+À quatre joueurs, un million de parties a pris de 5 min 30 à 7 min 20.
+
 ---
 
 <h3><div><h3><div><h3>Version web</h3></div></h3></div></h3>
@@ -306,6 +322,22 @@ In the file name, replace `?` with the number of players you set.
 Started with a double-click, the program closes its window as soon as it ends, so you cannot see the results,
 especially those of simulations. Menus and messages are in French (the questions are shown in English).
 
+### Simulation speed
+
+Reference speed for each number of players, measured with the full version on Raphaël's Windows PC (it depends on the
+machine and on the methods chosen for the bots):
+
+<div align="center">
+<picture>
+<source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="images/tableaux/vitesse-en-etroit-sombre.svg">
+<source media="(max-width: 600px)" srcset="images/tableaux/vitesse-en-etroit.svg">
+<source media="(prefers-color-scheme: dark)" srcset="images/tableaux/vitesse-en-sombre.svg">
+<img src="images/tableaux/vitesse-en.svg" alt="Players | Games per second | 10,000 games. 2 | 1,200 to 1,300 | 7 to 8 s. 3 | 1,000 to 1,100 | 9 to 10 s. 4 | 2,000 to 3,000 | 4 to 5 s.">
+</picture>
+</div>
+
+With four players, a million games took from 5 min 30 s to 7 min 20 s.
+
 ---
 
 <h3><div><h3><div><h3>Web version</h3></div></h3></div></h3>
@@ -462,6 +494,21 @@ g++ -std=c++17 -O2 main.cpp jeu.cpp bot.cpp input.cpp questions.cpp -o breakthec
 ```
 
 如果双击运行，程序一结束窗口就会关闭，看不到结果（尤其是模拟结果）。程序界面为法文（问题文字为英文）。
+
+### 模拟速度
+
+各人数的参考速度，用完整版在 Raphaël 的 Windows 电脑上测得（速度取决于电脑性能和机器人所选的方式）：
+
+<div align="center">
+<picture>
+<source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="images/tableaux/vitesse-zh-etroit-sombre.svg">
+<source media="(max-width: 600px)" srcset="images/tableaux/vitesse-zh-etroit.svg">
+<source media="(prefers-color-scheme: dark)" srcset="images/tableaux/vitesse-zh-sombre.svg">
+<img src="images/tableaux/vitesse-zh.svg" alt="人数 | 每秒局数 | 10,000 局. 2 | 1,200 至 1,300 | 7 至 8 秒. 3 | 1,000 至 1,100 | 9 至 10 秒. 4 | 2,000 至 3,000 | 4 至 5 秒.">
+</picture>
+</div>
+
+4 人时，一百万局耗时 5 分 30 秒至 7 分 20 秒。
 
 ---
 

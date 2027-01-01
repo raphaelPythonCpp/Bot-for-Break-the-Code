@@ -29,6 +29,8 @@ TABLEAUX = {
             ("Entropie", "celle qui apporte en moyenne le plus d'information"))),
         "tours": (("Joueurs", "Aléatoire", "Espérance", "Entropie"), (
             ("2", "15,9", "9,6", "9,6"), ("3", "11,6", "7,2", "7,2"), ("4", "7,9", "4,9", "4,9"))),
+        "vitesse": (("Joueurs", "Parties par seconde", "10 000 parties"), (
+            ("2", "1 200 à 1 300", "7 à 8 s"), ("3", "1 000 à 1 100", "9 à 10 s"), ("4", "2 000 à 3 000", "4 à 5 s"))),
         "depot": (("Dossier", "Contenu"), tuple(zip(DOSSIERS, (
             "le jeu et les bots en C++, les programmes Windows",
             "l'interface et le lien avec le code C++",
@@ -44,6 +46,8 @@ TABLEAUX = {
             ("Entropy", "the one that brings the most information on average"))),
         "tours": (("Players", "Random", "Expectation", "Entropy"), (
             ("2", "15.9", "9.6", "9.6"), ("3", "11.6", "7.2", "7.2"), ("4", "7.9", "4.9", "4.9"))),
+        "vitesse": (("Players", "Games per second", "10,000 games"), (
+            ("2", "1,200 to 1,300", "7 to 8 s"), ("3", "1,000 to 1,100", "9 to 10 s"), ("4", "2,000 to 3,000", "4 to 5 s"))),
         "depot": (("Folder", "Contents"), tuple(zip(DOSSIERS, (
             "the game and the bots in C++, the Windows programs",
             "the interface and the link to the C++ code",
@@ -59,6 +63,8 @@ TABLEAUX = {
             ("熵", "平均而言带来信息最多的问题"))),
         "tours": (("人数", "随机", "期望", "熵"), (
             ("2", "15.9", "9.6", "9.6"), ("3", "11.6", "7.2", "7.2"), ("4", "7.9", "4.9", "4.9"))),
+        "vitesse": (("人数", "每秒局数", "10,000 局"), (
+            ("2", "1,200 至 1,300", "7 至 8 秒"), ("3", "1,000 至 1,100", "9 至 10 秒"), ("4", "2,000 至 3,000", "4 至 5 秒"))),
         "depot": (("文件夹", "内容"), tuple(zip(DOSSIERS, (
             "C++ 编写的游戏和机器人，Windows 程序",
             "网页界面以及与 C++ 代码的连接",
@@ -176,8 +182,8 @@ def cartes_empilees(d, entete, lignes, encre, alt):
 
 
 def chiffres(d, entete, lignes, encre, W, c1, taille, alt):
-    """Nombre de joueurs sur une tuile, puis trois colonnes de chiffres."""
-    col = (W - c1) / 3
+    """Nombre de joueurs sur une tuile, puis une colonne par titre."""
+    col = (W - c1) / (len(entete) - 1)
     d.texte(entete[0], c1 / 2, 24, taille, encre, gras=True, centre=True)
     for i, titre in enumerate(entete[1:]):
         d.texte(titre, c1 + col * (i + .5), 24, taille, encre, gras=True, centre=True)
