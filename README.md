@@ -147,11 +147,12 @@ dépend de la machine et des méthodes choisies pour les bots) :
 <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="images/tableaux/vitesse-fr-etroit-sombre.svg">
 <source media="(max-width: 600px)" srcset="images/tableaux/vitesse-fr-etroit.svg">
 <source media="(prefers-color-scheme: dark)" srcset="images/tableaux/vitesse-fr-sombre.svg">
-<img src="images/tableaux/vitesse-fr.svg" alt="Joueurs | Parties par seconde | 10 000 parties. 2 | 1 200 à 1 300 | 7 à 8 s. 3 | 1 000 à 1 100 | 9 à 10 s. 4 | 2 000 à 3 000 | 4 à 5 s.">
+<img src="images/tableaux/vitesse-fr.svg" alt="Joueurs | Parties par seconde | 10 000 parties. 2 | 1 178 à 1 342 | 7 à 8 s. 3 | 986 à 1 138 | 9 à 10 s. 4 | 2 025 à 2 523 | 4 à 5 s.">
 </picture>
 </div>
 
-À quatre joueurs, un million de parties a pris de 5 min 30 à 7 min 20.
+À quatre joueurs, un million de parties a pris de 5 min 30 à 7 min 20 (2 282 à 3 050
+parties par seconde).
 
 ---
 
@@ -336,11 +337,12 @@ machine and on the methods chosen for the bots):
 <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="images/tableaux/vitesse-en-etroit-sombre.svg">
 <source media="(max-width: 600px)" srcset="images/tableaux/vitesse-en-etroit.svg">
 <source media="(prefers-color-scheme: dark)" srcset="images/tableaux/vitesse-en-sombre.svg">
-<img src="images/tableaux/vitesse-en.svg" alt="Players | Games per second | 10,000 games. 2 | 1,200 to 1,300 | 7 to 8 s. 3 | 1,000 to 1,100 | 9 to 10 s. 4 | 2,000 to 3,000 | 4 to 5 s.">
+<img src="images/tableaux/vitesse-en.svg" alt="Players | Games per second | 10,000 games. 2 | 1,178 to 1,342 | 7 to 8 s. 3 | 986 to 1,138 | 9 to 10 s. 4 | 2,025 to 2,523 | 4 to 5 s.">
 </picture>
 </div>
 
-With four players, a million games took from 5 min 30 s to 7 min 20 s.
+With four players, a million games took from 5 min 30 s to 7 min 20 s (2,282 to 3,050 games
+per second).
 
 ---
 
@@ -511,11 +513,11 @@ g++ -std=c++17 -O2 main.cpp jeu.cpp bot.cpp input.cpp questions.cpp -o breakthec
 <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="images/tableaux/vitesse-zh-etroit-sombre.svg">
 <source media="(max-width: 600px)" srcset="images/tableaux/vitesse-zh-etroit.svg">
 <source media="(prefers-color-scheme: dark)" srcset="images/tableaux/vitesse-zh-sombre.svg">
-<img src="images/tableaux/vitesse-zh.svg" alt="人数 | 每秒局数 | 10,000 局. 2 | 1,200 至 1,300 | 7 至 8 秒. 3 | 1,000 至 1,100 | 9 至 10 秒. 4 | 2,000 至 3,000 | 4 至 5 秒.">
+<img src="images/tableaux/vitesse-zh.svg" alt="人数 | 每秒局数 | 10,000 局. 2 | 1,178 至 1,342 | 7 至 8 秒. 3 | 986 至 1,138 | 9 至 10 秒. 4 | 2,025 至 2,523 | 4 至 5 秒.">
 </picture>
 </div>
 
-4 人时，一百万局耗时 5 分 30 秒至 7 分 20 秒。
+4 人时，一百万局耗时 5 分 30 秒至 7 分 20 秒（每秒 2,282 至 3,050 局）。
 
 ---
 
