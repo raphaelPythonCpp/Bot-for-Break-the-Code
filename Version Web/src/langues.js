@@ -78,7 +78,7 @@ const LANGUES = {
     pourcent: p => `${p} %`, relancer: "Relancer", stopper: "Arrêter",
 
     // améliorations et réglages
-    reglages: "Réglages", ameliorations: "Améliorations", voirAmeliorations: "Voir les améliorations",
+    reglages: "Réglages", ameliorations: "Améliorations", voir: "voir",
     motDePasse: "Mot de passe", connecteVisiteur: "Connecté comme <b>visiteur</b>",
     connecteAdmin: "Connecté comme <b>administrateur</b>", mdpAdmin: "Mot de passe admin", entrer: "Entrer", quitter: "Quitter",
     changerMotDePasse: "Changer le mot de passe", mdpActuel: "Mot de passe actuel", mdpNouveau: "Nouveau mot de passe",
@@ -155,7 +155,7 @@ const LANGUES = {
     pourcent: p => `${p}%`, relancer: "Run again", stopper: "Stop",
 
     // improvements and settings
-    reglages: "Settings", ameliorations: "Improvements", voirAmeliorations: "See the improvements",
+    reglages: "Settings", ameliorations: "Improvements", voir: "view",
     motDePasse: "Password", connecteVisiteur: "Signed in as <b>visitor</b>",
     connecteAdmin: "Signed in as <b>administrator</b>", mdpAdmin: "Admin password", entrer: "Sign in", quitter: "Sign out",
     changerMotDePasse: "Change the password", mdpActuel: "Current password", mdpNouveau: "New password",
@@ -232,7 +232,7 @@ const LANGUES = {
     pourcent: p => `${p}%`, relancer: "重新模拟", stopper: "停止",
 
     // 改进建议和设置
-    reglages: "设置", ameliorations: "改进建议", voirAmeliorations: "查看改进建议",
+    reglages: "设置", ameliorations: "改进建议", voir: "查看",
     motDePasse: "密码", connecteVisiteur: "当前身份：<b>访客</b>",
     connecteAdmin: "当前身份：<b>管理员</b>", mdpAdmin: "管理员密码", entrer: "登录", quitter: "退出",
     changerMotDePasse: "修改密码", mdpActuel: "当前密码", mdpNouveau: "新密码",

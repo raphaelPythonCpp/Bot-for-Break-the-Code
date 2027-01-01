@@ -82,13 +82,6 @@ main{flex:1;width:100%;max-width:1700px;margin:0 auto;padding:16px;display:flex;
 .changer{align-self:flex-start}
 @media (max-height:640px){.sieges{min-height:200px}}
 
-/* trois onglets : bandeau resserré pour qu'ils restent sur une ligne */
-@media (min-width:761px) and (max-width:1040px){
-  header{column-gap:6px;padding-left:8px;padding-right:8px}
-  header .gauche{gap:5px}
-  header .gauche .b{padding:.4em .5em;font-size:.85em}
-  .br{font-size:2em}
-}
 /* ---------- bouton des réglages ---------- */
 header .rond{width:2.5em;height:2.5em;flex:none;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
 .rond svg{width:1.4em;height:1.4em}
@@ -105,7 +98,8 @@ header .rond{width:2.5em;height:2.5em;flex:none;padding:0;border-radius:50%;disp
 .rg-choix{display:flex;gap:8px;flex-wrap:wrap}
 .rg-choix .b{flex:1}
 .rg-lien{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700;padding:14px 16px;text-align:left}
-.rg-lien i{font-style:normal;font-size:1.5em;line-height:1;color:var(--mut)}
+.rg-lien span{font-family:"Machine",var(--cjk),monospace;font-size:1.15em}
+.rg-lien i{font-style:normal;color:var(--mut);white-space:nowrap}
 .rg .mention{margin-top:auto;padding-top:8px}
 .champ{min-width:0;padding:.55em .75em;border:2px solid var(--line);border-radius:8px;background:var(--card)}
 .champ::placeholder{color:var(--mut);opacity:1}

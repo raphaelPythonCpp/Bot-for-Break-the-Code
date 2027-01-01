@@ -95,13 +95,6 @@ main{flex:1;width:100%;max-width:1700px;margin:0 auto;padding:16px;display:flex;
 .changer{align-self:flex-start}
 @media (max-height:640px){.sieges{min-height:200px}}
 
-/* trois onglets : bandeau resserré pour qu'ils restent sur une ligne */
-@media (min-width:761px) and (max-width:1040px){
-  header{column-gap:6px;padding-left:8px;padding-right:8px}
-  header .gauche{gap:5px}
-  header .gauche .b{padding:.4em .5em;font-size:.85em}
-  .br{font-size:2em}
-}
 /* ---------- bouton des réglages ---------- */
 header .rond{width:2.5em;height:2.5em;flex:none;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
 .rond svg{width:1.4em;height:1.4em}
@@ -118,7 +111,8 @@ header .rond{width:2.5em;height:2.5em;flex:none;padding:0;border-radius:50%;disp
 .rg-choix{display:flex;gap:8px;flex-wrap:wrap}
 .rg-choix .b{flex:1}
 .rg-lien{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700;padding:14px 16px;text-align:left}
-.rg-lien i{font-style:normal;font-size:1.5em;line-height:1;color:var(--mut)}
+.rg-lien span{font-family:"Machine",var(--cjk),monospace;font-size:1.15em}
+.rg-lien i{font-style:normal;color:var(--mut);white-space:nowrap}
 .rg .mention{margin-top:auto;padding-top:8px}
 .champ{min-width:0;padding:.55em .75em;border:2px solid var(--line);border-radius:8px;background:var(--card)}
 .champ::placeholder{color:var(--mut);opacity:1}
@@ -404,7 +398,7 @@ const LANGUES = {
     pourcent: p => `${p} %`, relancer: "Relancer", stopper: "Arrêter",
 
     // améliorations et réglages
-    reglages: "Réglages", ameliorations: "Améliorations", voirAmeliorations: "Voir les améliorations",
+    reglages: "Réglages", ameliorations: "Améliorations", voir: "voir",
     motDePasse: "Mot de passe", connecteVisiteur: "Connecté comme <b>visiteur</b>",
     connecteAdmin: "Connecté comme <b>administrateur</b>", mdpAdmin: "Mot de passe admin", entrer: "Entrer", quitter: "Quitter",
     changerMotDePasse: "Changer le mot de passe", mdpActuel: "Mot de passe actuel", mdpNouveau: "Nouveau mot de passe",
@@ -481,7 +475,7 @@ const LANGUES = {
     pourcent: p => `${p}%`, relancer: "Run again", stopper: "Stop",
 
     // improvements and settings
-    reglages: "Settings", ameliorations: "Improvements", voirAmeliorations: "See the improvements",
+    reglages: "Settings", ameliorations: "Improvements", voir: "view",
     motDePasse: "Password", connecteVisiteur: "Signed in as <b>visitor</b>",
     connecteAdmin: "Signed in as <b>administrator</b>", mdpAdmin: "Admin password", entrer: "Sign in", quitter: "Sign out",
     changerMotDePasse: "Change the password", mdpActuel: "Current password", mdpNouveau: "New password",
@@ -558,7 +552,7 @@ const LANGUES = {
     pourcent: p => `${p}%`, relancer: "重新模拟", stopper: "停止",
 
     // 改进建议和设置
-    reglages: "设置", ameliorations: "改进建议", voirAmeliorations: "查看改进建议",
+    reglages: "设置", ameliorations: "改进建议", voir: "查看",
     motDePasse: "密码", connecteVisiteur: "当前身份：<b>访客</b>",
     connecteAdmin: "当前身份：<b>管理员</b>", mdpAdmin: "管理员密码", entrer: "登录", quitter: "退出",
     changerMotDePasse: "修改密码", mdpActuel: "当前密码", mdpNouveau: "新密码",
@@ -1294,8 +1288,7 @@ function ouvrir(nom) {
 }
 
 const onglets = () => bouton(T.partie, "mode", 0, !vue && !reglages.simulation)
-  + bouton(T.simulation, "mode", 1, !vue && reglages.simulation)
-  + bouton(T.ameliorations, "ameliorations", "", vue === "ameliorations");
+  + bouton(T.simulation, "mode", 1, !vue && reglages.simulation);
 // depuis une partie ou une simulation, « Retour » y revient sans rien perdre
 const gaucheVue = () => ecran === "accueil" ? onglets() : `<button class="b" data-a="jeu">‹ ${T.retour}</button>`;
 
@@ -1370,7 +1363,7 @@ function ecranReglages() {
   return entete(gaucheVue()) + `<main class="rg" data-cle="reglages">${bloc(T.motDePasse, carteMdp())}
     ${bloc(T.langue, `<div class="rg-choix">${langues}</div>`)}
     ${bloc(T.theme, `<div class="rg-choix">${["auto", "clair", "sombre"].map(v => bouton(T.themes[v], "theme", v, t === v)).join("")}</div>`)}
-    <button class="box rg-lien" data-a="ameliorations"><span>${T.voirAmeliorations}</span><i>›</i></button>
+    <button class="box rg-lien" data-a="ameliorations"><span>${T.ameliorations}</span><i>${T.voir} →</i></button>
     <p class="mention">${T.mention}<br>${T.mentionVibe}<br>${T.mentionRaphael}</p></main>`;
 }
 

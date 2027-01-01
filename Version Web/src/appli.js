@@ -669,8 +669,7 @@ function ouvrir(nom) {
 }
 
 const onglets = () => bouton(T.partie, "mode", 0, !vue && !reglages.simulation)
-  + bouton(T.simulation, "mode", 1, !vue && reglages.simulation)
-  + bouton(T.ameliorations, "ameliorations", "", vue === "ameliorations");
+  + bouton(T.simulation, "mode", 1, !vue && reglages.simulation);
 // depuis une partie ou une simulation, « Retour » y revient sans rien perdre
 const gaucheVue = () => ecran === "accueil" ? onglets() : `<button class="b" data-a="jeu">‹ ${T.retour}</button>`;
 
@@ -745,7 +744,7 @@ function ecranReglages() {
   return entete(gaucheVue()) + `<main class="rg" data-cle="reglages">${bloc(T.motDePasse, carteMdp())}
     ${bloc(T.langue, `<div class="rg-choix">${langues}</div>`)}
     ${bloc(T.theme, `<div class="rg-choix">${["auto", "clair", "sombre"].map(v => bouton(T.themes[v], "theme", v, t === v)).join("")}</div>`)}
-    <button class="box rg-lien" data-a="ameliorations"><span>${T.voirAmeliorations}</span><i>›</i></button>
+    <button class="box rg-lien" data-a="ameliorations"><span>${T.ameliorations}</span><i>${T.voir} →</i></button>
     <p class="mention">${T.mention}<br>${T.mentionVibe}<br>${T.mentionRaphael}</p></main>`;
 }
 
