@@ -24,7 +24,7 @@ const LANGUES = {
     ].map(t => t && t.replace(/ \?$/, "\u00a0?")),
 
     // bandeau
-    regles: "Règles", reglesPdf: "Règles officielles (IELLO), PDF de 10,5 Mo", langue: "Langue", themes: { auto: "Auto", clair: "Clair", sombre: "Sombre" },
+    regles: "Règles", reglesPdf: "Règles officielles (IELLO), PDF de 10,5 Mo", langue: "Langue", theme: "Thème", themes: { auto: "Auto", clair: "Clair", sombre: "Sombre" },
 
     // accueil
     partie: "Partie", simulation: "Simulation", joueurs: "Joueurs",
@@ -92,7 +92,7 @@ const LANGUES = {
       "Which neighbouring tiles have consecutive numbers?", "Is your C tile (strictly) greater than 4?",
     ],
 
-    regles: "Rules", reglesPdf: "Official rules (IELLO), 10.4 MB PDF", langue: "Language", themes: { auto: "Auto", clair: "Light", sombre: "Dark" },
+    regles: "Rules", reglesPdf: "Official rules (IELLO), 10.4 MB PDF", langue: "Language", theme: "Theme", themes: { auto: "Auto", clair: "Light", sombre: "Dark" },
 
     partie: "Game", simulation: "Simulation", joueurs: "Players",
     nomJoueur: n => `Player ${n}`, nomBot: n => `Bot ${n}`, champNom: n => `Name of player ${n}`,
@@ -154,7 +154,7 @@ const LANGUES = {
       "哪些相邻的牌数字连续？", "你的 C 牌（严格）大于 4 吗？",
     ],
 
-    regles: "规则", reglesPdf: "官方英文规则（PDF，10.4 MB）", langue: "语言", themes: { auto: "自动", clair: "浅色", sombre: "深色" },
+    regles: "规则", reglesPdf: "官方英文规则（PDF，10.4 MB）", langue: "语言", theme: "主题", themes: { auto: "自动", clair: "浅色", sombre: "深色" },
 
     partie: "对局", simulation: "模拟", joueurs: "玩家人数",
     nomJoueur: n => `玩家 ${n}`, nomBot: n => `机器人 ${n}`, champNom: n => `玩家 ${n} 的名称`,

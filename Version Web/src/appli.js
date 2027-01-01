@@ -15,7 +15,7 @@ let P = null;           // partie en cours
 let prep = null;        // étapes avant le premier tour
 let sim = null;         // simulation en cours
 let confirmation = null, occupe = false;
-let menuLangues = false, livreOuvert = false; // menu « Langue », règles en chinois
+let menuOuvert = "", livreOuvert = false; // menu déplié (« langue » ou « theme »), règles en chinois
 
 // ---------------------------------------------------------------- outils
 
@@ -171,17 +171,20 @@ function annulerTour() {
 
 // ---------------------------------------------------------------- écrans
 
+// « Langue » et « Thème » : un bouton, et ses choix dans un menu
+const deroulant = (nom, libelle, choix) => `<div class="deroulant"><button class="b" data-a="menu" data-v="${nom}" aria-expanded="${menuOuvert === nom}">${libelle}</button>${
+  menuOuvert === nom ? `<div class="box menu">${choix()}</div>` : ""}</div>`;
 // bandeau : à gauche ce qui concerne l'écran, au centre le nom du jeu, à droite les règles, la langue et le thème
 function entete(gauche = "") {
   const t = lireTheme();
   // les règles s'ouvrent directement dans la langue choisie ; en chinois, résumé dans la page
   const regles = langue === "zh" ? `<button class="b" data-a="regles" aria-haspopup="dialog">${T.regles}</button>`
     : `<a class="b" href="${langue === "fr" ? PDF_FR : PDF_EN}" target="_blank" rel="noopener noreferrer" title="${T.reglesPdf}">${T.regles}</a>`;
-  const menu = menuLangues ? `<div class="box menu">${Object.entries(LANGUES).map(([code, l]) =>
-    `<button class="b ${code === langue ? "on" : ""}" data-a="choisirLangue" data-v="${code}" lang="${l.html}" aria-pressed="${code === langue}">${l.nom}</button>`).join("")}</div>` : "";
+  const langues = () => Object.entries(LANGUES).map(([code, l]) =>
+    `<button class="b ${code === langue ? "on" : ""}" data-a="choisirLangue" data-v="${code}" lang="${l.html}" aria-pressed="${code === langue}">${l.nom}</button>`).join("");
+  const themes = () => ["auto", "clair", "sombre"].map(v => bouton(T.themes[v], "theme", v, t === v)).join("");
   return `<header><div class="gauche">${gauche}</div><div class="br">Break the Code</div><div class="droite">${regles}
-    <div class="langues"><button class="b" data-a="langues" aria-expanded="${menuLangues}">${T.langue}</button>${menu}</div><div class="th">${
-    ["auto", "clair", "sombre"].map(v => `<button class="b ${t === v ? "on" : ""}" data-a="theme" data-v="${v}" aria-pressed="${t === v}">${T.themes[v]}</button>`).join("")}</div></div></header>`;
+    ${deroulant("langue", T.langue, langues)}${deroulant("theme", T.theme, themes)}</div></header>`;
 }
 // règles en chinois, par-dessus la page
 const livre = () => `<div class="voile"><div class="box livre" role="dialog" aria-modal="true" aria-label="${REGLES_ZH.titre}" lang="zh-CN">
@@ -548,13 +551,13 @@ function appliquerLangue(code) {
 const ACTIONS = {
   regles: () => { livreOuvert = true; },
   fermerLivre: () => { livreOuvert = false; },
-  langues: () => { menuLangues = !menuLangues; },
+  menu: v => { menuOuvert = menuOuvert === v ? "" : v; },
   choisirLangue: v => {
-    menuLangues = false;
+    menuOuvert = "";
     appliquerLangue(v);
     try { localStorage.setItem("btc-langue", v); } catch { }
   },
-  theme: v => { themeSession = v; try { localStorage.setItem("btc-theme", v); } catch { } appliquerTheme(); },
+  theme: v => { menuOuvert = ""; themeSession = v; try { localStorage.setItem("btc-theme", v); } catch { } appliquerTheme(); },
   mode: v => { reglages.simulation = v === "1"; },
   nb: v => { reglages.n = +v; },
   humain: v => { reglages.sieges[+v].bot = false; },
@@ -614,27 +617,28 @@ let debutSerie = null; // action du premier clic d'une série de clics rapproch�
 let appuiSurVoile = false, relacheSurVoile = false;
 document.addEventListener("pointerdown", ev => { appuiSurVoile = ev.target.classList.contains("voile"); });
 document.addEventListener("pointerup", ev => { relacheSurVoile = ev.target.classList.contains("voile"); });
-const fermerMenu = () => { if (menuLangues) { menuLangues = false; rendre(); } };
+const fermerMenu = () => { if (menuOuvert) { menuOuvert = ""; rendre(); } };
 function fermerLivre() {
   if (!livreOuvert) return;
   livreOuvert = false;
   rendre();
   $('header [data-a="regles"]')?.focus();
 }
-const boutonLangue = () => $('header [data-a="langues"]');
+const boutonMenu = nom => $(`header [data-a="menu"][data-v="${nom}"]`);
 document.addEventListener("keydown", ev => {
   if (ev.key !== "Escape") return;
-  const dedans = menuLangues && ev.target.closest?.(".langues");
+  const nom = menuOuvert, dedans = nom && ev.target.closest?.(".deroulant");
   fermerMenu();
-  if (dedans) boutonLangue().focus();
+  if (dedans) boutonMenu(nom).focus();
   fermerLivre();
 });
 document.addEventListener("focusout", ev => {
-  if (menuLangues && ev.target.closest?.(".langues") && ev.relatedTarget && !ev.relatedTarget.closest(".langues")) fermerMenu();
+  const d = ev.target.closest?.(".deroulant");
+  if (menuOuvert && d && ev.relatedTarget && !d.contains(ev.relatedTarget)) fermerMenu();
 });
 document.addEventListener("click", ev => {
-  // le menu des langues se ferme au clic à côté ; les règles aussi
-  if (!ev.target.closest(".langues")) fermerMenu();
+  // un menu se ferme au clic à côté ; les règles aussi
+  if (!ev.target.closest(".deroulant")) fermerMenu();
   if (ev.target.classList.contains("voile")) { if (ev.detail <= 1 && appuiSurVoile && relacheSurVoile) fermerLivre(); return; }
   // somme préremplie : un clic la sélectionne, la frappe la remplace
   const somme = ev.target.dataset?.somme;
@@ -649,7 +653,8 @@ document.addEventListener("click", ev => {
   if (!SANS_RENDU.has(a)) rendre();
   if (a === "regles") $(".livre button")?.focus();
   if (a === "fermerLivre") $('header [data-a="regles"]')?.focus();
-  if (a === "choisirLangue") boutonLangue().focus();
+  if (a === "choisirLangue") boutonMenu("langue").focus();
+  if (a === "theme") boutonMenu("theme").focus();
 });
 
 // un nom tient dans sa case : 18 lettres, ou une dizaine de caractères chinois
@@ -697,7 +702,7 @@ document.addEventListener("keydown", ev => {
   if (ev.isComposing || ev.key !== "Enter" || ev.ctrlKey || ev.altKey || ev.metaKey) return;
   if (ev.repeat) return ev.preventDefault(); // maintenir Entrée ne valide qu'une fois
   if (ev.target.closest?.("[data-voir]")) return ev.preventDefault(); // la main se montre avec Espace seulement
-  if (menuLangues || livreOuvert || (auClavier && ev.target.closest?.("button, a"))) return;
+  if (menuOuvert || livreOuvert || (auClavier && ev.target.closest?.("button, a"))) return;
   ev.preventDefault();
   if (ecran === "fin" || ecran === "simulation") return; // pas de relance ni de retour par mégarde
   // à l'accueil, Entrée termine la saisie d'un champ sans lancer la partie

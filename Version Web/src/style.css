@@ -27,8 +27,7 @@ header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align
 .droite{justify-content:flex-end}
 .contexte{font-family:"Machine",var(--cjk),monospace;font-weight:700;font-size:1.15em;overflow-wrap:anywhere}
 .sp{flex:1}
-.th{display:flex;gap:4px}
-.langues{position:relative}
+.deroulant{position:relative}
 a.b{display:inline-block;text-decoration:none}
 .menu{position:absolute;right:0;top:calc(100% + 6px);display:flex;flex-direction:column;gap:6px;min-width:8.5em;z-index:5}
 header .b{color:var(--fg)}
@@ -200,11 +199,11 @@ th,td{border-bottom:1px solid var(--line);padding:3px 8px}
   .cartes .q{padding:5px 10px}
   .q .no{height:1.9em}
 }
-/* largeurs intermédiaires : bandeau resserré pour que « Règles », « Langue » et le thème restent sur une ligne */
+/* largeurs intermédiaires : bandeau resserré pour que « Règles », « Langue » et « Thème » restent sur une ligne */
 @media (min-width:761px) and (max-width:980px){
   header{padding:10px 12px;column-gap:8px}
   .br{font-size:1.25em}
-  .gauche,.droite,.th{gap:4px}
+  .gauche,.droite{gap:4px}
   header .b{padding:.35em .45em;font-size:.88em}
   .contexte{font-size:1em}
 }
@@ -235,7 +234,7 @@ th,td{border-bottom:1px solid var(--line);padding:3px 8px}
   .s{padding:6px 5px}
   .nom{padding:2px}
   .nom input{padding:0}
-  /* menu des langues calé sur le bord du bandeau : jamais hors de l'écran */
-  .langues{position:static}
+  /* menus calés sur le bord du bandeau : jamais hors de l'écran */
+  .deroulant{position:static}
   .menu{right:10px}
 }
