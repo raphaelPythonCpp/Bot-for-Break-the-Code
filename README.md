@@ -97,6 +97,10 @@ Un programme par nombre de joueurs, pour un PC Windows 10 ou 11 en 64 bits :
 - **Légère** (`breakthecode_2joueurs.exe`…) : demande les bibliothèques de MinGW (`libstdc++-6.dll`,
   `libgcc_s_seh-1.dll`), pour qui a déjà ce compilateur.
 
+**De préférence, le lancer depuis le terminal de VS Code** (menu *Terminal* → *Nouveau terminal*), en tapant par
+exemple `.\breakthecode_4joueurs_complet.exe` dans le dossier du fichier. Lancé par double-clic, le programme ferme
+sa fenêtre dès qu'il se termine : on ne voit pas les résultats, en particulier ceux des simulations.
+
 Pour recompiler, régler `nbJoueurs` (2, 3 ou 4) dans [`main.h`](Version%20Terminal/main.h), puis, depuis le dossier
 `Version Terminal` :
 
@@ -230,6 +234,10 @@ One program per number of players, for a 64-bit Windows 10 or 11 PC:
 - **Light** (`breakthecode_2joueurs.exe`…): needs the MinGW libraries (`libstdc++-6.dll`, `libgcc_s_seh-1.dll`), for
   those who already have that compiler.
 
+**Preferably run it from the VS Code terminal** (*Terminal* → *New Terminal*), by typing for instance
+`.\breakthecode_4joueurs_complet.exe` in the folder holding the file. Started with a double-click, the program closes
+its window as soon as it ends, so you cannot see the results, especially those of simulations.
+
 Menus and messages are in French (the questions are shown in English). To rebuild, set `nbJoueurs` (2, 3 or 4) in
 [`main.h`](Version%20Terminal/main.h), then, from the `Version Terminal` folder:
 
@@ -352,6 +360,8 @@ Courier Prime (SIL OFL).
 
 - **完整版**（`breakthecode_2joueurs_complet.exe` 等，*joueurs* 意为“玩家”）：可直接运行，无需安装；占用空间与下载大小相同。推荐使用这一版。
 - **轻量版**（`breakthecode_2joueurs.exe` 等）：需要 MinGW 的运行库（`libstdc++-6.dll`、`libgcc_s_seh-1.dll`），适合已经装有该编译器的用户。
+
+**建议在 VS Code 的终端中运行**（菜单“终端”→“新建终端”），例如在程序所在的文件夹中输入 `.\breakthecode_4joueurs_complet.exe`。如果双击运行，程序一结束窗口就会关闭，看不到结果（尤其是模拟结果）。
 
 程序界面为法文（问题文字为英文）。如需重新编译，请在 [`main.h`](Version%20Terminal/main.h) 中把 `nbJoueurs` 设为 2、3 或 4，然后在 `Version Terminal` 文件夹中运行：
 
